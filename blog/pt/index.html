@@ -237,6 +237,147 @@
       max-width: 780px;
     }
 
+    /* Search Bar */
+    .search-box {
+      position: relative;
+      margin-bottom: 1.15rem;
+    }
+    .search-input {
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.94rem;
+      padding: 0.72rem 2.5rem 0.72rem 1rem;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration,
+    .search-input::-webkit-search-results-button,
+    .search-input::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+    .search-input::-ms-clear {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus {
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-clear {
+      position: absolute;
+      right: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover {
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    @media (max-width: 480px) {
+      .search-input {
+        font-size: 0.88rem;
+        padding: 0.68rem 2.35rem 0.68rem 0.85rem;
+      }
+    }
+
+    /* Live Search Results Panel (Directly under Search Bar) */
+    .search-results-panel {
+      display: none;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .search-results-panel.visible {
+      display: flex;
+    }
+    .search-results-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .search-result-card {
+      display: block;
+      text-decoration: none;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 12px;
+      padding: 1.05rem 1.2rem;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+    .search-result-card:hover {
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+      border-left-color: var(--accent);
+      transform: translateX(2px);
+    }
+    .search-result-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .search-result-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+    .search-result-card:hover .search-result-title {
+      color: var(--accent);
+    }
+    .search-result-excerpt {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 0.6rem;
+    }
+    .search-result-excerpt mark {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0.05rem 0.25rem;
+      border-radius: 4px;
+    }
+    .search-result-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
     /* Topic Filter Bar */
     .filter-bar {
       display: flex;
@@ -417,6 +558,20 @@
       margin-bottom: 2.75rem;
     }
     .empty-state.visible { display: block; }
+    .reset-filters-btn {
+      margin-top: 0.9rem;
+      background: var(--accent);
+      color: #0B1220;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .reset-filters-btn:hover { background: var(--accent-hover); }
 
     /* Newsletter Subscription Block */
     .newsletter-section {
@@ -611,7 +766,21 @@
       </p>
     </section>
 
-    <div class="filter-bar" role="tablist" aria-label="Filtrar artigos por tema">
+    <div class="search-box">
+      <input
+        type="search"
+        id="blog-search-input"
+        class="search-input"
+        placeholder="Pesquisar artigos por palavra-chave..."
+        aria-label="Pesquisar artigos por palavra-chave"
+        autocomplete="off"
+      />
+      <button type="button" id="blog-search-clear" class="search-clear" aria-label="Limpar pesquisa" title="Limpar pesquisa">&times;</button>
+    </div>
+
+    <div id="search-results-panel" class="search-results-panel" aria-live="polite"></div>
+
+    <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filtrar artigos por tema">
       <button type="button" class="filter-btn active" data-filter="all">Todos os Artigos</button>
       <button type="button" class="filter-btn" data-filter="ai-automation-ops">AI, Automation &amp; Ops</button>
       <button type="button" class="filter-btn" data-filter="business-geo-fintech">Business, Geo &amp; FinTech</button>
@@ -686,7 +855,10 @@
     </section>
 
     <div class="empty-state" id="empty-state" role="status">
-      Os próximos Artigos sobre este tema estão em revisão editorial. Inscreva-se abaixo para recebê-los diretamente em seu e-mail.
+      <p id="empty-state-message">
+        Os próximos Artigos sobre este tema estão em revisão editorial. Inscreva-se abaixo para recebê-los diretamente em seu e-mail.
+      </p>
+      <button type="button" id="reset-filters-btn" class="reset-filters-btn" style="display: none;">Redefinir pesquisa e filtros</button>
     </div>
 
     <section class="newsletter-section" id="newsletter-subscribe">
@@ -778,25 +950,306 @@
       hamburgerBtn.textContent = isOpen ? '✕' : '☰';
     });
 
+    const filterBar = document.getElementById('filter-bar');
     const filterBtns = document.querySelectorAll('.filter-btn');
-    const allArticles = document.querySelectorAll('.featured-card, .article-card');
+    const allArticles = Array.from(document.querySelectorAll('.featured-card, .article-card'));
+    const articlesGrid = document.getElementById('articles-grid');
+    const searchInput = document.getElementById('blog-search-input');
+    const searchClear = document.getElementById('blog-search-clear');
+    const searchResultsPanel = document.getElementById('search-results-panel');
     const emptyState = document.getElementById('empty-state');
+    const emptyStateMessage = document.getElementById('empty-state-message');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
+    const defaultTopicEmptyMessage =
+      'Os próximos Artigos sobre este tema estão em revisão editorial. Inscreva-se abaixo para recebê-los diretamente em seu e-mail.';
+    const noSearchMatchMessage =
+      'Nenhum artigo correspondente encontrado para a sua palavra-chave. Tente outro termo ou limpe a pesquisa.';
+
+    function normalizeText(value) {
+      return (value || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return (str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    const articleDataCache = new Map();
+    let fullTextLoaded = false;
+    let fullTextLoadingPromise = null;
+
+    function getCardMeta(card) {
+      const titleEl = card.querySelector('h2 a, h3 a');
+      const topicEl = card.querySelector('.topic-tag');
+      const href = titleEl ? titleEl.getAttribute('href') : '';
+      return {
+        title: titleEl ? titleEl.textContent.trim() : '',
+        category: topicEl ? topicEl.textContent.trim() : '',
+        href: href
+      };
+    }
+
+    function preloadAllArticleBodies() {
+      if (fullTextLoaded) return Promise.resolve();
+      if (fullTextLoadingPromise) return fullTextLoadingPromise;
+
+      const tasks = allArticles.map(card => {
+        const meta = getCardMeta(card);
+        if (!meta.href) return Promise.resolve();
+
+        return fetch(meta.href)
+          .then(res => (res.ok ? res.text() : ''))
+          .then(html => {
+            if (!html) return;
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            doc.querySelectorAll('header, nav, footer, script, style, .newsletter-section, .breadcrumb, .article-meta').forEach(el => el.remove());
+            const contentRoot = doc.querySelector('article, main') || doc.body;
+            const rawClean = (contentRoot ? contentRoot.textContent : '').replace(/\s+/g, ' ').trim();
+            articleDataCache.set(card, {
+              raw: rawClean,
+              normalized: normalizeText(rawClean)
+            });
+          })
+          .catch(() => {
+            articleDataCache.set(card, { raw: '', normalized: '' });
+          });
+      });
+
+      fullTextLoadingPromise = Promise.all(tasks).then(() => {
+        fullTextLoaded = true;
+      });
+
+      return fullTextLoadingPromise;
+    }
+
+    function extractSnippets(rawText, rawQuery, maxSnippets = 2) {
+      if (!rawText || !rawQuery) return [];
+
+      const lowerRaw = rawText.toLowerCase();
+      const lowerQuery = rawQuery.toLowerCase();
+      const snippets = [];
+      let searchFrom = 0;
+      const radius = 75;
+
+      while (snippets.length < maxSnippets) {
+        const matchIndex = lowerRaw.indexOf(lowerQuery, searchFrom);
+        if (matchIndex === -1) break;
+
+        let start = Math.max(0, matchIndex - radius);
+        let end = Math.min(rawText.length, matchIndex + rawQuery.length + radius);
+
+        if (start > 0) {
+          const nextSpace = rawText.indexOf(' ', start);
+          if (nextSpace !== -1 && nextSpace < matchIndex) start = nextSpace + 1;
+        }
+        if (end < rawText.length) {
+          const prevSpace = rawText.lastIndexOf(' ', end);
+          if (prevSpace > matchIndex + rawQuery.length) end = prevSpace;
+        }
+
+        const slice = rawText.slice(start, end).trim();
+        const regex = new RegExp(`(${escapeRegExp(rawQuery)})`, 'gi');
+        const highlightedHtml = escapeHtml(slice).replace(regex, '<mark>$1</mark>');
+
+        snippets.push(`${start > 0 ? '…' : ''}${highlightedHtml}${end < rawText.length ? '…' : ''}`);
+        searchFrom = end + 10;
+      }
+
+      return snippets;
+    }
+
+    function getActiveFilter() {
+      const activeBtn = document.querySelector('.filter-btn.active');
+      return activeBtn ? activeBtn.dataset.filter : 'all';
+    }
+
+    function setActiveFilter(filterValue) {
+      filterBtns.forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === filterValue);
+      });
+    }
+
+    function renderSearchMode(rawQuery, normalizedQuery) {
+      if (filterBar) filterBar.style.display = 'none';
+      if (articlesGrid) articlesGrid.style.display = 'none';
+      allArticles.forEach(card => {
+        card.style.display = 'none';
+      });
+
+      const matches = [];
+
+      allArticles.forEach(card => {
+        const meta = getCardMeta(card);
+        const cached = articleDataCache.get(card);
+        const cardFallbackRaw = card.textContent.replace(/\s+/g, ' ').trim();
+        const rawSource = (cached && cached.raw) ? cached.raw : cardFallbackRaw;
+        const normalizedSource = normalizeText(
+          [meta.title, meta.category, cardFallbackRaw, cached ? cached.normalized : '', card.dataset.keywords || ''].join(' ')
+        );
+
+        if (!normalizedSource.includes(normalizedQuery)) return;
+
+        const snippets = extractSnippets(rawSource, rawQuery, 2);
+        if (snippets.length > 0) {
+          snippets.forEach(snippetHtml => {
+            matches.push({
+              title: meta.title,
+              category: meta.category,
+              href: meta.href,
+              excerptHtml: snippetHtml
+            });
+          });
+        } else {
+          const summaryEl = card.querySelector('.featured-excerpt, .article-summary');
+          matches.push({
+            title: meta.title,
+            category: meta.category,
+            href: meta.href,
+            excerptHtml: escapeHtml(summaryEl ? summaryEl.textContent.trim() : '')
+          });
+        }
+      });
+
+      if (matches.length === 0) {
+        if (searchResultsPanel) {
+          searchResultsPanel.classList.remove('visible');
+          searchResultsPanel.innerHTML = '';
+        }
+        if (emptyState) {
+          emptyState.classList.add('visible');
+          if (emptyStateMessage) emptyStateMessage.textContent = noSearchMatchMessage;
+          if (resetFiltersBtn) resetFiltersBtn.style.display = 'inline-block';
+        }
+        return;
+      }
+
+      if (emptyState) emptyState.classList.remove('visible');
+
+      if (searchResultsPanel) {
+        const countLabel =
+          matches.length === 1
+            ? '1 trecho correspondente encontrado'
+            : `${matches.length} trechos correspondentes encontrados`;
+        searchResultsPanel.innerHTML =
+          `<div class="search-results-meta">${countLabel}</div>` +
+          matches
+            .map(
+              item => `
+              <a href="${escapeHtml(item.href)}" class="search-result-card">
+                <div class="search-result-header">
+                  <span class="search-result-title">${escapeHtml(item.title)}</span>
+                  <span class="topic-tag">${escapeHtml(item.category)}</span>
+                </div>
+                <p class="search-result-excerpt">${item.excerptHtml}</p>
+                <span class="search-result-cta">Ir para o artigo →</span>
+              </a>
+            `
+            )
+            .join('');
+        searchResultsPanel.classList.add('visible');
+      }
+    }
+
+    function applyFilters() {
+      const rawQuery = searchInput ? searchInput.value.trim() : '';
+      const normalizedQuery = normalizeText(rawQuery);
+
+      if (searchClear) {
+        searchClear.classList.toggle('visible', rawQuery.length > 0);
+      }
+
+      if (normalizedQuery !== '') {
+        if (!fullTextLoaded) {
+          preloadAllArticleBodies().then(() => {
+            if (normalizeText(searchInput.value) !== '') {
+              applyFilters();
+            }
+          });
+        }
+        renderSearchMode(rawQuery, normalizedQuery);
+        return;
+      }
+
+      if (searchResultsPanel) {
+        searchResultsPanel.classList.remove('visible');
+        searchResultsPanel.innerHTML = '';
+      }
+      if (filterBar) filterBar.style.display = '';
+
+      const selectedTopic = getActiveFilter();
+      let visibleCount = 0;
+      let visibleGridCount = 0;
+
+      allArticles.forEach(card => {
+        const isVisible = selectedTopic === 'all' || card.dataset.topic === selectedTopic;
+        card.style.display = isVisible ? '' : 'none';
+        if (isVisible) {
+          visibleCount++;
+          if (card.classList.contains('article-card')) {
+            visibleGridCount++;
+          }
+        }
+      });
+
+      if (articlesGrid) {
+        articlesGrid.style.display = visibleGridCount === 0 ? 'none' : '';
+      }
+
+      if (emptyState) {
+        const isEmpty = visibleCount === 0;
+        emptyState.classList.toggle('visible', isEmpty);
+        if (isEmpty && emptyStateMessage) {
+          emptyStateMessage.textContent = defaultTopicEmptyMessage;
+        }
+        if (resetFiltersBtn) {
+          resetFiltersBtn.style.display = isEmpty && selectedTopic !== 'all' ? 'inline-block' : 'none';
+        }
+      }
+    }
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        const selected = btn.dataset.filter;
-        filterBtns.forEach(b => b.classList.toggle('active', b === btn));
-
-        let visibleCount = 0;
-        allArticles.forEach(card => {
-          const match = selected === 'all' || card.dataset.topic === selected;
-          card.style.display = match ? '' : 'none';
-          if (match) visibleCount++;
-        });
-
-        emptyState.classList.toggle('visible', visibleCount === 0);
+        setActiveFilter(btn.dataset.filter);
+        applyFilters();
       });
     });
+
+    if (searchInput) {
+      searchInput.addEventListener('focus', preloadAllArticleBodies, { once: true });
+      searchInput.addEventListener('input', applyFilters);
+      searchInput.addEventListener('search', applyFilters);
+    }
+
+    if (searchClear && searchInput) {
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.focus();
+        applyFilters();
+      });
+    }
+
+    if (resetFiltersBtn) {
+      resetFiltersBtn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFilters();
+      });
+    }
 
     (function () {
       const pageUrl = window.location.href;

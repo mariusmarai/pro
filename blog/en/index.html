@@ -244,6 +244,54 @@
       max-width: 780px;
     }
 
+    /* Search Bar */
+    .search-box {
+      position: relative;
+      margin-bottom: 1.1rem;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.94rem;
+      padding: 0.72rem 2.5rem 0.72rem 1rem;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus {
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-clear {
+      position: absolute;
+      right: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover {
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
     /* Topic Filter Bar */
     .filter-bar {
       display: flex;
@@ -424,6 +472,20 @@
       margin-bottom: 2.75rem;
     }
     .empty-state.visible { display: block; }
+    .reset-filters-btn {
+      margin-top: 0.9rem;
+      background: var(--accent);
+      color: #0B1220;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .reset-filters-btn:hover { background: var(--accent-hover); }
 
     /* Newsletter Subscription Block */
     .newsletter-section {
@@ -618,6 +680,18 @@
       </p>
     </section>
 
+    <div class="search-box">
+      <input
+        type="search"
+        id="blog-search-input"
+        class="search-input"
+        placeholder="Search articles by keyword, topic, or framework..."
+        aria-label="Search articles"
+        autocomplete="off"
+      />
+      <button type="button" id="blog-search-clear" class="search-clear" aria-label="Clear search" title="Clear search">&times;</button>
+    </div>
+
     <div class="filter-bar" role="group" aria-label="Filter articles by topic">
       <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Articles</button>
       <button type="button" class="filter-btn" data-filter="ai-automation-ops" aria-pressed="false">AI, Automation &amp; Ops</button>
@@ -693,7 +767,10 @@
     </section>
 
     <div class="empty-state" id="empty-state" role="status">
-      Upcoming Articles in this topic are currently in editorial review. Subscribe below to receive them directly in your inbox.
+      <p id="empty-state-message">
+        Upcoming Articles in this topic are currently in editorial review. Subscribe below to receive them directly in your inbox.
+      </p>
+      <button type="button" id="reset-filters-btn" class="reset-filters-btn" style="display: none;">Reset search &amp; filters</button>
     </div>
 
     <section class="newsletter-section" id="newsletter-subscribe">
@@ -787,27 +864,121 @@
 
     const filterBtns = document.querySelectorAll('.filter-btn');
     const allArticles = document.querySelectorAll('.featured-card, .article-card');
+    const articlesGrid = document.getElementById('articles-grid');
+    const searchInput = document.getElementById('blog-search-input');
+    const searchClear = document.getElementById('blog-search-clear');
     const emptyState = document.getElementById('empty-state');
+    const emptyStateMessage = document.getElementById('empty-state-message');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
+    const defaultTopicEmptyMessage =
+      'Upcoming Articles in this topic are currently in editorial review. Subscribe below to receive them directly in your inbox.';
+    const noSearchMatchMessage =
+      'No matching articles found for your search or selected topic. Try another keyword or reset filters.';
+
+    function normalizeText(value) {
+      return (value || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+    }
+
+    function getActiveFilter() {
+      const activeBtn = document.querySelector('.filter-btn.active');
+      return activeBtn ? activeBtn.dataset.filter : 'all';
+    }
+
+    function applyFilters() {
+      const selectedTopic = getActiveFilter();
+      const rawQuery = searchInput ? searchInput.value.trim() : '';
+      const normalizedQuery = normalizeText(rawQuery);
+
+      if (searchClear) {
+        searchClear.classList.toggle('visible', rawQuery.length > 0);
+      }
+
+      let visibleCount = 0;
+      let visibleGridCount = 0;
+
+      allArticles.forEach(card => {
+        const matchesTopic = selectedTopic === 'all' || card.dataset.topic === selectedTopic;
+        const searchableText = normalizeText(
+          [
+            card.textContent || '',
+            card.dataset.keywords || '',
+            card.dataset.topic || ''
+          ].join(' ')
+        );
+        const matchesQuery = normalizedQuery === '' || searchableText.includes(normalizedQuery);
+        const isVisible = matchesTopic && matchesQuery;
+
+        card.style.display = isVisible ? '' : 'none';
+        if (isVisible) {
+          visibleCount++;
+          if (card.classList.contains('article-card')) {
+            visibleGridCount++;
+          }
+        }
+      });
+
+      if (articlesGrid) {
+        articlesGrid.style.display = visibleGridCount === 0 ? 'none' : '';
+      }
+
+      if (emptyState) {
+        const isEmpty = visibleCount === 0;
+        emptyState.classList.toggle('visible', isEmpty);
+
+        if (isEmpty && emptyStateMessage) {
+          emptyStateMessage.textContent =
+            normalizedQuery !== '' ? noSearchMatchMessage : defaultTopicEmptyMessage;
+        }
+        if (resetFiltersBtn) {
+          resetFiltersBtn.style.display =
+            isEmpty && (normalizedQuery !== '' || selectedTopic !== 'all')
+              ? 'inline-block'
+              : 'none';
+        }
+      }
+    }
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        const selected = btn.dataset.filter;
         filterBtns.forEach(b => {
           const isSelected = b === btn;
           b.classList.toggle('active', isSelected);
           b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
         });
-
-        let visibleCount = 0;
-        allArticles.forEach(card => {
-          const match = selected === 'all' || card.dataset.topic === selected;
-          card.style.display = match ? '' : 'none';
-          if (match) visibleCount++;
-        });
-
-        emptyState.classList.toggle('visible', visibleCount === 0);
+        applyFilters();
       });
     });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+      searchInput.addEventListener('search', applyFilters);
+    }
+
+    if (searchClear && searchInput) {
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.focus();
+        applyFilters();
+      });
+    }
+
+    if (resetFiltersBtn) {
+      resetFiltersBtn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+        filterBtns.forEach(b => {
+          const isAll = b === allBtn;
+          b.classList.toggle('active', isAll);
+          b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+        });
+        applyFilters();
+      });
+    }
 
     (function () {
       const pageUrl = window.location.href;

@@ -843,6 +843,23 @@
         </div>
       </article>
 
+      <article class="article-card" data-topic="career-remote-hybridskills">
+        <div>
+          <div class="card-top-row">
+            <span class="topic-tag">Career, Remote &amp; Hybrid Skills</span>
+            <span class="read-time">6 min read</span>
+          </div>
+          <h3><a href="remote-executive-leadership-operational-clarity.html">Remote Executive Leadership and Operational Clarity: Leading High-Accountability Teams Across Time Zones</a></h3>
+          <p class="article-summary">
+            How remote executives establish operational clarity, decision ownership, and measurable execution across distributed teams without status-meeting theater.
+          </p>
+        </div>
+        <div class="card-bottom-row">
+          <span class="pub-date">December 2026</span>
+          <a href="remote-executive-leadership-operational-clarity.html" class="read-link">Read →</a>
+        </div>
+      </article>
+
       <article class="article-card" data-topic="market-trends-pulse">
         <div>
           <div class="card-top-row">
@@ -857,6 +874,23 @@
         <div class="card-bottom-row">
           <span class="pub-date">November 2026</span>
           <a href="industrial-ai-compute-energy-bottlenecks.html" class="read-link">Read →</a>
+        </div>
+      </article>
+
+      <article class="article-card" data-topic="market-trends-pulse">
+        <div>
+          <div class="card-top-row">
+            <span class="topic-tag">Market Trends &amp; Pulse</span>
+            <span class="read-time">6 min read</span>
+          </div>
+          <h3><a href="market-signals-capital-energy-execution.html">Market Signals, Capital, Energy &amp; Execution: Reading Real Shifts Beneath the Noise</a></h3>
+          <p class="article-summary">
+            How executive operators separate durable shifts in capital allocation, energy constraints, and commercial demand from short-term market noise.
+          </p>
+        </div>
+        <div class="card-bottom-row">
+          <span class="pub-date">December 2026</span>
+          <a href="market-signals-capital-energy-execution.html" class="read-link">Read →</a>
         </div>
       </article>
     </section>
@@ -1094,7 +1128,6 @@
     }
 
     function renderSearchMode(rawQuery, normalizedQuery) {
-      // Ascunde bara de categorii și toate cadranele/cardurile de articole
       if (filterBar) filterBar.style.display = 'none';
       if (articlesGrid) articlesGrid.style.display = 'none';
       allArticles.forEach(card => {
@@ -1125,7 +1158,6 @@
             });
           });
         } else {
-          // Fallback dacă termenul a fost găsit prin normalizare de diacritice
           const summaryEl = card.querySelector('.featured-excerpt, .article-summary');
           matches.push({
             title: meta.title,
@@ -1181,7 +1213,6 @@
         searchClear.classList.toggle('visible', rawQuery.length > 0);
       }
 
-      // Mod căutare activă: rezultatele apar imediat sub bara de căutare, iar categoriile și cardurile dispar
       if (normalizedQuery !== '') {
         if (!fullTextLoaded) {
           preloadAllArticleBodies().then(() => {
@@ -1194,7 +1225,6 @@
         return;
       }
 
-      // Mod normal (căutare goală): revin bara de categorii și cardurile
       if (searchResultsPanel) {
         searchResultsPanel.classList.remove('visible');
         searchResultsPanel.innerHTML = '';

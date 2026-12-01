@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
@@ -214,20 +214,61 @@
       margin: 0 auto;
       padding: 2.5rem 1.25rem 4.5rem;
     }
-    .breadcrumb {
-      display: flex;
-      flex-wrap: wrap;
+    .back-link {
+      display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      font-size: 0.84rem;
+      gap: 0.4rem;
       color: var(--text-muted);
-      margin-bottom: 1.5rem;
-    }
-    .breadcrumb a {
-      color: var(--cyan);
       text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1.75rem;
+      transition: color 0.2s ease, transform 0.15s ease;
     }
-    .breadcrumb a:hover { text-decoration: underline; }
+    .back-link:hover {
+      color: var(--accent);
+      transform: translateX(-2px);
+    }
+    .bottom-back-wrap {
+      margin-top: 2.25rem;
+    }
+    .bottom-back-wrap .back-link {
+      margin-bottom: 0;
+    }
+    .scroll-top-btn {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 9990;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background 0.2s ease, visibility 0.2s ease;
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .scroll-top-btn:hover {
+      color: var(--accent);
+      background: var(--bg-card);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
 
     .article-header {
       margin-bottom: 2.25rem;
@@ -540,11 +581,7 @@
   </header>
 
   <main class="article-container">
-    <nav class="breadcrumb" aria-label="Percorso di navigazione">
-      <a href="./">Blog</a>
-      <span>/</span>
-      <span>Career, Remote &amp; Hybrid Skills</span>
-    </nav>
+    <a href="./" class="back-link">← Torna al Blog di mariusmarAI</a>
 
     <header class="article-header">
       <span class="topic-tag">Career, Remote &amp; Hybrid Skills</span>
@@ -682,6 +719,9 @@
         <a href="./#newsletter-subscribe" class="cta-btn">Iscriviti agli Aggiornamenti via Email →</a>
       </div>
     </article>
+    <div class="bottom-back-wrap">
+      <a href="./" class="back-link">← Torna al Blog di mariusmarAI</a>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -722,7 +762,21 @@
       hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       hamburgerBtn.textContent = isOpen ? '✕' : '☰';
     });
+    const scrollTopBtn = document.getElementById('scroll-top-btn');
+    if (scrollTopBtn) {
+      const toggleScrollTop = () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (window.scrollY / docHeight) : 0;
+        scrollTopBtn.classList.toggle('visible', progress >= 0.65 || window.scrollY > 900);
+      };
+      window.addEventListener('scroll', toggleScrollTop, { passive: true });
+      toggleScrollTop();
+      scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
   </script>
   <script src="../../cookie-consent.js" defer></script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Torna su" title="Torna su">↑</button>
 </body>
 </html>

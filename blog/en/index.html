@@ -859,172 +859,195 @@
     </div>
   </footer>
 
-  <script>
-    try { localStorage.setItem('mariusmarai_lang', 'en'); } catch (e) {}
+<script>
+  try { localStorage.setItem('mariusmarai_lang', 'en'); } catch (e) {}
 
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        try { localStorage.setItem('mariusmarai_lang', btn.dataset.lang); } catch (e) {}
-      });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      try { localStorage.setItem('mariusmarai_lang', btn.dataset.lang); } catch (e) {}
+    });
+  });
+
+  const hamburgerBtn = document.getElementById('hamburger-btn');
+  const navDrawer = document.getElementById('nav-drawer');
+  hamburgerBtn.addEventListener('click', () => {
+    const isOpen = navDrawer.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    hamburgerBtn.textContent = isOpen ? '✕' : '☰';
+  });
+
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const allArticles = Array.from(document.querySelectorAll('.featured-card, .article-card'));
+  const articlesGrid = document.getElementById('articles-grid');
+  const searchInput = document.getElementById('blog-search-input');
+  const searchClear = document.getElementById('blog-search-clear');
+  const emptyState = document.getElementById('empty-state');
+  const emptyStateMessage = document.getElementById('empty-state-message');
+  const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
+  const defaultTopicEmptyMessage =
+    'Upcoming Articles in this topic are currently in editorial review. Subscribe below to receive them directly in your inbox.';
+  const noSearchMatchMessage =
+    'No matching articles found for your search or selected topic. Try another keyword or reset filters.';
+
+  function normalizeText(value) {
+    return (value || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // Cache în memorie pentru conținutul complet al fiecărui articol
+  const fullTextCache = new Map();
+  let fullTextLoaded = false;
+  let fullTextLoadingPromise = null;
+
+  function preloadAllArticleBodies() {
+    if (fullTextLoaded) return Promise.resolve();
+    if (fullTextLoadingPromise) return fullTextLoadingPromise;
+
+    const tasks = allArticles.map(card => {
+      const linkEl = card.querySelector('h2 a, h3 a, a.read-link');
+      const href = linkEl ? linkEl.getAttribute('href') : null;
+      if (!href) return Promise.resolve();
+
+      return fetch(href)
+        .then(res => (res.ok ? res.text() : ''))
+        .then(html => {
+          if (!html) return;
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          // Elimină header, nav, footer și scripturi ca să indexeze doar conținutul real al articolului
+          doc.querySelectorAll('header, nav, footer, script, style, .newsletter-section').forEach(el => el.remove());
+          const contentRoot = doc.querySelector('article, main') || doc.body;
+          fullTextCache.set(card, normalizeText(contentRoot ? contentRoot.textContent : ''));
+        })
+        .catch(() => {
+          fullTextCache.set(card, '');
+        });
     });
 
-    const hamburgerBtn = document.getElementById('hamburger-btn');
-    const navDrawer = document.getElementById('nav-drawer');
-    hamburgerBtn.addEventListener('click', () => {
-      const isOpen = navDrawer.classList.toggle('open');
-      hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      hamburgerBtn.textContent = isOpen ? '✕' : '☰';
+    fullTextLoadingPromise = Promise.all(tasks).then(() => {
+      fullTextLoaded = true;
     });
 
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const allArticles = document.querySelectorAll('.featured-card, .article-card');
-    const articlesGrid = document.getElementById('articles-grid');
-    const searchInput = document.getElementById('blog-search-input');
-    const searchClear = document.getElementById('blog-search-clear');
-    const emptyState = document.getElementById('empty-state');
-    const emptyStateMessage = document.getElementById('empty-state-message');
-    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+    return fullTextLoadingPromise;
+  }
 
-    const defaultTopicEmptyMessage =
-      'Upcoming Articles in this topic are currently in editorial review. Subscribe below to receive them directly in your inbox.';
-    const noSearchMatchMessage =
-      'No matching articles found for your search or selected topic. Try another keyword or reset filters.';
+  function getActiveFilter() {
+    const activeBtn = document.querySelector('.filter-btn.active');
+    return activeBtn ? activeBtn.dataset.filter : 'all';
+  }
 
-    function normalizeText(value) {
-      return (value || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .trim();
+  function applyFilters() {
+    const selectedTopic = getActiveFilter();
+    const rawQuery = searchInput ? searchInput.value.trim() : '';
+    const normalizedQuery = normalizeText(rawQuery);
+
+    if (searchClear) {
+      searchClear.classList.toggle('visible', rawQuery.length > 0);
     }
 
-    function getActiveFilter() {
-      const activeBtn = document.querySelector('.filter-btn.active');
-      return activeBtn ? activeBtn.dataset.filter : 'all';
-    }
-
-    function applyFilters() {
-      const selectedTopic = getActiveFilter();
-      const rawQuery = searchInput ? searchInput.value.trim() : '';
-      const normalizedQuery = normalizeText(rawQuery);
-
-      if (searchClear) {
-        searchClear.classList.toggle('visible', rawQuery.length > 0);
-      }
-
-      let visibleCount = 0;
-      let visibleGridCount = 0;
-
-      allArticles.forEach(card => {
-        const matchesTopic = selectedTopic === 'all' || card.dataset.topic === selectedTopic;
-        const searchableText = normalizeText(
-          [
-            card.textContent || '',
-            card.dataset.keywords || '',
-            card.dataset.topic || ''
-          ].join(' ')
-        );
-        const matchesQuery = normalizedQuery === '' || searchableText.includes(normalizedQuery);
-        const isVisible = matchesTopic && matchesQuery;
-
-        card.style.display = isVisible ? '' : 'none';
-        if (isVisible) {
-          visibleCount++;
-          if (card.classList.contains('article-card')) {
-            visibleGridCount++;
-          }
+    // Pornește încărcarea full-text la prima tastare și re-filtrează automat când e gata
+    if (normalizedQuery !== '' && !fullTextLoaded) {
+      preloadAllArticleBodies().then(() => {
+        if (normalizeText(searchInput.value) !== '') {
+          applyFilters();
         }
       });
-
-      if (articlesGrid) {
-        articlesGrid.style.display = visibleGridCount === 0 ? 'none' : '';
-      }
-
-      if (emptyState) {
-        const isEmpty = visibleCount === 0;
-        emptyState.classList.toggle('visible', isEmpty);
-
-        if (isEmpty && emptyStateMessage) {
-          emptyStateMessage.textContent =
-            normalizedQuery !== '' ? noSearchMatchMessage : defaultTopicEmptyMessage;
-        }
-        if (resetFiltersBtn) {
-          resetFiltersBtn.style.display =
-            isEmpty && (normalizedQuery !== '' || selectedTopic !== 'all')
-              ? 'inline-block'
-              : 'none';
-        }
-      }
     }
 
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => {
-          const isSelected = b === btn;
-          b.classList.toggle('active', isSelected);
-          b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-        });
-        applyFilters();
-      });
+    let visibleCount = 0;
+    let visibleGridCount = 0;
+
+    allArticles.forEach(card => {
+      const matchesTopic = selectedTopic === 'all' || card.dataset.topic === selectedTopic;
+      const cardSummaryText = normalizeText(
+        [
+          card.textContent || '',
+          card.dataset.keywords || '',
+          card.dataset.topic || ''
+        ].join(' ')
+      );
+      const articleBodyText = fullTextCache.get(card) || '';
+      const matchesQuery =
+        normalizedQuery === '' ||
+        cardSummaryText.includes(normalizedQuery) ||
+        articleBodyText.includes(normalizedQuery);
+
+      const isVisible = matchesTopic && matchesQuery;
+
+      card.style.display = isVisible ? '' : 'none';
+      if (isVisible) {
+        visibleCount++;
+        if (card.classList.contains('article-card')) {
+          visibleGridCount++;
+        }
+      }
     });
 
-    if (searchInput) {
-      searchInput.addEventListener('input', applyFilters);
-      searchInput.addEventListener('search', applyFilters);
+    if (articlesGrid) {
+      articlesGrid.style.display = visibleGridCount === 0 ? 'none' : '';
     }
 
-    if (searchClear && searchInput) {
-      searchClear.addEventListener('click', () => {
-        searchInput.value = '';
-        searchInput.focus();
-        applyFilters();
-      });
-    }
+    if (emptyState) {
+      const isEmpty = visibleCount === 0;
+      emptyState.classList.toggle('visible', isEmpty);
 
-    if (resetFiltersBtn) {
-      resetFiltersBtn.addEventListener('click', () => {
-        if (searchInput) searchInput.value = '';
-        const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
-        filterBtns.forEach(b => {
-          const isAll = b === allBtn;
-          b.classList.toggle('active', isAll);
-          b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
-        });
-        applyFilters();
-      });
-    }
-
-    (function () {
-      const pageUrl = window.location.href;
-      const encodedUrl = encodeURIComponent(pageUrl);
-      const encodedTitle = encodeURIComponent(document.title);
-
-      const li = document.getElementById('share-linkedin');
-      const wa = document.getElementById('share-whatsapp');
-      const em = document.getElementById('share-email');
-      const cp = document.getElementById('share-copy');
-
-      if (li) li.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
-      if (wa) wa.href = `https://api.whatsapp.com/send?text=${encodedTitle}%20-%20${encodedUrl}`;
-      if (em) em.href = `mailto:?subject=${encodedTitle}&body=${encodedTitle}%0A${encodedUrl}`;
-
-      if (cp) {
-        cp.addEventListener('click', function () {
-          navigator.clipboard.writeText(pageUrl).then(function () {
-            const copyIcon = document.getElementById('icon-copy');
-            const checkIcon = document.getElementById('icon-check');
-            if (!copyIcon || !checkIcon) return;
-            copyIcon.style.display = 'none';
-            checkIcon.style.display = 'block';
-            setTimeout(function () {
-              checkIcon.style.display = 'none';
-              copyIcon.style.display = 'block';
-            }, 2000);
-          });
-        });
+      if (isEmpty && emptyStateMessage) {
+        emptyStateMessage.textContent =
+          normalizedQuery !== '' ? noSearchMatchMessage : defaultTopicEmptyMessage;
       }
-    })();
-  </script>
+      if (resetFiltersBtn) {
+        resetFiltersBtn.style.display =
+          isEmpty && (normalizedQuery !== '' || selectedTopic !== 'all')
+            ? 'inline-block'
+            : 'none';
+      }
+    }
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => {
+        const isSelected = b === btn;
+        b.classList.toggle('active', isSelected);
+        b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
+      applyFilters();
+    });
+  });
+
+  if (searchInput) {
+    // Pre-încarcă articolele și când dai click/focus în bara de căutare, ca rezultatul să fie instant
+    searchInput.addEventListener('focus', preloadAllArticleBodies, { once: true });
+    searchInput.addEventListener('input', applyFilters);
+    searchInput.addEventListener('search', applyFilters);
+  }
+
+  if (searchClear && searchInput) {
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+      applyFilters();
+    });
+  }
+
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+      filterBtns.forEach(b => {
+        const isAll = b === allBtn;
+        b.classList.toggle('active', isAll);
+        b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+      });
+      applyFilters();
+    });
+  }
+</script>
   <script src="../../cookie-consent.js" defer></script>
 </body>
 </html>

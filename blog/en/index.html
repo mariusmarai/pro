@@ -306,6 +306,49 @@
   color: var(--accent);
   background: rgba(255, 255, 255, 0.05);
 }
+    /* Search Match Snippets */
+.search-snippets {
+  margin-top: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.search-snippet-link {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cyan);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+.search-snippet-link:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  border-left-color: var(--accent);
+  color: var(--text-primary);
+  transform: translateX(2px);
+}
+.search-snippet-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+  margin-bottom: 0.2rem;
+}
+.search-snippet-link mark {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  padding: 0.05rem 0.25rem;
+  border-radius: 4px;
+}
     /* Topic Filter Bar */
     .filter-bar {
       display: flex;

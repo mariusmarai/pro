@@ -247,7 +247,7 @@
     /* Search Bar */
     .search-box {
       position: relative;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.15rem;
     }
     .search-input {
       width: 100%;
@@ -314,48 +314,75 @@
       }
     }
 
-    /* Search Match Snippets */
-    .search-snippets {
-      margin-top: 0.95rem;
-      display: flex;
+    /* Live Search Results Panel (Directly under Search Bar) */
+    .search-results-panel {
+      display: none;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
     }
-    .search-snippet-link {
+    .search-results-panel.visible {
+      display: flex;
+    }
+    .search-results-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .search-result-card {
       display: block;
       text-decoration: none;
-      background: var(--bg-primary);
+      background: var(--bg-secondary);
       border: 1px solid var(--border);
       border-left: 3px solid var(--cyan);
-      border-radius: 8px;
-      padding: 0.65rem 0.85rem;
-      font-size: 0.84rem;
-      line-height: 1.55;
-      color: var(--text-secondary);
+      border-radius: 12px;
+      padding: 1.05rem 1.2rem;
       transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
     }
-    .search-snippet-link:hover {
-      background: var(--bg-card-hover);
+    .search-result-card:hover {
+      background: var(--bg-card);
       border-color: var(--border-strong);
       border-left-color: var(--accent);
-      color: var(--text-primary);
       transform: translateX(2px);
     }
-    .search-snippet-label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--cyan);
-      margin-bottom: 0.2rem;
+    .search-result-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
     }
-    .search-snippet-link mark {
+    .search-result-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+    .search-result-card:hover .search-result-title {
+      color: var(--accent);
+    }
+    .search-result-excerpt {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 0.6rem;
+    }
+    .search-result-excerpt mark {
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 700;
       padding: 0.05rem 0.25rem;
       border-radius: 4px;
+    }
+    .search-result-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
     }
 
     /* Topic Filter Bar */
@@ -758,7 +785,9 @@
       <button type="button" id="blog-search-clear" class="search-clear" aria-label="Clear search" title="Clear search">&times;</button>
     </div>
 
-    <div class="filter-bar" role="group" aria-label="Filter articles by topic">
+    <div id="search-results-panel" class="search-results-panel" aria-live="polite"></div>
+
+    <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter articles by topic">
       <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Articles</button>
       <button type="button" class="filter-btn" data-filter="ai-automation-ops" aria-pressed="false">AI, Automation &amp; Ops</button>
       <button type="button" class="filter-btn" data-filter="business-geo-fintech" aria-pressed="false">Business, Geo &amp; FinTech</button>
@@ -928,11 +957,13 @@
       hamburgerBtn.textContent = isOpen ? '✕' : '☰';
     });
 
+    const filterBar = document.getElementById('filter-bar');
     const filterBtns = document.querySelectorAll('.filter-btn');
     const allArticles = Array.from(document.querySelectorAll('.featured-card, .article-card'));
     const articlesGrid = document.getElementById('articles-grid');
     const searchInput = document.getElementById('blog-search-input');
     const searchClear = document.getElementById('blog-search-clear');
+    const searchResultsPanel = document.getElementById('search-results-panel');
     const emptyState = document.getElementById('empty-state');
     const emptyStateMessage = document.getElementById('empty-state-message');
     const resetFiltersBtn = document.getElementById('reset-filters-btn');
@@ -940,7 +971,7 @@
     const defaultTopicEmptyMessage =
       'Upcoming Articles in this topic are currently in editorial review. Subscribe below to receive them directly in your inbox.';
     const noSearchMatchMessage =
-      'No matching articles found for your search or selected topic. Try another keyword or reset filters.';
+      'No matching articles found for your keyword. Try another term or clear search.';
 
     function normalizeText(value) {
       return (value || '')
@@ -968,16 +999,26 @@
     let fullTextLoaded = false;
     let fullTextLoadingPromise = null;
 
+    function getCardMeta(card) {
+      const titleEl = card.querySelector('h2 a, h3 a');
+      const topicEl = card.querySelector('.topic-tag');
+      const href = titleEl ? titleEl.getAttribute('href') : '';
+      return {
+        title: titleEl ? titleEl.textContent.trim() : '',
+        category: topicEl ? topicEl.textContent.trim() : '',
+        href: href
+      };
+    }
+
     function preloadAllArticleBodies() {
       if (fullTextLoaded) return Promise.resolve();
       if (fullTextLoadingPromise) return fullTextLoadingPromise;
 
       const tasks = allArticles.map(card => {
-        const linkEl = card.querySelector('h2 a, h3 a, a.read-link');
-        const href = linkEl ? linkEl.getAttribute('href') : '';
-        if (!href) return Promise.resolve();
+        const meta = getCardMeta(card);
+        if (!meta.href) return Promise.resolve();
 
-        return fetch(href)
+        return fetch(meta.href)
           .then(res => (res.ok ? res.text() : ''))
           .then(html => {
             if (!html) return;
@@ -988,12 +1029,11 @@
             const rawClean = (contentRoot ? contentRoot.textContent : '').replace(/\s+/g, ' ').trim();
             articleDataCache.set(card, {
               raw: rawClean,
-              normalized: normalizeText(rawClean),
-              href: href
+              normalized: normalizeText(rawClean)
             });
           })
           .catch(() => {
-            articleDataCache.set(card, { raw: '', normalized: '', href: href });
+            articleDataCache.set(card, { raw: '', normalized: '' });
           });
       });
 
@@ -1005,13 +1045,13 @@
     }
 
     function extractSnippets(rawText, rawQuery, maxSnippets = 2) {
-      if (!rawText || !rawQuery || rawQuery.length < 2) return [];
+      if (!rawText || !rawQuery) return [];
 
       const lowerRaw = rawText.toLowerCase();
       const lowerQuery = rawQuery.toLowerCase();
       const snippets = [];
       let searchFrom = 0;
-      const radius = 68;
+      const radius = 75;
 
       while (snippets.length < maxSnippets) {
         const matchIndex = lowerRaw.indexOf(lowerQuery, searchFrom);
@@ -1030,63 +1070,14 @@
         }
 
         const slice = rawText.slice(start, end).trim();
-        const matchedExactPhrase = rawText.slice(matchIndex, matchIndex + rawQuery.length);
         const regex = new RegExp(`(${escapeRegExp(rawQuery)})`, 'gi');
         const highlightedHtml = escapeHtml(slice).replace(regex, '<mark>$1</mark>');
 
-        snippets.push({
-          html: `${start > 0 ? '…' : ''}${highlightedHtml}${end < rawText.length ? '…' : ''}`,
-          exactTerm: matchedExactPhrase
-        });
-
+        snippets.push(`${start > 0 ? '…' : ''}${highlightedHtml}${end < rawText.length ? '…' : ''}`);
         searchFrom = end + 10;
       }
 
       return snippets;
-    }
-
-    function renderCardSnippets(card, rawQuery) {
-      let container = card.querySelector('.search-snippets');
-
-      if (!rawQuery || rawQuery.length < 2) {
-        if (container) container.remove();
-        return;
-      }
-
-      const cached = articleDataCache.get(card);
-      const linkEl = card.querySelector('h2 a, h3 a, a.read-link');
-      const href = (cached && cached.href) || (linkEl ? linkEl.getAttribute('href') : '');
-      const sourceText = (cached && cached.raw) || card.textContent.replace(/\s+/g, ' ').trim();
-      const snippets = extractSnippets(sourceText, rawQuery, 2);
-
-      if (snippets.length === 0) {
-        if (container) container.remove();
-        return;
-      }
-
-      if (!container) {
-        container = document.createElement('div');
-        container.className = 'search-snippets';
-        const bottomRow = card.querySelector('.card-bottom-row');
-        if (bottomRow) {
-          card.insertBefore(container, bottomRow);
-        } else {
-          card.appendChild(container);
-        }
-      }
-
-      container.innerHTML = snippets
-        .map((item, idx) => {
-          const targetUrl = `${href}#:~:text=${encodeURIComponent(item.exactTerm)}`;
-          const label = snippets.length > 1 ? `Match ${idx + 1} · Jump to section →` : 'Matched excerpt · Jump to section →';
-          return `
-            <a href="${escapeHtml(targetUrl)}" class="search-snippet-link">
-              <span class="search-snippet-label">${label}</span>
-              <span>${item.html}</span>
-            </a>
-          `;
-        })
-        .join('');
     }
 
     function getActiveFilter() {
@@ -1102,22 +1093,87 @@
       });
     }
 
-    function cardMatchesQuery(card, normalizedQuery) {
-      if (normalizedQuery === '') return true;
-      const cardSummaryText = normalizeText(
-        [
-          card.textContent || '',
-          card.dataset.keywords || '',
-          card.dataset.topic || ''
-        ].join(' ')
-      );
-      const cached = articleDataCache.get(card);
-      const articleBodyText = cached ? cached.normalized : '';
-      return cardSummaryText.includes(normalizedQuery) || articleBodyText.includes(normalizedQuery);
+    function renderSearchMode(rawQuery, normalizedQuery) {
+      // Ascunde bara de categorii și toate cadranele/cardurile de articole
+      if (filterBar) filterBar.style.display = 'none';
+      if (articlesGrid) articlesGrid.style.display = 'none';
+      allArticles.forEach(card => {
+        card.style.display = 'none';
+      });
+
+      const matches = [];
+
+      allArticles.forEach(card => {
+        const meta = getCardMeta(card);
+        const cached = articleDataCache.get(card);
+        const cardFallbackRaw = card.textContent.replace(/\s+/g, ' ').trim();
+        const rawSource = (cached && cached.raw) ? cached.raw : cardFallbackRaw;
+        const normalizedSource = normalizeText(
+          [meta.title, meta.category, cardFallbackRaw, cached ? cached.normalized : '', card.dataset.keywords || ''].join(' ')
+        );
+
+        if (!normalizedSource.includes(normalizedQuery)) return;
+
+        const snippets = extractSnippets(rawSource, rawQuery, 2);
+        if (snippets.length > 0) {
+          snippets.forEach(snippetHtml => {
+            matches.push({
+              title: meta.title,
+              category: meta.category,
+              href: meta.href,
+              excerptHtml: snippetHtml
+            });
+          });
+        } else {
+          // Fallback dacă termenul a fost găsit prin normalizare de diacritice
+          const summaryEl = card.querySelector('.featured-excerpt, .article-summary');
+          matches.push({
+            title: meta.title,
+            category: meta.category,
+            href: meta.href,
+            excerptHtml: escapeHtml(summaryEl ? summaryEl.textContent.trim() : '')
+          });
+        }
+      });
+
+      if (matches.length === 0) {
+        if (searchResultsPanel) {
+          searchResultsPanel.classList.remove('visible');
+          searchResultsPanel.innerHTML = '';
+        }
+        if (emptyState) {
+          emptyState.classList.add('visible');
+          if (emptyStateMessage) emptyStateMessage.textContent = noSearchMatchMessage;
+          if (resetFiltersBtn) resetFiltersBtn.style.display = 'inline-block';
+        }
+        return;
+      }
+
+      if (emptyState) emptyState.classList.remove('visible');
+
+      if (searchResultsPanel) {
+        const countLabel = matches.length === 1 ? '1 matching excerpt found' : `${matches.length} matching excerpts found`;
+        searchResultsPanel.innerHTML =
+          `<div class="search-results-meta">${countLabel}</div>` +
+          matches
+            .map(
+              item => `
+              <a href="${escapeHtml(item.href)}" class="search-result-card">
+                <div class="search-result-header">
+                  <span class="search-result-title">${escapeHtml(item.title)}</span>
+                  <span class="topic-tag">${escapeHtml(item.category)}</span>
+                </div>
+                <p class="search-result-excerpt">${item.excerptHtml}</p>
+                <span class="search-result-cta">Go to article →</span>
+              </a>
+            `
+            )
+            .join('');
+        searchResultsPanel.classList.add('visible');
+      }
     }
 
     function applyFilters() {
-      let selectedTopic = getActiveFilter();
       const rawQuery = searchInput ? searchInput.value.trim() : '';
       const normalizedQuery = normalizeText(rawQuery);
 
@@ -1125,46 +1181,38 @@
         searchClear.classList.toggle('visible', rawQuery.length > 0);
       }
 
-      if (normalizedQuery !== '' && !fullTextLoaded) {
-        preloadAllArticleBodies().then(() => {
-          if (normalizeText(searchInput.value) !== '') {
-            applyFilters();
-          }
-        });
-      }
-
-      // Dacă utilizatorul caută un termen și categoria activă nu are potriviri,
-      // dar există potriviri în alte categorii, revenim automat la "All Articles".
-      if (normalizedQuery !== '' && selectedTopic !== 'all') {
-        const matchesInCurrentTopic = allArticles.some(
-          card => card.dataset.topic === selectedTopic && cardMatchesQuery(card, normalizedQuery)
-        );
-        const matchesAcrossAllTopics = allArticles.some(
-          card => cardMatchesQuery(card, normalizedQuery)
-        );
-        if (!matchesInCurrentTopic && matchesAcrossAllTopics) {
-          selectedTopic = 'all';
-          setActiveFilter('all');
+      // Mod căutare activă: rezultatele apar imediat sub bara de căutare, iar categoriile și cardurile dispar
+      if (normalizedQuery !== '') {
+        if (!fullTextLoaded) {
+          preloadAllArticleBodies().then(() => {
+            if (normalizeText(searchInput.value) !== '') {
+              applyFilters();
+            }
+          });
         }
+        renderSearchMode(rawQuery, normalizedQuery);
+        return;
       }
 
+      // Mod normal (căutare goală): revin bara de categorii și cardurile
+      if (searchResultsPanel) {
+        searchResultsPanel.classList.remove('visible');
+        searchResultsPanel.innerHTML = '';
+      }
+      if (filterBar) filterBar.style.display = '';
+
+      const selectedTopic = getActiveFilter();
       let visibleCount = 0;
       let visibleGridCount = 0;
 
       allArticles.forEach(card => {
-        const matchesTopic = selectedTopic === 'all' || card.dataset.topic === selectedTopic;
-        const matchesQuery = cardMatchesQuery(card, normalizedQuery);
-        const isVisible = matchesTopic && matchesQuery;
-
+        const isVisible = selectedTopic === 'all' || card.dataset.topic === selectedTopic;
         card.style.display = isVisible ? '' : 'none';
         if (isVisible) {
           visibleCount++;
           if (card.classList.contains('article-card')) {
             visibleGridCount++;
           }
-          renderCardSnippets(card, rawQuery);
-        } else {
-          renderCardSnippets(card, '');
         }
       });
 
@@ -1175,16 +1223,11 @@
       if (emptyState) {
         const isEmpty = visibleCount === 0;
         emptyState.classList.toggle('visible', isEmpty);
-
         if (isEmpty && emptyStateMessage) {
-          emptyStateMessage.textContent =
-            normalizedQuery !== '' ? noSearchMatchMessage : defaultTopicEmptyMessage;
+          emptyStateMessage.textContent = defaultTopicEmptyMessage;
         }
         if (resetFiltersBtn) {
-          resetFiltersBtn.style.display =
-            isEmpty && (normalizedQuery !== '' || selectedTopic !== 'all')
-              ? 'inline-block'
-              : 'none';
+          resetFiltersBtn.style.display = isEmpty && selectedTopic !== 'all' ? 'inline-block' : 'none';
         }
       }
     }

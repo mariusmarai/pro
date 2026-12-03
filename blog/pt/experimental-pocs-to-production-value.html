@@ -914,10 +914,49 @@
   </script>
   <script src="../../cookie-consent.js" defer></script>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
-  <script id="marius-a11y-runtime">
+    <script id="marius-a11y-runtime">
     (function () {
-      var TURN_ON_TEXT = "Ativar";
-      var TURN_OFF_TEXT = "Desativar";
+      var I18N = {
+        en: { btn: "Accessibility", region: "Accessibility settings", size: "Text size", contrast: "High contrast", on: "Turn On", off: "Turn Off", reset: "Reset", linkedin: "mariusmarAI on LinkedIn", copy: "© mariusmarAI. Global Operations, Commercial Leadership & AI-Driven Transformation.", terms: "Terms & Conditions", privacy: "Privacy Policy" },
+        ro: { btn: "Accesibilitate", region: "Setări de accesibilitate", size: "Dimensiune text", contrast: "Contrast ridicat", on: "Activează", off: "Dezactivează", reset: "Resetează", linkedin: "mariusmarAI pe LinkedIn", copy: "© mariusmarAI. Operațiuni Globale, Leadership Comercial și Transformare bazată pe IA.", terms: "Termeni și Condiții", privacy: "Politica de Confidențialitate" },
+        fr: { btn: "Accessibilité", region: "Paramètres d'accessibilité", size: "Taille du texte", contrast: "Contraste élevé", on: "Activer", off: "Désactiver", reset: "Réinitialiser", linkedin: "mariusmarAI sur LinkedIn", copy: "© mariusmarAI. Opérations Globales, Leadership Commercial et Transformation pilotée par l'IA.", terms: "Conditions Générales", privacy: "Politique de Confidentialité" },
+        es: { btn: "Accesibilidad", region: "Configuración de accesibilidad", size: "Tamaño de texto", contrast: "Alto contraste", on: "Activar", off: "Desactivar", reset: "Restablecer", linkedin: "mariusmarAI en LinkedIn", copy: "© mariusmarAI. Operaciones Globales, Liderazgo Comercial y Transformación impulsada por IA.", terms: "Términos y Condiciones", privacy: "Política de Privacidad" },
+        it: { btn: "Accessibilità", region: "Impostazioni di accessibilità", size: "Dimensione testo", contrast: "Alto contrasto", on: "Attiva", off: "Disattiva", reset: "Ripristina", linkedin: "mariusmarAI su LinkedIn", copy: "© mariusmarAI. Operazioni Globali, Leadership Commerciale e Trasformazione guidata dall'IA.", terms: "Termini e Condizioni", privacy: "Informativa sulla Privacy" },
+        pt: { btn: "Acessibilidade", region: "Configurações de acessibilidade", size: "Tamanho do texto", contrast: "Alto contraste", on: "Ativar", off: "Desativar", reset: "Redefinir", linkedin: "mariusmarAI no LinkedIn", copy: "© mariusmarAI. Operações Globais, Liderança Comercial e Transformação orientada por IA.", terms: "Termos e Condições", privacy: "Política de Privacidade" }
+      };
+
+      function getActiveLang() {
+        var htmlLang = ((document.documentElement.getAttribute('lang') || 'en').toLowerCase()).slice(0, 2);
+        var isBlogArticle = /\/blog\/[a-z]{2}\//i.test(window.location.pathname);
+        if (!isBlogArticle && document.querySelector('.lang-btn')) {
+          try {
+            var saved = (localStorage.getItem('mariusmarai_lang') || '').toLowerCase().slice(0, 2);
+            if (saved && I18N[saved]) return saved;
+          } catch (e) {}
+        }
+        return I18N[htmlLang] ? htmlLang : 'en';
+      }
+
+      function applyFooterTranslations() {
+        var lang = getActiveLang();
+        var t = I18N[lang] || I18N.en;
+        var toggleSpan = document.querySelector('#a11y-toggle span:last-child');
+        if (toggleSpan) toggleSpan.textContent = t.btn;
+        var panel = document.getElementById('a11y-panel');
+        if (panel) panel.setAttribute('aria-label', t.region);
+        var rows = document.querySelectorAll('.a11y-row .a11y-label');
+        if (rows[0]) rows[0].textContent = t.size;
+        if (rows[1]) rows[1].textContent = t.contrast;
+        document.querySelectorAll('.a11y-reset-chip').forEach(function (btn) { btn.textContent = t.reset; });
+        var liLink = document.querySelector('.footer-links a[href*="linkedin.com/in/"]');
+        if (liLink) liLink.textContent = t.linkedin + ' ↗';
+        var copyLines = document.querySelectorAll('.site-footer .footer-copy');
+        if (copyLines[0]) copyLines[0].textContent = t.copy;
+        var termsLink = document.querySelector('.footer-legal-line a[href*="terms.html"]');
+        if (termsLink) termsLink.textContent = t.terms;
+        var privLink = document.querySelector('.footer-legal-line a[href*="privacy.html"]');
+        if (privLink) privLink.textContent = t.privacy;
+      }
 
       function getA11yPrefs() {
         try {
@@ -932,6 +971,7 @@
       }
 
       function syncA11yUI(prefs) {
+        var t = I18N[getActiveLang()] || I18N.en;
         document.querySelectorAll('[data-a11y-font-val]').forEach(function (btn) {
           btn.classList.toggle('active', btn.getAttribute('data-a11y-font-val') === prefs.font);
         });
@@ -940,7 +980,7 @@
           var isHigh = prefs.contrast === 'high';
           contrastBtn.classList.toggle('active', isHigh);
           contrastBtn.setAttribute('aria-pressed', isHigh ? 'true' : 'false');
-          contrastBtn.textContent = isHigh ? TURN_OFF_TEXT : TURN_ON_TEXT;
+          contrastBtn.textContent = isHigh ? t.off : t.on;
         }
       }
 
@@ -965,12 +1005,18 @@
           var target = ev.target;
           if (!target || !target.closest) return;
 
-          var toggleBtn = target.closest('#a11y-toggle');
-          if (toggleBtn) {
+          if (target.closest('.lang-btn')) {
+            setTimeout(function () {
+              applyFooterTranslations();
+              syncA11yUI(getA11yPrefs());
+            }, 40);
+          }
+
+          if (target.closest('#a11y-toggle')) {
             var panel = document.getElementById('a11y-panel');
             if (panel) {
               var isOpen = panel.classList.toggle('open');
-              toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+              target.closest('#a11y-toggle').setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             }
             return;
           }
@@ -1002,10 +1048,15 @@
         });
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () { syncA11yUI(getA11yPrefs()); });
-      } else {
+      function initAll() {
+        applyFooterTranslations();
         syncA11yUI(getA11yPrefs());
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAll);
+      } else {
+        initAll();
       }
     })();
   </script>

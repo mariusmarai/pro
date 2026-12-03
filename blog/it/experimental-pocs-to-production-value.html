@@ -543,7 +543,7 @@
     .footer-legal-line { margin-top: 0.45rem; }
     .footer-legal-line a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
     .footer-legal-line a:hover { color: var(--accent); text-decoration: underline; }
-      /* Accessibility & Footer Controls */
+          /* Accessibility & Footer Controls */
     html { --a11y-scale: 1; font-size: calc(100% * var(--a11y-scale)); }
     html[data-a11y-font="112.5"] { --a11y-scale: 1.125; }
     html[data-a11y-font="125"] { --a11y-scale: 1.25; }
@@ -563,7 +563,7 @@
       --border-strong: #FBBF24;
     }
 
-    .footer-a11y-wrap { margin-bottom: 1.15rem; }
+    .footer-a11y-wrap { margin-bottom: 1.15rem; position: relative; z-index: 2; }
     .a11y-toggle-btn {
       display: inline-flex;
       align-items: center;
@@ -625,6 +625,21 @@
   <script data-goatcounter="https://mariusmarai.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('mariusmarai_a11y');
+        if (!raw) return;
+        var prefs = JSON.parse(raw);
+        if (prefs.font && prefs.font !== '100') {
+          document.documentElement.setAttribute('data-a11y-font', prefs.font);
+        }
+        if (prefs.contrast === 'high') {
+          document.documentElement.setAttribute('data-a11y-contrast', 'high');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script id="marius-a11y-early">
     (function () {
       try {
         var raw = localStorage.getItem('mariusmarai_a11y');
@@ -819,7 +834,7 @@
     </div>
   </main>
 
-    <footer class="site-footer">
+      <footer class="site-footer">
     <div class="footer-inner">
       <a href="/" class="footer-brand">
         <img src="../../mariusmarAI_Logo.jpg" alt="mariusmarAI" class="footer-logo" loading="lazy" decoding="async" />
@@ -845,14 +860,14 @@
               <button type="button" class="a11y-chip active" data-a11y-font-val="100">100%</button>
               <button type="button" class="a11y-chip" data-a11y-font-val="112.5">112.5%</button>
               <button type="button" class="a11y-chip" data-a11y-font-val="125">125%</button>
-              <button type="button" class="a11y-chip a11y-reset-chip" id="a11y-reset-font-btn">Reset</button>
+              <button type="button" class="a11y-chip a11y-reset-chip" id="a11y-reset-font-btn">Ripristina</button>
             </div>
           </div>
           <div class="a11y-row">
             <span class="a11y-label">Alto contrasto</span>
             <div class="a11y-controls">
-              <button type="button" class="a11y-chip" id="a11y-contrast-btn" aria-pressed="false">Turn On</button>
-              <button type="button" class="a11y-chip a11y-reset-chip" id="a11y-reset-contrast-btn">Reset</button>
+              <button type="button" class="a11y-chip" id="a11y-contrast-btn" aria-pressed="false">Attiva</button>
+              <button type="button" class="a11y-chip a11y-reset-chip" id="a11y-reset-contrast-btn">Ripristina</button>
             </div>
           </div>
         </div>
@@ -899,5 +914,100 @@
   </script>
   <script src="../../cookie-consent.js" defer></script>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Torna su" title="Torna su">↑</button>
+  <script id="marius-a11y-runtime">
+    (function () {
+      var TURN_ON_TEXT = "Attiva";
+      var TURN_OFF_TEXT = "Disattiva";
+
+      function getA11yPrefs() {
+        try {
+          var parsed = JSON.parse(localStorage.getItem('mariusmarai_a11y') || '{}');
+          return {
+            font: ['100', '112.5', '125'].indexOf(parsed.font) !== -1 ? parsed.font : '100',
+            contrast: parsed.contrast === 'high' ? 'high' : 'normal'
+          };
+        } catch (e) {
+          return { font: '100', contrast: 'normal' };
+        }
+      }
+
+      function syncA11yUI(prefs) {
+        document.querySelectorAll('[data-a11y-font-val]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-a11y-font-val') === prefs.font);
+        });
+        var contrastBtn = document.getElementById('a11y-contrast-btn');
+        if (contrastBtn) {
+          var isHigh = prefs.contrast === 'high';
+          contrastBtn.classList.toggle('active', isHigh);
+          contrastBtn.setAttribute('aria-pressed', isHigh ? 'true' : 'false');
+          contrastBtn.textContent = isHigh ? TURN_OFF_TEXT : TURN_ON_TEXT;
+        }
+      }
+
+      function applyA11yPrefs(prefs) {
+        try { localStorage.setItem('mariusmarai_a11y', JSON.stringify(prefs)); } catch (e) {}
+        if (prefs.font === '100') {
+          document.documentElement.removeAttribute('data-a11y-font');
+        } else {
+          document.documentElement.setAttribute('data-a11y-font', prefs.font);
+        }
+        if (prefs.contrast === 'high') {
+          document.documentElement.setAttribute('data-a11y-contrast', 'high');
+        } else {
+          document.documentElement.removeAttribute('data-a11y-contrast');
+        }
+        syncA11yUI(prefs);
+      }
+
+      if (!window.__mariusA11yDelegated) {
+        window.__mariusA11yDelegated = true;
+        document.addEventListener('click', function (ev) {
+          var target = ev.target;
+          if (!target || !target.closest) return;
+
+          var toggleBtn = target.closest('#a11y-toggle');
+          if (toggleBtn) {
+            var panel = document.getElementById('a11y-panel');
+            if (panel) {
+              var isOpen = panel.classList.toggle('open');
+              toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            }
+            return;
+          }
+
+          var fontBtn = target.closest('[data-a11y-font-val]');
+          if (fontBtn) {
+            var current = getA11yPrefs();
+            applyA11yPrefs({ font: fontBtn.getAttribute('data-a11y-font-val'), contrast: current.contrast });
+            return;
+          }
+
+          if (target.closest('#a11y-contrast-btn')) {
+            var currContrast = getA11yPrefs();
+            applyA11yPrefs({ font: currContrast.font, contrast: currContrast.contrast === 'high' ? 'normal' : 'high' });
+            return;
+          }
+
+          if (target.closest('#a11y-reset-font-btn')) {
+            var currFontReset = getA11yPrefs();
+            applyA11yPrefs({ font: '100', contrast: currFontReset.contrast });
+            return;
+          }
+
+          if (target.closest('#a11y-reset-contrast-btn')) {
+            var currContrastReset = getA11yPrefs();
+            applyA11yPrefs({ font: currContrastReset.font, contrast: 'normal' });
+            return;
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { syncA11yUI(getA11yPrefs()); });
+      } else {
+        syncA11yUI(getA11yPrefs());
+      }
+    })();
+  </script>
 </body>
 </html>

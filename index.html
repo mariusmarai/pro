@@ -337,13 +337,88 @@
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 1.65rem;
-      margin-bottom: 3.25rem;
+      margin-bottom: 1.5rem;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1.25rem;
     }
     .phil-item h3 { font-size: 1.02rem; color: var(--text-primary); margin-bottom: 0.4rem; }
     .phil-item p { font-size: 0.91rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* Featured Interview / Press Strip */
+    .press-banner {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.2rem 1.45rem;
+      margin-bottom: 3.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .press-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .press-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+    }
+    .press-source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .press-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 0.25rem;
+    }
+    .press-summary {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      max-width: 660px;
+      line-height: 1.55;
+    }
+    .press-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .press-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      padding: 0.48rem 0.85rem;
+      border-radius: 8px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .press-link:hover {
+      background: var(--accent);
+      color: #0B1220;
+    }
 
     .cards-grid {
       display: grid;
@@ -386,63 +461,6 @@
     }
     .card p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem; }
     .card-cta { font-size: 0.84rem; font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 0.35rem; }
-
-    /* Sub-tabs */
-    .tab-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 0.7rem;
-      margin-bottom: 2rem;
-    }
-    .tab-btn {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 0.85rem 1rem;
-      border-radius: 10px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .tab-btn:hover { background: var(--bg-card); color: var(--text-primary); border-color: var(--border-strong); }
-    .tab-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: fadeIn 0.22s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    .panel-box {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 1.75rem;
-      margin-bottom: 1.5rem;
-    }
-    .panel-box h3 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.28rem;
-      color: var(--text-primary);
-      margin-bottom: 0.65rem;
-    }
-    .panel-box p { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 0.9rem; line-height: 1.68; }
-    .clean-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.75rem; }
-    .clean-list li {
-      position: relative;
-      padding-left: 1.25rem;
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-    .clean-list li::before {
-      content: "▸";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .clean-list strong { color: var(--text-primary); }
 
     /* Footer */
     .site-footer {
@@ -617,6 +635,22 @@
       </div>
     </section>
 
+    <section class="press-banner" aria-label="Featured Executive Interview">
+      <div>
+        <div class="press-meta">
+          <span class="press-badge" data-i18n="pr_badge">Featured Interview</span>
+          <span class="press-source" data-i18n="pr_source">Peekwire · December 2026</span>
+        </div>
+        <h3 class="press-title" data-i18n="pr_title">The Execution Gap: Why Transformations Slip, Metrics Misalign, and AI Rollouts Fail</h3>
+        <p class="press-summary" data-i18n="pr_desc">
+          Why shadow workarounds signal workflow friction early, how shared unit economics align commercial and operations teams, and why human-in-the-loop ownership prevents AI rollouts from automating chaos.
+        </p>
+      </div>
+      <div class="press-actions">
+        <a href="https://peekwire.com/article/the-execution-gap-why-transformations-slip-metrics-misalign-and-ai-rollouts-fail" target="_blank" rel="noopener noreferrer" class="press-link" data-i18n="pr_cta">Read on Peekwire ↗</a>
+      </div>
+    </section>
+
     <section>
       <div class="section-header">
         <span class="section-kicker" data-i18n="nav_kicker">Navigate the Ecosystem</span>
@@ -733,6 +767,11 @@
         "p1_title": "01. Strategy Translated Into Execution", "p1_desc": "Turning high-level corporate targets into clear operating rhythms, KPI governance, and predictable revenue.",
         "p2_title": "02. Automation as a Force Multiplier", "p2_desc": "Eliminating manual operational bottlenecks through AI agents, intelligent Excel/VBA systems, and scalable workflows.",
         "p3_title": "03. Global, Human-Centered Leadership", "p3_desc": "Leading diverse teams globally across English, French, Italian, Portuguese, Romanian, and Spanish.",
+        "pr_badge": "Featured Interview",
+        "pr_source": "Peekwire · December 2026",
+        "pr_title": "The Execution Gap: Why Transformations Slip, Metrics Misalign, and AI Rollouts Fail",
+        "pr_desc": "Why shadow workarounds signal workflow friction early, how shared unit economics align commercial and operations teams, and why human-in-the-loop ownership prevents AI rollouts from automating chaos.",
+        "pr_cta": "Read on Peekwire ↗",
         "nav_kicker": "Navigate the Ecosystem", "nav_heading": "Track Record, Applied Frameworks & Dialogue",
         "nav_desc": "Explore the complete career history, practical automation insights, interactive playbooks, and LinkedIn communities.",
         "c1_title": "mariusmarAI’s CV", "c1_desc": "Full career track record, MBA & Lean Six Sigma Black Belt credentials, and core competencies.", "c1_cta": "Open Full Profile →",
@@ -758,6 +797,11 @@
         "p1_title": "01. Estrategia Traducida en Ejecución", "p1_desc": "Convirtiendo objetivos corporativos en ritmos operativos claros, gobernanza de KPI e ingresos predecibles.",
         "p2_title": "02. Automatización como Multiplicador", "p2_desc": "Eliminando cuellos de botella manuales mediante agentes de IA, sistemas inteligentes Excel/VBA y flujos escalables.",
         "p3_title": "03. Liderazgo Global Centrado en las Personas", "p3_desc": "Liderando equipos diversos a nivel global en inglés, francés, italiano, portugués, rumano y español.",
+        "pr_badge": "Entrevista Destacada",
+        "pr_source": "Peekwire · Diciembre 2026",
+        "pr_title": "The Execution Gap: Why Transformations Slip, Metrics Misalign, and AI Rollouts Fail",
+        "pr_desc": "Por qué los atajos operativos alertan pronto sobre fricción en los procesos, cómo la economía unitaria compartida alinea ventas y operaciones, y por qué la supervisión humana evita que la IA automatice el caos.",
+        "pr_cta": "Leer en Peekwire ↗",
         "nav_kicker": "Explora el Ecosistema", "nav_heading": "Trayectoria, Marcos Aplicados y Diálogo",
         "nav_desc": "Descubre el historial profesional completo, claves prácticas de automatización, guías interactivas y comunidades en LinkedIn.",
         "c1_title": "CV de mariusmarAI", "c1_desc": "Trayectoria profesional completa, MBA, certificación Lean Six Sigma Black Belt y competencias clave.", "c1_cta": "Abrir Perfil Completo →",
@@ -783,6 +827,11 @@
         "p1_title": "01. La Stratégie Traduite en Exécution", "p1_desc": "Transformer les objectifs stratégiques en rythmes opérationnels clairs, gouvernance KPI et revenus prévisibles.",
         "p2_title": "02. L'Automatisation comme Multiplicateur", "p2_desc": "Éliminer les goulots manuels grâce aux agents IA, aux systèmes Excel/VBA intelligents et aux workflows évolutifs.",
         "p3_title": "03. Leadership Global Centré sur l'Humain", "p3_desc": "Diriger des équipes multiculturelles à l'échelle mondiale en anglais, français, italien, portugais, roumain et espagnol.",
+        "pr_badge": "Interview à la Une",
+        "pr_source": "Peekwire · Décembre 2026",
+        "pr_title": "The Execution Gap: Why Transformations Slip, Metrics Misalign, and AI Rollouts Fail",
+        "pr_desc": "Pourquoi les contournements informels révèlent tôt les frictions d'exécution, comment l'unité économique partagée aligne ventes et opérations, et pourquoi la responsabilité humaine évite d'automatiser le chaos.",
+        "pr_cta": "Lire sur Peekwire ↗",
         "nav_kicker": "Explorer l'Écosystème", "nav_heading": "Parcours, Cadres Appliqués & Dialogue",
         "nav_desc": "Consultez le parcours complet, les analyses pratiques sur l'automatisation, les playbooks interactifs et les communautés LinkedIn.",
         "c1_title": "CV de mariusmarAI", "c1_desc": "Parcours complet, MBA, certification Lean Six Sigma Black Belt et compétences clés.", "c1_cta": "Ouvrir le Profil Complet →",
@@ -808,6 +857,11 @@
         "p1_title": "01. Strategia Tradotta in Esecuzione", "p1_desc": "Trasformare gli obiettivi aziendali in ritmi operativi chiari, governance KPI e ricavi prevedibili.",
         "p2_title": "02. Automazione come Moltiplicatore", "p2_desc": "Eliminare i colli di bottiglia manuali tramite agenti IA, sistemi intelligenti Excel/VBA e flussi scalabili.",
         "p3_title": "03. Leadership Globale Centrata sulle Persone", "p3_desc": "Guidare team multiculturali a livello globale in inglese, francese, italiano, portoghese, rumeno e spagnolo.",
+        "pr_badge": "Intervista in Evidenza",
+        "pr_source": "Peekwire · Dicembre 2026",
+        "pr_title": "The Execution Gap: Why Transformations Slip, Metrics Misalign, and AI Rollouts Fail",
+        "pr_desc": "Perché i workaround segnalano in anticipo l'attrito nei processi, come le unit economics condivise allineano vendite e operations e perché la governance umana evita di automatizzare il caos.",
+        "pr_cta": "Leggi su Peekwire ↗",
         "nav_kicker": "Esplora l'Ecosistema", "nav_heading": "Percorso, Framework Applicati e Dialogo",
         "nav_desc": "Scopri la storia professionale completa, approfondimenti pratici sull'automazione, playbook interattivi e community LinkedIn.",
         "c1_title": "CV di mariusmarAI", "c1_desc": "Track record completo, MBA, certificazione Lean Six Sigma Black Belt e competenze chiave.", "c1_cta": "Apri Profilo Completo →",
@@ -833,6 +887,11 @@
         "p1_title": "01. Estratégia Traduzida em Execução", "p1_desc": "Converter metas corporativas em ritmos operacionais claros, governação de KPI e receita previsível.",
         "p2_title": "02. Automação como Multiplicador", "p2_desc": "Eliminar gargalos manuais através de agentes de IA, sistemas inteligentes Excel/VBA e fluxos escaláveis.",
         "p3_title": "03. Liderança Global Centrada nas Pessoas", "p3_desc": "Liderar equipas diversas globalmente em inglês, francês, italiano, português, romeno e espanhol.",
+        "pr_badge": "Entrevista em Destaque",
+        "pr_source": "Peekwire · Dezembro 2026",
+        "pr_title": "The Execution Gap: Why Transformations Slip, Metrics Misalign, and AI Rollouts Fail",
+        "pr_desc": "Por que os processos paralelos sinalizam atrito cedo, como a economia unitária partilhada alinha vendas e operações e por que a responsabilidade humana evita automatizar o caos.",
+        "pr_cta": "Ler no Peekwire ↗",
         "nav_kicker": "Navegue pelo Ecossistema", "nav_heading": "Percurso, Modelos Aplicados e Diálogo",
         "nav_desc": "Explore o historial profissional completo, análises práticas de automação, guias interativos e comunidades no LinkedIn.",
         "c1_title": "CV de mariusmarAI", "c1_desc": "Percurso profissional completo, MBA, certificação Lean Six Sigma Black Belt e competências principais.", "c1_cta": "Abrir Perfil Completo →",
@@ -858,6 +917,11 @@
         "p1_title": "01. Strategie Tradusă în Execuție", "p1_desc": "Transformarea obiectivelor strategice în ritmuri operaționale clare, guvernanță KPI și venituri predictibile.",
         "p2_title": "02. Automatizarea ca Multiplicator de Forță", "p2_desc": "Eliminarea blocajelor manuale prin agenți AI, sisteme inteligente Excel/VBA și fluxuri de lucru scalabile.",
         "p3_title": "03. Leadership Global Centrat pe Oameni", "p3_desc": "Coordonarea echipelor diverse la nivel global în engleză, franceză, italiană, portugheză, română și spaniolă.",
+        "pr_badge": "Interviu Recomandat",
+        "pr_source": "Peekwire · Decembrie 2026",
+        "pr_title": "The Execution Gap: Why Transformations Slip, Metrics Misalign, and AI Rollouts Fail",
+        "pr_desc": "De ce workaround-urile semnalează timpuriu fricțiunea din execuție, cum aliniază unit economics echipele comerciale și operaționale și de ce responsabilitatea umană împiedică automatizarea haosului.",
+        "pr_cta": "Citește pe Peekwire ↗",
         "nav_kicker": "Explorează Ecosistemul", "nav_heading": "Experiență, Cadre Aplicate și Dialog",
         "nav_desc": "Descoperă parcursul profesional complet, perspective practice despre automatizare, ghiduri interactive și comunitățile LinkedIn.",
         "c1_title": "CV-ul mariusmarAI", "c1_desc": "Parcurs profesional complet, MBA, certificare Lean Six Sigma Black Belt și competențe cheie.", "c1_cta": "Deschide Profilul Complet →",

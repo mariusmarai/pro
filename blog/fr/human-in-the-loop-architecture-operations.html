@@ -623,6 +623,53 @@
     }
     .a11y-chip:hover { color: var(--text-primary, #F8FAFC); border-color: var(--border-strong, rgba(245, 158, 11, 0.42)); }
     .a11y-chip.active { background: var(--accent, #F59E0B); color: #0B1220; border-color: var(--accent, #F59E0B); }
+  
+    /* Newsletter Subscription Block */
+    .newsletter-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 2.15rem 1.85rem;
+      margin-top: 2.5rem;
+    }
+    .newsletter-header {
+      max-width: 720px;
+      margin-bottom: 1.5rem;
+    }
+    .section-kicker {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .newsletter-section h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 0.65rem;
+    }
+    .newsletter-section p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+    .ml-embed-wrap {
+      width: 100%;
+      max-width: 520px;
+      margin: 0.5rem auto 0;
+      display: flex;
+      justify-content: center;
+    }
+    .ml-embed-wrap .ml-embedded,
+    .ml-embed-wrap .ml-form-embedWrapper {
+      width: 100%;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
   </style>
   <script data-goatcounter="https://mariusmarai.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -821,14 +868,21 @@
       <p>
         L'objectif d'une architecture human-in-the-loop n'est ni de ralentir les machines au rythme humain, ni de faire croire que l'humain est superflu. Il est d'aligner chaque couche sur ses forces naturelles afin que les opérations avancent plus vite, commettent moins d'erreurs évitables et restent fermement pilotées.
       </p>
-
-      <div class="article-footer-cta">
-        <p>
-          Vous cherchez des schémas concrets sur les opérations human-in-the-loop, les agents IA et l'exécution Lean Six Sigma ?
-        </p>
-        <a href="./#newsletter-subscribe" class="cta-btn">S'abonner aux Notes par Email →</a>
-      </div>
     </article>
+
+    <section class="newsletter-section" id="newsletter-subscribe">
+      <div class="newsletter-header">
+        <span class="section-kicker">Envoi Direct · Zéro Bruit</span>
+        <h2>Clarté Opérationnelle, Directement dans Votre Boîte Mail</h2>
+        <p>
+          Analyses concises sur la transformation commerciale, la discipline P&L et l’IA avec validation humaine — envoyées strictement lors de la publication d’un nouvel article (en anglais, avec versions intégrales sur le site en espagnol, français, italien, portugais et roumain).
+        </p>
+      </div>
+
+      <div class="ml-embed-wrap">
+        <div class="ml-embedded" data-form="3IyZ20"></div>
+      </div>
+    </section>
     <div class="bottom-back-wrap">
       <a href="./" class="back-link">← Retour au Blog mariusmarAI</a>
     </div>

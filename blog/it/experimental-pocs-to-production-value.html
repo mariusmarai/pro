@@ -621,6 +621,53 @@
     }
     .a11y-chip:hover { color: var(--text-primary, #F8FAFC); border-color: var(--border-strong, rgba(245, 158, 11, 0.42)); }
     .a11y-chip.active { background: var(--accent, #F59E0B); color: #0B1220; border-color: var(--accent, #F59E0B); }
+  
+    /* Newsletter Subscription Block */
+    .newsletter-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 2.15rem 1.85rem;
+      margin-top: 2.5rem;
+    }
+    .newsletter-header {
+      max-width: 720px;
+      margin-bottom: 1.5rem;
+    }
+    .section-kicker {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .newsletter-section h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 0.65rem;
+    }
+    .newsletter-section p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+    .ml-embed-wrap {
+      width: 100%;
+      max-width: 520px;
+      margin: 0.5rem auto 0;
+      display: flex;
+      justify-content: center;
+    }
+    .ml-embed-wrap .ml-embedded,
+    .ml-embed-wrap .ml-form-embedWrapper {
+      width: 100%;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
   </style>
   <script data-goatcounter="https://mariusmarai.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -821,14 +868,21 @@
       <p>
         Una trasformazione sostenibile nasce raramente dall'inseguire ogni nuova funzionalità sul mercato. Nasce dalla scelta di flussi ad alto attrito in cui la unit economics è chiara, dall'abbinamento tra precisione deterministica e IA mirata e dalla responsabilità di ogni rilascio rispetto a risultati operativi reali.
       </p>
-
-      <div class="article-footer-cta">
-        <p>
-          Cerchi modelli pratici su automazione ibrida, disciplina di P&amp;L ed esecuzione operativa?
-        </p>
-        <a href="./#newsletter-subscribe" class="cta-btn">Iscriviti agli Aggiornamenti via Email →</a>
-      </div>
     </article>
+
+    <section class="newsletter-section" id="newsletter-subscribe">
+      <div class="newsletter-header">
+        <span class="section-kicker">Invio Diretto · Zero Rumore</span>
+        <h2>Chiarezza Operativa, Direttamente nella Tua Casella</h2>
+        <p>
+          Analisi sintetiche su trasformazione commerciale, disciplina P&L e IA con supervisione umana — inviate esclusivamente alla pubblicazione di un nuovo articolo (in inglese, con versioni integrali sul sito in spagnolo, francese, italiano, portoghese e rumeno).
+        </p>
+      </div>
+
+      <div class="ml-embed-wrap">
+        <div class="ml-embedded" data-form="3IyZ20"></div>
+      </div>
+    </section>
     <div class="bottom-back-wrap">
       <a href="./" class="back-link">← Torna al Blog di mariusmarAI</a>
     </div>

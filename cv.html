@@ -377,6 +377,9 @@
     }
     .cv-section-header h2 { margin-bottom: 0; font-size: 1.45rem; }
     .expand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       background: var(--accent-soft);
       border: 1px solid var(--border-strong);
       color: var(--accent);
@@ -389,6 +392,18 @@
       transition: all 0.2s ease;
     }
     .expand-btn:hover { background: var(--accent); color: #0B1220; }
+    .expand-icon {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 2.3;
+      fill: none;
+      stroke-linecap: round;
+      transition: transform 0.25s ease;
+    }
+    .expand-btn[aria-expanded="true"] .expand-icon {
+      transform: rotate(45deg);
+    }
     .about-details {
       display: none;
       margin-top: 1.25rem;
@@ -468,7 +483,8 @@
     .edu-item h3 { font-size: 1.02rem; color: var(--text-primary); margin-bottom: 0.25rem; }
     .edu-item p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.25rem; }
     .edu-item span { font-size: 0.78rem; color: var(--accent); font-weight: 600; }
-          /* Accessibility & Footer Controls */
+
+    /* Accessibility & Footer Controls */
     html { --a11y-scale: 1; font-size: calc(100% * var(--a11y-scale)); }
     html[data-a11y-font="112.5"] { --a11y-scale: 1.125; }
     html[data-a11y-font="125"] { --a11y-scale: 1.25; }
@@ -549,21 +565,6 @@
   </style>
   <script data-goatcounter="https://mariusmarai.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
-  <script>
-    (function () {
-      try {
-        var raw = localStorage.getItem('mariusmarai_a11y');
-        if (!raw) return;
-        var prefs = JSON.parse(raw);
-        if (prefs.font && prefs.font !== '100') {
-          document.documentElement.setAttribute('data-a11y-font', prefs.font);
-        }
-        if (prefs.contrast === 'high') {
-          document.documentElement.setAttribute('data-a11y-contrast', 'high');
-        }
-      } catch (e) {}
-    })();
-  </script>
   <script id="marius-a11y-early">
     (function () {
       try {
@@ -624,7 +625,13 @@
     <section class="cv-section" id="about">
       <div class="cv-section-header">
         <h2 data-i18n="sec_about">01. About</h2>
-        <button type="button" class="expand-btn" id="about-toggle" aria-expanded="false" data-i18n="btn_expand">Expand Full Profile +</button>
+        <button type="button" class="expand-btn" id="about-toggle" aria-expanded="false">
+          <span id="about-toggle-text" data-i18n="btn_expand">Expand Full Profile</span>
+          <svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
       </div>
       <p style="color: var(--text-secondary); font-size: 0.96rem;" data-i18n="about_lead">
         20+ years in sales, 14+ in management across Amazon, Veeam, Schneider Electric &amp; Oracle. Led complex operations, built high-performing teams &amp; delivered measurable results. Fluent in 5 languages (French, Italian, Portuguese, English, Romanian), bringing cultural awareness to every business approach.
@@ -769,7 +776,7 @@
     </section>
   </main>
 
-      <footer class="site-footer">
+  <footer class="site-footer">
     <div class="footer-inner">
       <a href="/" class="footer-brand">
         <img src="mariusmarAI_Logo.jpg" alt="mariusmarAI" class="footer-logo" loading="lazy" decoding="async" />
@@ -783,7 +790,7 @@
         <a href="https://www.linkedin.com/groups/16185013/" target="_blank" rel="noopener noreferrer">HoLI Candidates ↗</a>
       </div>
 
-            <div class="footer-share" aria-label="Share this page">
+      <div class="footer-share" aria-label="Share this page">
         <span class="footer-share-label" data-i18n="ft_share">Share page:</span>
         <a class="share-btn" id="share-linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Share on LinkedIn">
           <svg viewBox="0 0 24 24">
@@ -860,7 +867,7 @@
         "cv_badge": "Curriculum Vitae & Track Record",
         "cv_title": "Marius Marai — Global Operations & Commercial Transformation Leader",
         "cv_sub": "Bucharest, Romania · Worldwide & Remote Leadership Scope · 5 Fluent Languages + Spanish",
-        "sec_about": "01. About", "btn_expand": "Expand Full Profile +", "btn_collapse": "Collapse Profile −",
+        "sec_about": "01. About", "btn_expand": "Expand Full Profile", "btn_collapse": "Collapse Profile",
         "about_lead": "20+ years in sales, 14+ in management across Amazon, Veeam, Schneider Electric & Oracle. Led complex operations, built high-performing teams & delivered measurable results. Fluent in 5 languages (French, Italian, Portuguese, English, Romanian), bringing cultural awareness to every business approach.",
         "ab_bring_h": "What I bring to an organization:",
         "ab_bring_list": "<li><strong>Global Operations Leadership:</strong> Experience coordinating international teams, optimizing operating models, and translating business strategy into measurable execution.</li>\n          <li><strong>P&L and Financial Performance:</strong> Strong focus on profitability, cost optimization, budget management, and operational efficiency.</li>\n          <li><strong>Sales & Commercial Leadership:</strong> Extensive experience in sales management, commercial operations, revenue growth, pipeline governance, and sales performance optimization.</li>\n          <li><strong>Business Transformation:</strong> Proven ability to redesign processes, implement performance frameworks, drive organizational change, and improve operational scalability.</li>\n          <li><strong>Operational Excellence:</strong> Lean Six Sigma Black Belt expertise, continuous improvement, automation, KPI management, and data-driven decision-making.</li>\n          <li><strong>People Leadership:</strong> Experience building, coaching, and developing multicultural teams across international business environments.</li>",
@@ -899,7 +906,7 @@
         "cv_badge": "Currículum Vitae y Trayectoria",
         "cv_title": "Marius Marai — Líder de Operaciones Globales y Transformación Comercial",
         "cv_sub": "Bucarest, Rumanía · Alcance Global y Remoto · 5 Idiomas Fluidos + Español",
-        "sec_about": "01. Acerca de", "btn_expand": "Ver Perfil Completo +", "btn_collapse": "Contraer Perfil −",
+        "sec_about": "01. Acerca de", "btn_expand": "Ver Perfil Completo", "btn_collapse": "Contraer Perfil",
         "about_lead": "Más de 20 años en ventas y más de 14 en dirección en Amazon, Veeam, Schneider Electric y Oracle. Lideré operaciones complejas, construí equipos de alto rendimiento y entregué resultados medibles. Fluido en 5 idiomas (francés, italiano, portugués, inglés y rumano), aportando sensibilidad cultural a cada enfoque de negocio.",
         "ab_bring_h": "Lo que aporto a una organización:",
         "ab_bring_list": "<li><strong>Liderazgo de Operaciones Globales:</strong> Experiencia coordinando equipos internacionales, optimizando modelos operativos y traduciendo estrategia en ejecución medible.</li>\n          <li><strong>P&L y Rendimiento Financiero:</strong> Fuerte enfoque en rentabilidad, optimización de costes, gestión presupuestaria y eficiencia operativa.</li>\n          <li><strong>Liderazgo Comercial y de Ventas:</strong> Amplia experiencia en dirección comercial, operaciones de ventas, crecimiento de ingresos y gobernanza de pipeline.</li>\n          <li><strong>Transformación de Negocio:</strong> Capacidad probada para rediseñar procesos, implementar marcos de desempeño y escalar operaciones.</li>\n          <li><strong>Excelencia Operativa:</strong> Certificación Lean Six Sigma Black Belt, mejora continua, automatización, gestión de KPI y decisiones basadas en datos.</li>\n          <li><strong>Liderazgo de Personas:</strong> Experiencia desarrollando y formando equipos multiculturales en entornos internacionales.</li>",
@@ -938,7 +945,7 @@
         "cv_badge": "Curriculum Vitae & Parcours",
         "cv_title": "Marius Marai — Leader Opérations Globales & Transformation Commerciale",
         "cv_sub": "Bucarest, Roumanie · Périmètre Mondial & Remote · 5 Langues Courantes + Espagnol",
-        "sec_about": "01. À Propos", "btn_expand": "Afficher le Profil Complet +", "btn_collapse": "Réduire le Profil −",
+        "sec_about": "01. À Propos", "btn_expand": "Afficher le Profil Complet", "btn_collapse": "Réduire le Profil",
         "about_lead": "Plus de 20 ans dans la vente et plus de 14 ans en direction chez Amazon, Veeam, Schneider Electric et Oracle. Pilotage d'opérations complexes, constitution d'équipes performantes et résultats mesurables. Courant en 5 langues (français, italien, portugais, anglais, roumain), avec une approche multiculturelle des affaires.",
         "ab_bring_h": "Ce que j'apporte à une organisation :",
         "ab_bring_list": "<li><strong>Direction des Opérations Globales :</strong> Coordination d'équipes internationales, optimisation des modèles opérationnels et traduction de la stratégie en exécution mesurable.</li>\n          <li><strong>P&L et Performance Financière :</strong> Forte orientation rentabilité, optimisation des coûts, gestion budgétaire et efficience opérationnelle.</li>\n          <li><strong>Leadership Commercial & Ventes :</strong> Direction commerciale, opérations de vente, croissance du chiffre d'affaires et gouvernance du pipeline.</li>\n          <li><strong>Transformation d'Entreprise :</strong> Refonte des processus, déploiement de cadres de performance et conduite du changement à grande échelle.</li>\n          <li><strong>Excellence Opérationnelle :</strong> Expertise Lean Six Sigma Black Belt, amélioration continue, automatisation, pilotage par KPI et décision par la donnée.</li>\n          <li><strong>Leadership Humain :</strong> Constitution, coaching et développement d'équipes multiculturelles en environnement international.</li>",
@@ -977,7 +984,7 @@
         "cv_badge": "Curriculum Vitae e Percorso",
         "cv_title": "Marius Marai — Leader Operazioni Globali e Trasformazione Commerciale",
         "cv_sub": "Bucarest, Romania · Perimetro Globale e Remoto · 5 Lingue Fluenti + Spagnolo",
-        "sec_about": "01. Profilo", "btn_expand": "Espandi Profilo Completo +", "btn_collapse": "Riduci Profilo −",
+        "sec_about": "01. Profilo", "btn_expand": "Espandi Profilo Completo", "btn_collapse": "Riduci Profilo",
         "about_lead": "Oltre 20 anni nelle vendite e più di 14 nella gestione in Amazon, Veeam, Schneider Electric e Oracle. Ho guidato operazioni complesse, costruito team ad alte prestazioni e ottenuto risultati misurabili. Fluente in 5 lingue (francese, italiano, portoghese, inglese, rumeno), portando sensibilità culturale in ogni approccio di business.",
         "ab_bring_h": "Cosa porto in un'organizzazione:",
         "ab_bring_list": "<li><strong>Leadership delle Operazioni Globali:</strong> Coordinamento di team internazionali, ottimizzazione dei modelli operativi e traduzione della strategia in esecuzione misurabile.</li>\n          <li><strong>P&L e Performance Finanziaria:</strong> Forte focus su redditività, ottimizzazione dei costi, gestione budget ed efficienza operativa.</li>\n          <li><strong>Leadership Commerciale e Vendite:</strong> Direzione vendite, commercial operations, crescita dei ricavi e governance della pipeline.</li>\n          <li><strong>Business Transformation:</strong> Riprogettazione dei processi, implementazione di framework di performance e scalabilità organizzativa.</li>\n          <li><strong>Eccellenza Operativa:</strong> Certificazione Lean Six Sigma Black Belt, miglioramento continuo, automazione, gestione KPI e decisioni data-driven.</li>\n          <li><strong>Leadership delle Persone:</strong> Creazione, coaching e sviluppo di team multiculturali in contesti internazionali.</li>",
@@ -1016,7 +1023,7 @@
         "cv_badge": "Curriculum Vitae e Percurso",
         "cv_title": "Marius Marai — Líder de Operações Globais e Transformação Comercial",
         "cv_sub": "Bucareste, Roménia · Âmbito Global e Remoto · 5 Idiomas Fluentes + Espanhol",
-        "sec_about": "01. Sobre", "btn_expand": "Expandir Perfil Completo +", "btn_collapse": "Recolher Perfil −",
+        "sec_about": "01. Sobre", "btn_expand": "Expandir Perfil Completo", "btn_collapse": "Recolher Perfil",
         "about_lead": "Mais de 20 anos em vendas e mais de 14 em gestão na Amazon, Veeam, Schneider Electric e Oracle. Liderei operações complexas, construí equipas de alto desempenho e entreguei resultados mensuráveis. Fluente em 5 idiomas (francês, italiano, português, inglês e romeno), trazendo sensibilidade cultural a cada abordagem de negócio.",
         "ab_bring_h": "O que trago para uma organização:",
         "ab_bring_list": "<li><strong>Liderança de Operações Globais:</strong> Coordenação de equipas internacionais, otimização de modelos operacionais e tradução da estratégia em execução mensurável.</li>\n          <li><strong>P&L e Desempenho Financeiro:</strong> Forte foco em rentabilidade, otimização de custos, gestão orçamental e eficiência operacional.</li>\n          <li><strong>Liderança Comercial e de Vendas:</strong> Vasta experiência em direção de vendas, operações comerciais, crescimento de receita e governação de pipeline.</li>\n          <li><strong>Transformação de Negócios:</strong> Capacidade comprovada de redesenhar processos, implementar estruturas de desempenho e escalar operações.</li>\n          <li><strong>Excelência Operacional:</strong> Certificação Lean Six Sigma Black Belt, melhoria contínua, automação, gestão de KPI e decisões baseadas em dados.</li>\n          <li><strong>Liderança de Pessoas:</strong> Experiência na criação, coaching e desenvolvimento de equipas multiculturais em ambientes internacionais.</li>",
@@ -1043,7 +1050,7 @@
         "cert3_title": "Liderança e Governação de Comunidades",
         "cert3_org": "Amazon (Executive Presence) e Meta (Moderação de Comunidades, Brand Safety e Campanhas)",
         "sec_skills": "05. Competências e Idiomas",
-        "skills_list": "<li><strong>Liderança e Estratégia:</strong> Operações Globales, Gestão de P&L, Arquitetura Comercial, Estratégia Go-to-Market, Gestão da Mudança.</li>\n          <li><strong>Excelência Operacional e Tecnologia:</strong> Lean Six Sigma Black Belt, Agile e Scrum, Arquitetura de Agentes de IA, Automação Excel / VBA / Power Query, Modelação Financeira.</li>\n          <li><strong>Idiomas:</strong> Romeno (Nativo), Francês (Bilingue), Inglês (Profissional completo), Italiano (Profissional completo), Português (Profissional completo), Espanhol (Elementar / Em progresso).</li>"
+        "skills_list": "<li><strong>Liderança e Estratégia:</strong> Operações Globais, Gestão de P&L, Arquitetura Comercial, Estratégia Go-to-Market, Gestão da Mudança.</li>\n          <li><strong>Excelência Operacional e Tecnologia:</strong> Lean Six Sigma Black Belt, Agile e Scrum, Arquitetura de Agentes de IA, Automação Excel / VBA / Power Query, Modelação Financeira.</li>\n          <li><strong>Idiomas:</strong> Romeno (Nativo), Francês (Bilingue), Inglês (Profissional completo), Italiano (Profissional completo), Português (Profissional completo), Espanhol (Elementar / Em progresso).</li>"
       },
       "ro": {
         "page_title": "CV | mariusmarAI",
@@ -1055,7 +1062,7 @@
         "cv_badge": "Curriculum Vitae și Experiență",
         "cv_title": "Marius Marai — Lider Operațiuni Globale și Transformare Comercială",
         "cv_sub": "București, România · Anvergură Globală și Remote · 5 Limbi Fluente + Spaniolă",
-        "sec_about": "01. Despre Mine", "btn_expand": "Extinde Profilul Complet +", "btn_collapse": "Restrânge Profilul −",
+        "sec_about": "01. Despre Mine", "btn_expand": "Extinde Profilul Complet", "btn_collapse": "Restrânge Profilul",
         "about_lead": "Peste 20 de ani în vânzări și peste 14 ani în management la Amazon, Veeam, Schneider Electric și Oracle. Am condus operațiuni complexe, am construit echipe performante și am livrat rezultate măsurabile. Fluent în 5 limbi (franceză, italiană, portugheză, engleză, română), aducând înțelegere culturală în fiecare abordare de business.",
         "ab_bring_h": "Ce aduc într-o organizație:",
         "ab_bring_list": "<li><strong>Leadership de Operațiuni Globale:</strong> Coordonarea echipelor internaționale, optimizarea modelelor operaționale și traducerea strategiei în execuție măsurabilă.</li>\n          <li><strong>P&L și Performanță Financiară:</strong> Accent puternic pe profitabilitate, optimizarea costurilor, management bugetar și eficiență operațională.</li>\n          <li><strong>Leadership Comercial și Vânzări:</strong> Experiență extinsă în managementul vânzărilor, operațiuni comerciale, creșterea veniturilor și guvernanța pipeline-ului.</li>\n          <li><strong>Transformare de Business:</strong> Capacitate dovedită de a reproiecta procese, implementa cadre de performanță și scala operațiuni.</li>\n          <li><strong>Excelență Operațională:</strong> Certificare Lean Six Sigma Black Belt, îmbunătățire continuă, automatizare, management KPI și decizii bazate pe date.</li>\n          <li><strong>Leadership de Echipe:</strong> Construirea, mentoratul și dezvoltarea echipelor multiculturale în medii internaționale.</li>",
@@ -1101,11 +1108,12 @@
     }
 
     const aboutToggle = document.getElementById('about-toggle');
+    const aboutToggleText = document.getElementById('about-toggle-text');
     const aboutDetails = document.getElementById('about-details');
     function updateAboutBtnLabel() {
-      if (!aboutToggle || !aboutDetails) return;
+      if (!aboutToggleText || !aboutDetails) return;
       const isOpen = aboutDetails.classList.contains('open');
-      aboutToggle.textContent = translations[currentLang][isOpen ? 'btn_collapse' : 'btn_expand'];
+      aboutToggleText.textContent = translations[currentLang][isOpen ? 'btn_collapse' : 'btn_expand'];
     }
     if (aboutToggle && aboutDetails) {
       aboutToggle.addEventListener('click', () => {
@@ -1187,7 +1195,7 @@
     applyLanguage(currentLang);
   </script>
   <script src="cookie-consent.js" defer></script>
-    <script id="marius-a11y-runtime">
+  <script id="marius-a11y-runtime">
     (function () {
       var I18N = {
         en: { btn: "Accessibility", region: "Accessibility settings", size: "Text size", contrast: "High contrast", on: "Turn On", off: "Turn Off", reset: "Reset", linkedin: "mariusmarAI on LinkedIn", copy: "© mariusmarAI. Global Operations, Commercial Leadership & AI-Driven Transformation.", terms: "Terms & Conditions", privacy: "Privacy Policy" },

@@ -921,17 +921,7 @@
       </p>
     </article>
 
-    <!-- MM-CATEGORY-PAGER-START -->
-    <nav class="article-pager single" aria-label="Category article navigation"><a href="executive-positioning-distributed-organizations.html" class="pager-card next"><span class="pager-dir">Next in Category →</span><span class="pager-title">Executive Positioning in Distributed Organizations: Leading Without Physical Proximity</span></a></nav>
-    <!-- MM-CATEGORY-PAGER-END -->
-
-    <section class="similar-articles-section" id="similar-articles" aria-label="Similar articles" style="display:none; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border);">
-      <span class="section-kicker" id="similar-kicker">Continue Reading · Same Topic</span>
-      <h2 id="similar-heading" style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.3rem, 2.4vw, 1.65rem); color: var(--text-primary); margin-bottom: 1.15rem;">Similar Articles</h2>
-      <div id="similar-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;"></div>
-    </section>
-
-    <section class="newsletter-section" id="newsletter-subscribe">
+<section class="newsletter-section" id="newsletter-subscribe">
       <div class="newsletter-header">
         <span class="section-kicker">Direct Dispatch · Zero Noise</span>
         <h2>Operational Clarity, Straight to Your Inbox</h2>
@@ -1298,15 +1288,19 @@
   <script id="mm-similar-runtime">
     (function () {
       var LABELS = {
-        en: { kicker: "Continue Reading · Same Topic", heading: "Similar Articles" },
-        es: { kicker: "Seguir Leyendo · Mismo Tema", heading: "Artículos Similares" },
-        fr: { kicker: "Continuer la Lecture · Même Thème", heading: "Articles Similaires" },
-        it: { kicker: "Continua a Leggere · Stesso Tema", heading: "Articoli Simili" },
-        pt: { kicker: "Continuar a Ler · Mesmo Tema", heading: "Artigos Semelhantes" },
-        ro: { kicker: "Continuă Lectura · Aceeași Temă", heading: "Articole Similare" }
+        en: { kicker: "Continue Reading", heading: "Similar Articles", back: "← Back to mariusmarAI Blog" },
+        es: { kicker: "Seguir Leyendo", heading: "Artículos Similares", back: "← Volver al Blog de mariusmarAI" },
+        fr: { kicker: "Continuer la Lecture", heading: "Articles Similaires", back: "← Retour au Blog mariusmarAI" },
+        it: { kicker: "Continua a Leggere", heading: "Articoli Simili", back: "← Torna al Blog di mariusmarAI" },
+        pt: { kicker: "Continuar a Ler", heading: "Artigos Semelhantes", back: "← Voltar ao Blog mariusmarAI" },
+        ro: { kicker: "Continuă Lectura", heading: "Articole Similare", back: "← Înapoi la Blogul mariusmarAI" }
       };
 
       var lang = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
+      var t = LABELS[lang] || LABELS.en;
+      var midBack = document.getElementById("mid-back-link");
+      if (midBack) midBack.textContent = t.back;
+
       var tagEl = document.querySelector(".topic-tag");
       if (!tagEl) return;
       var currentCat = (tagEl.textContent || "").trim();
@@ -1320,7 +1314,6 @@
           });
           if (!matches.length) return;
 
-          var t = LABELS[lang] || LABELS.en;
           var section = document.getElementById("similar-articles");
           var kicker = document.getElementById("similar-kicker");
           var heading = document.getElementById("similar-heading");
@@ -1331,10 +1324,10 @@
           if (heading) heading.textContent = t.heading;
 
           grid.innerHTML = matches.map(function (m) {
-            return '<a href="' + m.file + '" style="display:flex; flex-direction:column; justify-content:space-between; gap:0.55rem; background:var(--bg-secondary); border:1px solid var(--border); border-radius:12px; padding:1.15rem 1.25rem; text-decoration:none; transition:border-color 0.2s ease, transform 0.15s ease;" onmouseover="this.style.borderColor=\'var(--border-strong)\';this.style.transform=\'translateY(-2px)\'" onmouseout="this.style.borderColor=\'var(--border)\';this.style.transform=\'none\'">' +
+            return '<a href="' + m.file + '" style="display:flex; flex-direction:column; justify-content:flex-start; gap:0.55rem; background:var(--bg-secondary); border:1px solid var(--border); border-radius:12px; padding:1.15rem 1.25rem; text-decoration:none; transition:border-color 0.2s ease, transform 0.15s ease;" onmouseover="this.style.borderColor=\'var(--border-strong)\';this.style.transform=\'translateY(-2px)\'" onmouseout="this.style.borderColor=\'var(--border)\';this.style.transform=\'none\'">' +
               '<span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--accent);">' + m.category + '</span>' +
               '<span style="font-family:\'Playfair Display\', Georgia, serif; font-size:1.05rem; font-weight:700; color:var(--text-primary); line-height:1.35;">' + m.title + '</span>' +
-              '<span style="font-size:0.8rem; color:var(--text-muted);">' + m.meta + '</span>' +
+              '<span style="font-size:0.86rem; color:var(--text-secondary); line-height:1.55; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">' + (m.excerpt || '') + '</span>' +
             '</a>';
           }).join("");
 
@@ -1345,4 +1338,5 @@
   </script>
 </body>
 </html>
+
 

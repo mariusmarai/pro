@@ -1,11 +1,35 @@
 ﻿[
     {
         "lang":  "en",
+        "file":  "5-red-flags-that-a-stock-is-overvalued.html",
+        "url":  "/blog/en/5-red-flags-that-a-stock-is-overvalued.html",
+        "category":  "Business, Geo \u0026 FinTech",
+        "title":  "5 Red Flags That a Stock Is Overvalued",
+        "excerpt":  "A high share price does not make a stock expensive, and a steep pullback does not make it cheap. True overvaluation happens when market capitalization is engineered through narrative momentum, aggressive accounting, and financial leverage rather than durable free cash flow."
+    },
+    {
+        "lang":  "en",
+        "file":  "ai-in-job-hunting-the-good-the-bad-and-the-ugly.html",
+        "url":  "/blog/en/ai-in-job-hunting-the-good-the-bad-and-the-ugly.html",
+        "category":  "Career, Remote \u0026 Hybrid Skills",
+        "title":  "AI in Job Hunting: The Good, the Bad, and the Ugly",
+        "excerpt":  "AI has reshaped how remote and hybrid professionals research roles, write applications, and navigate hiring pipelines. Used with discipline, it sharpens judgment; treated as a shortcut, it multiplies noise and bad matches."
+    },
+    {
+        "lang":  "en",
+        "file":  "ai-recruiting-algorithms-matching-accuracy.html",
+        "url":  "/blog/en/ai-recruiting-algorithms-matching-accuracy.html",
+        "category":  "Career, Remote \u0026 Hybrid Skills",
+        "title":  "AI Recruiting: How Well Do Algorithms Match Candidates With Roles?",
+        "excerpt":  "Ask any hiring manager or experienced candidate about AI recruiting, and you\u0027ll usually hear two extremes: either algorithms are about to solve broken hiring pipelines overnight, or they\u0027re just automating bad decisions at scale. The real answer sits right in the middle—and depends heavily on what data the system is actually reading."
+    },
+    {
+        "lang":  "en",
         "file":  "efficiency-vs-effectiveness-operational-value.html",
         "url":  "/blog/en/efficiency-vs-effectiveness-operational-value.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Efficiency vs. Effectiveness: Why Speed Without Direction Destroys Operational Value",
-        "meta":  "December 2026 · 5 min read · By Marius Marai"
+        "excerpt":  "Shaving seconds off a broken workflow does not fix the business—it just produces failure faster. Here is how operations leaders separate speed from real impact, eliminate root-cause friction, and decide what deserves automation."
     },
     {
         "lang":  "en",
@@ -13,7 +37,7 @@
         "url":  "/blog/en/executive-positioning-distributed-organizations.html",
         "category":  "Career, Remote \u0026 Hybrid Skills",
         "title":  "Executive Positioning in Distributed Organizations: Leading Without Physical Proximity",
-        "meta":  "November 2026 · 5 min read · By Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "en",
@@ -21,7 +45,23 @@
         "url":  "/blog/en/experimental-pocs-to-production-value.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "From Experimental PoCs to Production Value: Operational Feasibility \u0026 P\u0026L Guardrails for Enterprise AI",
-        "meta":  "December 2026 · 6 min read · By Marius Marai"
+        "excerpt":  "Most enterprise AI pilots look impressive in a sandbox and stall on the income statement. Here is how to evaluate operational feasibility, account for hidden costs, and protect unit economics before approving production budget."
+    },
+    {
+        "lang":  "en",
+        "file":  "how-companies-are-valuing-themselves-in-the-ai-era.html",
+        "url":  "/blog/en/how-companies-are-valuing-themselves-in-the-ai-era.html",
+        "category":  "AI, Tech \u0026 Industry 4.0",
+        "title":  "How Companies Are Valuing Themselves in the AI Era",
+        "excerpt":  "Private funding headlines routinely celebrate AI startups clearing 24x to 30x annual recurring revenue, yet outright M\u0026A buyers clear private AI acquisitions near a median 7.4x to 12x. Understanding how companies actually value themselves—and where boards get burned—requires separating narrative-driven minority rounds from hard unit economics."
+    },
+    {
+        "lang":  "en",
+        "file":  "how-stock-market-bubbles-form-and-how-to-spot-them-early.html",
+        "url":  "/blog/en/how-stock-market-bubbles-form-and-how-to-spot-them-early.html",
+        "category":  "Business, Geo \u0026 FinTech",
+        "title":  "How Stock Market Bubbles Form (And How to Spot Them Early)",
+        "excerpt":  "Bubbles rarely start as fraud; they begin with a real technological or macroeconomic shift that gets extrapolated far beyond cash-flow reality. Here is how speculative cycles build momentum—and the operational signals that expose them early."
     },
     {
         "lang":  "en",
@@ -29,7 +69,7 @@
         "url":  "/blog/en/human-in-the-loop-architecture-operations.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Automate the Repeatable, Delegate the Judgment: Human-in-the-Loop Architecture in Operations",
-        "meta":  "December 2026 · 6 min read · By Marius Marai"
+        "excerpt":  "Treating AI like an all-purpose oracle or forcing humans to babysit every routine step both fail at scale. Here is how to structure hybrid operational systems where deterministic code, AI agents, and human judgment each own what they do best."
     },
     {
         "lang":  "en",
@@ -37,7 +77,7 @@
         "url":  "/blog/en/hybrid-operational-architecture.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Hybrid Operational Architecture: Why Deterministic Engines Still Anchor Enterprise AI",
-        "meta":  "November 2026 · 6 min read · By Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "en",
@@ -45,7 +85,7 @@
         "url":  "/blog/en/index.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "mariusmarAI Blog",
-        "meta":  ""
+        "excerpt":  ""
     },
     {
         "lang":  "en",
@@ -53,7 +93,7 @@
         "url":  "/blog/en/industrial-ai-compute-energy-bottlenecks.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "The Physical Bottleneck of Enterprise AI: Energy, Infrastructure, and Capital Allocation",
-        "meta":  "November 2026 · 5 min read · By Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "en",
@@ -61,7 +101,7 @@
         "url":  "/blog/en/margin-discipline-across-borders.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "Margin Discipline Across Borders: Navigating Regional Cost Shifts and Supply Friction",
-        "meta":  "November 2026 · 5 min read · By Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "en",
@@ -69,7 +109,7 @@
         "url":  "/blog/en/market-signals-capital-energy-execution.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "Market Signals, Capital, Energy \u0026 Execution: Reading Real Shifts Beneath the Noise",
-        "meta":  "December 2026 · 6 min read · By Marius Marai"
+        "excerpt":  "Headlines amplify every narrative swing, yet commercial and operational reality moves on slower, harder constraints: capital payback, energy and infrastructure bottlenecks, and real buyer budgets. Here is how operators read market signals without chasing hype."
     },
     {
         "lang":  "en",
@@ -77,7 +117,7 @@
         "url":  "/blog/en/remote-executive-leadership-operational-clarity.html",
         "category":  "Career, Remote \u0026 Hybrid Skills",
         "title":  "Remote Executive Leadership \u0026 Operational Clarity: Running High-Accountability Teams Across Time Zones",
-        "meta":  "December 2026 · 6 min read · By Marius Marai"
+        "excerpt":  "Leading remotely across regions and time zones does not fail because of video latency—it fails when decision rights, written context, and operating cadences are ambiguous. Here is how senior operators run high-accountability remote teams with low bureaucracy."
     },
     {
         "lang":  "en",
@@ -85,7 +125,39 @@
         "url":  "/blog/en/unit-economics-pnl-discipline-scale.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "Unit Economics \u0026 P\u0026L Discipline: Why Top-Line Volume Is Not Profitable Scale",
-        "meta":  "December 2026 · 6 min read · By Marius Marai"
+        "excerpt":  "Growing revenue while cost per order, rework, or acquisition payback deteriorates is not scale—it is subsidized busywork. Here is how commercial and operational leaders connect every transaction and workflow to real P\u0026L health."
+    },
+    {
+        "lang":  "en",
+        "file":  "what-happens-to-big-tech-if-openai-or-anthropic-stumble.html",
+        "url":  "/blog/en/what-happens-to-big-tech-if-openai-or-anthropic-stumble.html",
+        "category":  "AI, Tech \u0026 Industry 4.0",
+        "title":  "What Happens to Big Tech If OpenAI or Anthropic Stumble?",
+        "excerpt":  "Trillions in public market capitalization rest on an unspoken assumption: that frontier AI labs will keep scaling forever without hitting a funding, inference, or enterprise ROI ceiling. When 50% to 70% of incremental demand for the largest silicon and cloud titans traces back to a handful of model builders, any stumble at the top sends a structural shockwave down the entire stack."
+    },
+    {
+        "lang":  "es",
+        "file":  "5-red-flags-that-a-stock-is-overvalued.html",
+        "url":  "/blog/es/5-red-flags-that-a-stock-is-overvalued.html",
+        "category":  "Business, Geo \u0026 FinTech",
+        "title":  "5 señales de alerta de que una acción está sobrevalorada",
+        "excerpt":  "Un precio alto por acción no hace que una compañía sea cara, ni una caída brusca la vuelve barata. La verdadera sobrevaloración ocurre cuando la capitalización bursátil se fabrica mediante impulso narrativo, contabilidad agresiva y apalancamiento financiero en lugar de flujo de caja libre duradero."
+    },
+    {
+        "lang":  "es",
+        "file":  "ai-in-job-hunting-the-good-the-bad-and-the-ugly.html",
+        "url":  "/blog/es/ai-in-job-hunting-the-good-the-bad-and-the-ugly.html",
+        "category":  "Carrera, talento remoto e híbrido",
+        "title":  "IA en la búsqueda de empleo: lo bueno, lo malo y lo feo",
+        "excerpt":  "La inteligencia artificial ha cambiado cómo los profesionales en remoto e híbridos analizan vacantes, redactan candidaturas y recorren los procesos de selección. Bien empleada, afina el criterio; usada como atajo, multiplica el ruido y las malas elecciones."
+    },
+    {
+        "lang":  "es",
+        "file":  "ai-recruiting-algorithms-matching-accuracy.html",
+        "url":  "/blog/es/ai-recruiting-algorithms-matching-accuracy.html",
+        "category":  "Carrera, Trabajo Remoto e Híbrido",
+        "title":  "Reclutamiento con IA: ¿Qué tan bien emparejan los algoritmos a candidatos y puestos?",
+        "excerpt":  "Si preguntas a cualquier responsable de contratación o candidato experimentado sobre el reclutamiento con IA, escucharás casi siempre dos extremos: o que los algoritmos van a resolver de la noche a la mañana los procesos rotos de selección, o que simplemente automatizan malas decisiones a gran escala. La respuesta real está justo en el medio y depende mucho de qué datos esté leyendo realmente el sistema."
     },
     {
         "lang":  "es",
@@ -93,7 +165,7 @@
         "url":  "/blog/es/efficiency-vs-effectiveness-operational-value.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Eficiencia vs. Eficacia: Por Qué la Velocidad sin Dirección Destruye Valor Operativo",
-        "meta":  "Diciembre 2026 · 5 min de lectura · Por Marius Marai"
+        "excerpt":  "Recortar segundos a un flujo defectuoso no arregla el negocio: simplemente produce fallos más rápido. Así separan los líderes de operaciones la velocidad del impacto real, eliminan la fricción desde la causa raíz y deciden qué merece automatizarse."
     },
     {
         "lang":  "es",
@@ -101,7 +173,7 @@
         "url":  "/blog/es/executive-positioning-distributed-organizations.html",
         "category":  "Career, Remote \u0026 Hybrid Skills",
         "title":  "Posicionamiento Ejecutivo en Organizaciones Distribuidas: Liderar sin Proximidad Física",
-        "meta":  "Noviembre 2026 · 5 min de lectura · Por Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "es",
@@ -109,7 +181,23 @@
         "url":  "/blog/es/experimental-pocs-to-production-value.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "De PoC Experimentales a Valor en Producción: Viabilidad Operativa y Guardrails de P\u0026L para la IA Empresarial",
-        "meta":  "Diciembre 2026 · 6 min de lectura · Por Marius Marai"
+        "excerpt":  "La mayoría de los pilotos de IA empresarial lucen impresionantes en un entorno aislado y se estancan en la cuenta de resultados. Así se evalúa la viabilidad operativa, se contabilizan los costes ocultos y se protege la economía unitaria antes de aprobar presupuesto de producción."
+    },
+    {
+        "lang":  "es",
+        "file":  "how-companies-are-valuing-themselves-in-the-ai-era.html",
+        "url":  "/blog/es/how-companies-are-valuing-themselves-in-the-ai-era.html",
+        "category":  "IA, Tecnología e Industria 4.0",
+        "title":  "Cómo se valoran las empresas en la era de la IA",
+        "excerpt":  "Los titulares de inversión privada celebran habitualmente a startups de inteligencia artificial que alcanzan múltiplos de 24x a 30x sus ingresos anuales recurrentes (ARR), pero las adquisiciones completas (M\u0026A) se cierran cerca de una mediana de 7,4x a 12x. Comprender cómo se valoran realmente las empresas —y dónde se queman los consejos de administración— exige separar las rondas minoritarias impulsadas por narrativa de la economía unitaria real."
+    },
+    {
+        "lang":  "es",
+        "file":  "how-stock-market-bubbles-form-and-how-to-spot-them-early.html",
+        "url":  "/blog/es/how-stock-market-bubbles-form-and-how-to-spot-them-early.html",
+        "category":  "Business, Geo \u0026 FinTech",
+        "title":  "Cómo se forman las burbujas bursátiles (y cómo detectarlas a tiempo)",
+        "excerpt":  "Las burbujas rara vez nacen como un fraude; comienzan con un cambio tecnológico o macroeconómico real que se extrapola mucho más allá de la generación efectiva de caja. Así es como los ciclos especulativos ganan impulso —y las señales operativas que los dejan al descubierto antes del colapso."
     },
     {
         "lang":  "es",
@@ -117,7 +205,7 @@
         "url":  "/blog/es/human-in-the-loop-architecture-operations.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Automatiza lo Repetible, Delega el Criterio: Arquitectura Human-in-the-Loop en Operaciones",
-        "meta":  "Diciembre 2026 · 6 min de lectura · Por Marius Marai"
+        "excerpt":  "Tratar la IA como un oráculo universal u obligar a las personas a supervisar cada paso rutinario fracasa al escalar. Así se estructuran sistemas operativos híbridos donde el código determinista, los agentes de IA y el criterio humano dominan lo que mejor hacen."
     },
     {
         "lang":  "es",
@@ -125,7 +213,7 @@
         "url":  "/blog/es/hybrid-operational-architecture.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Arquitectura Operativa Híbrida: Por Qué los Motores Deterministas Siguen Sosteniendo la IA Empresarial",
-        "meta":  "Noviembre 2026 · 6 min de lectura · Por Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "es",
@@ -133,7 +221,7 @@
         "url":  "/blog/es/index.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "mariusmarAI Blog",
-        "meta":  ""
+        "excerpt":  ""
     },
     {
         "lang":  "es",
@@ -141,7 +229,7 @@
         "url":  "/blog/es/industrial-ai-compute-energy-bottlenecks.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "El Cuello de Botella Físico de la IA Empresarial: Energía, Infraestructura y Asignación de Capital",
-        "meta":  "Noviembre 2026 · 5 min de lectura · Por Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "es",
@@ -149,7 +237,7 @@
         "url":  "/blog/es/margin-discipline-across-borders.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "Disciplina de Márgenes entre Fronteras: Navegando Cambios de Costes Regionales y Fricción en la Cadena",
-        "meta":  "Noviembre 2026 · 5 min de lectura · Por Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "es",
@@ -157,7 +245,7 @@
         "url":  "/blog/es/market-signals-capital-energy-execution.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "Señales de Mercado, Capital, Energía y Ejecución: Leer los Cambios Reales Bajo el Ruido",
-        "meta":  "Diciembre 2026 · 6 min de lectura · Por Marius Marai"
+        "excerpt":  "Los titulares amplifican cada giro narrativo, pero la realidad comercial y operativa avanza sobre restricciones más lentas y exigentes: retorno del capital, cuellos de botella energéticos y de infraestructura, y presupuestos reales de compra. Así leen los operadores las señales del mercado sin perseguir modas."
     },
     {
         "lang":  "es",
@@ -165,7 +253,7 @@
         "url":  "/blog/es/remote-executive-leadership-operational-clarity.html",
         "category":  "Career, Remote \u0026 Hybrid Skills",
         "title":  "Liderazgo Ejecutivo Remoto y Claridad Operativa: Dirigir Equipos de Alta Responsabilidad Entre Husos Horarios",
-        "meta":  "Diciembre 2026 · 6 min de lectura · Por Marius Marai"
+        "excerpt":  "Liderar a distancia entre regiones y husos horarios no fracasa por la latencia del vídeo: fracasa cuando los derechos de decisión, el contexto escrito y las cadencias operativas son ambiguos. Así dirigen los operadores sénior equipos remotos de alta responsabilidad con baja burocracia."
     },
     {
         "lang":  "es",
@@ -173,7 +261,39 @@
         "url":  "/blog/es/unit-economics-pnl-discipline-scale.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "Unit Economics y Disciplina de P\u0026L: Por Qué el Volumen Bruto No Es Escala Rentable",
-        "meta":  "Diciembre 2026 · 6 min de lectura · Por Marius Marai"
+        "excerpt":  "Hacer crecer los ingresos mientras empeoran el coste por pedido, el retrabajo o el periodo de recuperación de captación no es escala: es actividad ocupada subvencionada. Así conectan los líderes comerciales y operativos cada transacción y flujo con la salud real del P\u0026L."
+    },
+    {
+        "lang":  "es",
+        "file":  "what-happens-to-big-tech-if-openai-or-anthropic-stumble.html",
+        "url":  "/blog/es/what-happens-to-big-tech-if-openai-or-anthropic-stumble.html",
+        "category":  "AI, Tech \u0026 Industry 4.0",
+        "title":  "¿Qué ocurre con las Big Tech si OpenAI o Anthropic tropiezan?",
+        "excerpt":  "Billones en capitalización bursátil descansan sobre una premisa tácita: que los laboratorios de IA de vanguardia seguirán escalando indefinidamente sin chocar contra un techo de financiación, inferencia o retorno de inversión empresarial. Cuando entre el 50 % y el 70 % de la demanda incremental de los mayores titanes del silicio y la nube depende de un puñado de desarrolladores de modelos, cualquier tropiezo en la cima desata una onda de choque estructural en toda la cadena."
+    },
+    {
+        "lang":  "fr",
+        "file":  "5-red-flags-that-a-stock-is-overvalued.html",
+        "url":  "/blog/fr/5-red-flags-that-a-stock-is-overvalued.html",
+        "category":  "Business, Geo \u0026 FinTech",
+        "title":  "5 signaux d\u0027alerte qu\u0027une action est surévaluée",
+        "excerpt":  "Un cours de Bourse élevé ne rend pas une action chère, pas plus qu\u0027une forte baisse ne la rend bon marché. La véritable surévaluation survient lorsque la capitalisation boursière est fabriquée par l\u0027élan narratif, une comptabilité agressive et l\u0027effet de levier financier plutôt que par un flux de trésorerie disponible durable."
+    },
+    {
+        "lang":  "fr",
+        "file":  "ai-in-job-hunting-the-good-the-bad-and-the-ugly.html",
+        "url":  "/blog/fr/ai-in-job-hunting-the-good-the-bad-and-the-ugly.html",
+        "category":  "Carrière, compétences à distance et hybrides",
+        "title":  "L\u0027IA dans la recherche d\u0027emploi : le bon, le mauvais et le pire",
+        "excerpt":  "L\u0027intelligence artificielle a transformé la façon dont les professionnels en télétravail ou en mode hybride analysent les postes, rédigent leurs candidatures et parcourent les recrutements. Bien utilisée, elle affine le jugement ; prise comme raccourci, elle multiplie le bruit et les mauvais choix."
+    },
+    {
+        "lang":  "fr",
+        "file":  "ai-recruiting-algorithms-matching-accuracy.html",
+        "url":  "/blog/fr/ai-recruiting-algorithms-matching-accuracy.html",
+        "category":  "Carrière, Travail à Distance \u0026 Hybride",
+        "title":  "Recrutement et IA : quelle est la réelle précision des algorithmes de matching ?",
+        "excerpt":  "Interrogez n\u0027importe quel responsable du recrutement ou candidat expérimenté sur l\u0027IA appliquée au recrutement, et vous entendrez généralement deux extrêmes : soit les algorithmes vont réparer du jour au lendemain des processus défaillants, soit ils ne font qu\u0027automatiser de mauvaises décisions à grande échelle. La réalité se situe exactement entre les deux — et dépend avant tout des données que le système analyse réellement."
     },
     {
         "lang":  "fr",
@@ -181,7 +301,7 @@
         "url":  "/blog/fr/efficiency-vs-effectiveness-operational-value.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Efficience vs. Efficacité : Pourquoi la Vitesse sans Direction Détruit la Valeur Opérationnelle",
-        "meta":  "Décembre 2026 · 5 min de lecture · Par Marius Marai"
+        "excerpt":  "Gagner quelques secondes sur un flux défaillant ne répare pas l\u0027entreprise — cela accélère simplement l\u0027échec. Voici comment les dirigeants opérationnels dissocient la vitesse de l\u0027impact réel, éliminent la friction à la source et décident ce qui mérite d\u0027être automatisé."
     },
     {
         "lang":  "fr",
@@ -189,7 +309,7 @@
         "url":  "/blog/fr/executive-positioning-distributed-organizations.html",
         "category":  "Career, Remote \u0026 Hybrid Skills",
         "title":  "Positionnement Exécutif dans les Organisations Distribuées : Diriger sans Proximité Physique",
-        "meta":  "Novembre 2026 · 5 min de lecture · Par Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "fr",
@@ -197,7 +317,23 @@
         "url":  "/blog/fr/experimental-pocs-to-production-value.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "Des PoC Expérimentaux à la Valeur en Production : Faisabilité Opérationnelle \u0026 Garde-Fous P\u0026L pour l\u0027IA d\u0027Entreprise",
-        "meta":  "Décembre 2026 · 6 min de lecture · Par Marius Marai"
+        "excerpt":  "La plupart des pilotes d\u0027IA d\u0027entreprise paraissent impressionnants en environnement isolé et s\u0027enlisent dans le compte de résultat. Voici comment évaluer la faisabilité opérationnelle, intégrer les coûts cachés et protéger l\u0027économie unitaire avant d\u0027approuver un budget de production."
+    },
+    {
+        "lang":  "fr",
+        "file":  "how-companies-are-valuing-themselves-in-the-ai-era.html",
+        "url":  "/blog/fr/how-companies-are-valuing-themselves-in-the-ai-era.html",
+        "category":  "IA, Technologie \u0026 Industrie 4.0",
+        "title":  "Comment les entreprises se valorisent à l\u0027ère de l\u0027IA",
+        "excerpt":  "Les annonces de levées de fonds célèbrent couramment des start-up d\u0027intelligence artificielle valorisées entre 24x et 30x leur revenu annuel récurrent (ARR), alors que les opérations de fusions-acquisitions (M\u0026A) se concluent autour d\u0027une médiane de 7,4x à 12x. Comprendre comment les entreprises s\u0027évaluent réellement — et où les conseils d\u0027administration se brûlent les ailes — exige de distinguer les tours minoritaires portés par le récit de l\u0027économie unitaire réelle."
+    },
+    {
+        "lang":  "fr",
+        "file":  "how-stock-market-bubbles-form-and-how-to-spot-them-early.html",
+        "url":  "/blog/fr/how-stock-market-bubbles-form-and-how-to-spot-them-early.html",
+        "category":  "Business, Geo \u0026 FinTech",
+        "title":  "Comment se forment les bulles boursières (et comment les repérer tôt)",
+        "excerpt":  "Les bulles commencent rarement par une fraude ; elles naissent d’une rupture technologique ou macroéconomique réelle qui est extrapolée bien au-delà de la génération effective de trésorerie. Voici comment les cycles spéculatifs prennent de l’ampleur — et les signaux opérationnels qui les révèlent avant la correction."
     },
     {
         "lang":  "fr",
@@ -205,7 +341,7 @@
         "url":  "/blog/fr/human-in-the-loop-architecture-operations.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Automatiser le Répétitif, Déléguer le Jugement : Architecture Human-in-the-Loop dans les Opérations",
-        "meta":  "Décembre 2026 · 6 min de lecture · Par Marius Marai"
+        "excerpt":  "Traiter l\u0027IA comme un oracle universel ou obliger des humains à surveiller chaque étape routinière échoue à grande échelle. Voici comment structurer des systèmes opérationnels hybrides où le code déterministe, les agents IA et le jugement humain assument chacun ce qu\u0027ils font le mieux."
     },
     {
         "lang":  "fr",
@@ -213,7 +349,7 @@
         "url":  "/blog/fr/hybrid-operational-architecture.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Architecture Opérationnelle Hybride : Pourquoi les Moteurs Déterministes Ancrent Encore l\u0027IA d\u0027Entreprise",
-        "meta":  "Novembre 2026 · 6 min de lecture · Par Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "fr",
@@ -221,7 +357,7 @@
         "url":  "/blog/fr/index.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "mariusmarAI Blog",
-        "meta":  ""
+        "excerpt":  ""
     },
     {
         "lang":  "fr",
@@ -229,7 +365,7 @@
         "url":  "/blog/fr/industrial-ai-compute-energy-bottlenecks.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "Le Goulet d\u0027Étranglement Physique de l\u0027IA d\u0027Entreprise : Énergie, Infrastructure et Allocation du Capital",
-        "meta":  "Novembre 2026 · 5 min de lecture · Par Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "fr",
@@ -237,7 +373,7 @@
         "url":  "/blog/fr/margin-discipline-across-borders.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "Discipline des Marges Transfrontalières : Gérer les Évolutions de Coûts Régionaux et les Frictions Chaîne",
-        "meta":  "Novembre 2026 · 5 min de lecture · Par Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "fr",
@@ -245,7 +381,7 @@
         "url":  "/blog/fr/market-signals-capital-energy-execution.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "Signaux de Marché, Capital, Énergie et Exécution : Lire les Évolutions Réelles Sous le Bruit",
-        "meta":  "Décembre 2026 · 6 min de lecture · Par Marius Marai"
+        "excerpt":  "Les gros titres amplifient chaque bascule narrative, mais la réalité commerciale et opérationnelle obéit à des contraintes plus lentes et plus dures : retour sur capital, goulets d\u0027étranglement énergétiques et d\u0027infrastructure, et budgets réels des acheteurs. Voici comment les dirigeants lisent les signaux de marché sans courir après le battage médiatique."
     },
     {
         "lang":  "fr",
@@ -253,7 +389,7 @@
         "url":  "/blog/fr/remote-executive-leadership-operational-clarity.html",
         "category":  "Career, Remote \u0026 Hybrid Skills",
         "title":  "Leadership Exécutif à Distance et Clarté Opérationnelle : Piloter des Équipes Responsables Entre Fuseaux Horaires",
-        "meta":  "Décembre 2026 · 6 min de lecture · Par Marius Marai"
+        "excerpt":  "Diriger à distance entre régions et fuseaux horaires n\u0027échoue pas à cause de la latence vidéo : cela échoue lorsque les droits de décision, le contexte écrit et les cadences opérationnelles sont ambigus. Voici comment les dirigeants expérimentés pilotent des équipes distribuées à forte responsabilité avec peu de bureaucratie."
     },
     {
         "lang":  "fr",
@@ -261,7 +397,39 @@
         "url":  "/blog/fr/unit-economics-pnl-discipline-scale.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "Unit Economics et Discipline P\u0026L : Pourquoi le Volume Brut N\u0027Est Pas une Croissance Rentable",
-        "meta":  "Décembre 2026 · 6 min de lecture · Par Marius Marai"
+        "excerpt":  "Faire croître le chiffre d\u0027affaires alors que le coût par commande, les reprises ou le délai d\u0027amortissement d\u0027acquisition se dégradent n\u0027est pas de la croissance d\u0027échelle : c\u0027est de l\u0027agitation subventionnée. Voici comment les dirigeants commerciaux et opérationnels relient chaque transaction et workflow à la santé réelle du P\u0026L."
+    },
+    {
+        "lang":  "fr",
+        "file":  "what-happens-to-big-tech-if-openai-or-anthropic-stumble.html",
+        "url":  "/blog/fr/what-happens-to-big-tech-if-openai-or-anthropic-stumble.html",
+        "category":  "AI, Tech \u0026 Industry 4.0",
+        "title":  "Qu\u0027advient-il des Big Tech si OpenAI ou Anthropic trébuchent ?",
+        "excerpt":  "Des milliers de milliards de dollars de capitalisation boursière reposent sur un postulat tacite : les laboratoires d\u0027IA de pointe continueront de croître indéfiniment sans heurter de plafond de financement, d\u0027inférence ou de retour sur investissement en entreprise. Lorsque 50 % à 70 % de la demande incrémentale des plus grands géants du silicium et du cloud provient d\u0027une poignée de concepteurs de modèles, tout faux pas au sommet déclenche une onde de choc structurelle sur l\u0027ensemble de la chaîne."
+    },
+    {
+        "lang":  "it",
+        "file":  "5-red-flags-that-a-stock-is-overvalued.html",
+        "url":  "/blog/it/5-red-flags-that-a-stock-is-overvalued.html",
+        "category":  "Business, Geo \u0026 FinTech",
+        "title":  "5 segnali d\u0027allarme che un\u0027azione è sopravvalutata",
+        "excerpt":  "Un prezzo elevato per azione non rende un titolo costoso, così come un forte ribasso non lo rende conveniente. La vera sopravvalutazione si verifica quando la capitalizzazione di mercato viene costruita attraverso slancio narrativo, contabilità aggressiva e leva finanziaria anziché tramite flussi di cassa liberi duraturi."
+    },
+    {
+        "lang":  "it",
+        "file":  "ai-in-job-hunting-the-good-the-bad-and-the-ugly.html",
+        "url":  "/blog/it/ai-in-job-hunting-the-good-the-bad-and-the-ugly.html",
+        "category":  "Carriera, competenze da remoto e ibride",
+        "title":  "L\u0027IA nella ricerca di lavoro: il buono, il brutto e il peggiore",
+        "excerpt":  "L\u0027intelligenza artificiale ha cambiato il modo in cui chi lavora da remoto o in modalità ibrida legge i ruoli, prepara le candidature e affronta le selezioni. Usata con criterio, affina il giudizio; usata come scorciatoia, moltiplica il rumore e le scelte sbagliate."
+    },
+    {
+        "lang":  "it",
+        "file":  "ai-recruiting-algorithms-matching-accuracy.html",
+        "url":  "/blog/it/ai-recruiting-algorithms-matching-accuracy.html",
+        "category":  "Carriera, Lavoro Remoto e Ibrido",
+        "title":  "Recruiting e IA: quanto sono precisi gli algoritmi nell\u0027abbinare candidati e ruoli?",
+        "excerpt":  "Chiedi a qualsiasi hiring manager o candidato esperto cosa pensa del recruiting basato sull\u0027IA e sentirai quasi sempre due estremi: o che gli algoritmi risolveranno dall\u0027oggi al domani processi di selezione inefficienti, oppure che stanno semplicemente automatizzando decisioni sbagliate su larga scala. La realtà sta esattamente nel mezzo e dipende molto dai dati che il sistema legge davvero."
     },
     {
         "lang":  "it",
@@ -269,7 +437,7 @@
         "url":  "/blog/it/efficiency-vs-effectiveness-operational-value.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Efficienza vs. Efficacia: Perché la Velocità senza Direzione Distrugge Valore Operativo",
-        "meta":  "Dicembre 2026 · 5 min di lettura · Di Marius Marai"
+        "excerpt":  "Tagliare secondi a un flusso difettoso non ripara il business: produce semplicemente errori più velocemente. Ecco come i leader operativi separano la velocità dall\u0027impatto reale, eliminano l\u0027attrito alla radice e decidono cosa merita di essere automatizzato."
     },
     {
         "lang":  "it",
@@ -277,7 +445,7 @@
         "url":  "/blog/it/executive-positioning-distributed-organizations.html",
         "category":  "Career, Remote \u0026 Hybrid Skills",
         "title":  "Posizionamento Esecutivo nelle Organizzazioni Distribuite: Guidare senza Prossimità Fisica",
-        "meta":  "Novembre 2026 · 5 min di lettura · Di Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "it",
@@ -285,7 +453,23 @@
         "url":  "/blog/it/experimental-pocs-to-production-value.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "Dai PoC Sperimentali al Valore in Produzione: Fattibilità Operativa e Guardrail di P\u0026L per l\u0027IA Aziendale",
-        "meta":  "Dicembre 2026 · 6 min di lettura · Di Marius Marai"
+        "excerpt":  "La maggior parte dei progetti pilota di IA aziendale appare convincente in un ambiente isolato e si arena sul conto economico. Ecco come valutare la fattibilità operativa, contabilizzare i costi nascosti e proteggere la unit economics prima di approvare il budget di produzione."
+    },
+    {
+        "lang":  "it",
+        "file":  "how-companies-are-valuing-themselves-in-the-ai-era.html",
+        "url":  "/blog/it/how-companies-are-valuing-themselves-in-the-ai-era.html",
+        "category":  "IA, Tecnologia \u0026 Industria 4.0",
+        "title":  "Come si valutano le aziende nell\u0027era dell\u0027IA",
+        "excerpt":  "I titoli sui round di investimento privato celebrano abitualmente startup di intelligenza artificiale che chiudono tra 24x e 30x i ricavi ricorrenti annui (ARR), ma gli acquirenti in operazioni di M\u0026A integrale chiudono le acquisizioni private di IA intorno a una mediana di 7,4x–12x. Capire come le aziende si valutano davvero — e dove i consigli di amministrazione rischiano di bruciarsi — richiede di distinguere i round di minoranza guidati dalla narrativa dalla reale economia unitaria."
+    },
+    {
+        "lang":  "it",
+        "file":  "how-stock-market-bubbles-form-and-how-to-spot-them-early.html",
+        "url":  "/blog/it/how-stock-market-bubbles-form-and-how-to-spot-them-early.html",
+        "category":  "Business, Geo \u0026 FinTech",
+        "title":  "Come si formano le bolle speculative in borsa (e come riconoscerle in anticipo)",
+        "excerpt":  "Le bolle raramente nascono come frode; iniziano da un cambiamento tecnologico o macroeconomico reale che viene estrapolato ben oltre la capacità effettiva di generare cassa. Ecco come i cicli speculativi accumulano slancio — e i segnali operativi che li smascherano prima della correzione."
     },
     {
         "lang":  "it",
@@ -293,7 +477,7 @@
         "url":  "/blog/it/human-in-the-loop-architecture-operations.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Automatizza il Ripetibile, Delega il Giudizio: Architettura Human-in-the-Loop nelle Operazioni",
-        "meta":  "Dicembre 2026 · 6 min di lettura · Di Marius Marai"
+        "excerpt":  "Trattare l\u0027IA come un oracolo universale oppure costringere le persone a controllare ogni singolo passaggio routinario fallisce su larga scala. Ecco come progettare sistemi operativi ibridi in cui codice deterministico, agenti IA e giudizio umano presidiano ciò che sanno fare meglio."
     },
     {
         "lang":  "it",
@@ -301,7 +485,7 @@
         "url":  "/blog/it/hybrid-operational-architecture.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Architettura Operativa Ibrida: Perché i Motori Deterministici Ancorano l\u0027IA Aziendale",
-        "meta":  "Novembre 2026 · 6 min di lettura · Di Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "it",
@@ -309,7 +493,7 @@
         "url":  "/blog/it/index.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "mariusmarAI Blog",
-        "meta":  ""
+        "excerpt":  ""
     },
     {
         "lang":  "it",
@@ -317,7 +501,7 @@
         "url":  "/blog/it/industrial-ai-compute-energy-bottlenecks.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "Il Collo di Bottiglia Fisico dell\u0027IA Aziendale: Energia, Infrastrutture e Allocazione del Capitale",
-        "meta":  "Novembre 2026 · 5 min di lettura · Di Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "it",
@@ -325,7 +509,7 @@
         "url":  "/blog/it/margin-discipline-across-borders.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "Disciplina dei Margini Transfrontalieri: Gestire Dinamiche di Costo Regionali e Attriti di Filiera",
-        "meta":  "Novembre 2026 · 5 min di lettura · Di Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "it",
@@ -333,7 +517,7 @@
         "url":  "/blog/it/market-signals-capital-energy-execution.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "Segnali di Mercato, Capitale, Energia ed Esecuzione: Leggere i Cambiamenti Reali Sotto il Rumore",
-        "meta":  "Dicembre 2026 · 6 min di lettura · Di Marius Marai"
+        "excerpt":  "I titoli amplificano ogni oscillazione narrativa, ma la realtà commerciale e operativa si muove su vincoli più lenti e concreti: rientro del capitale, colli di bottiglia energetici e infrastrutturali, e budget reali degli acquirenti. Ecco come i leader operativi leggono i segnali di mercato senza inseguire l\u0027hype."
     },
     {
         "lang":  "it",
@@ -341,7 +525,7 @@
         "url":  "/blog/it/remote-executive-leadership-operational-clarity.html",
         "category":  "Career, Remote \u0026 Hybrid Skills",
         "title":  "Leadership Esecutiva da Remoto e Chiarezza Operativa: Guidare Team ad Alta Responsabilità Tra Fusi Orari",
-        "meta":  "Dicembre 2026 · 6 min di lettura · Di Marius Marai"
+        "excerpt":  "Guidare a distanza tra regioni e fusi orari non fallisce per la latenza video: fallisce quando diritti decisionali, contesto scritto e cadenze operative sono ambigui. Ecco come i leader operativi senior gestiscono team remoti ad alta responsabilità con bassa burocrazia."
     },
     {
         "lang":  "it",
@@ -349,7 +533,39 @@
         "url":  "/blog/it/unit-economics-pnl-discipline-scale.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "Unit Economics e Disciplina del P\u0026L: Perché il Volume Lordo Non È Scala Profittevole",
-        "meta":  "Dicembre 2026 · 6 min di lettura · Di Marius Marai"
+        "excerpt":  "Far crescere i ricavi mentre peggiorano costo per ordine, rilavorazioni o tempi di recupero dell\u0027acquisizione non è scala: è attività affannosa sovvenzionata. Ecco come i leader commerciali e operativi collegano ogni transazione e flusso alla salute reale del P\u0026L."
+    },
+    {
+        "lang":  "it",
+        "file":  "what-happens-to-big-tech-if-openai-or-anthropic-stumble.html",
+        "url":  "/blog/it/what-happens-to-big-tech-if-openai-or-anthropic-stumble.html",
+        "category":  "AI, Tech \u0026 Industry 4.0",
+        "title":  "Cosa succede alle Big Tech se OpenAI o Anthropic inciampano?",
+        "excerpt":  "Migliaia di miliardi di dollari di capitalizzazione di mercato poggiano su un presupposto implicito: che i laboratori di IA di frontiera continuino a scalare all\u0027infinito senza scontrarsi con un tetto di finanziamento, di inferenza o di ritorno sull\u0027investimento aziendale. Quando tra il 50% e il 70% della domanda incrementale dei maggiori giganti del silicio e del cloud dipende da una manciata di sviluppatori di modelli, qualsiasi passo falso al vertice scatena un\u0027onda d\u0027urto strutturale lungo l\u0027intera filiera."
+    },
+    {
+        "lang":  "pt",
+        "file":  "5-red-flags-that-a-stock-is-overvalued.html",
+        "url":  "/blog/pt/5-red-flags-that-a-stock-is-overvalued.html",
+        "category":  "Business, Geo \u0026 FinTech",
+        "title":  "5 sinais de alerta de que uma ação está sobrevalorizada",
+        "excerpt":  "Um preço elevado por ação não torna uma empresa cara, tal como uma queda acentuada não a torna barata. A verdadeira sobrevalorização acontece quando a capitalização bolsista é fabricada através de impulso narrativo, contabilidade agressiva e alavancagem financeira em vez de fluxo de caixa livre duradouro."
+    },
+    {
+        "lang":  "pt",
+        "file":  "ai-in-job-hunting-the-good-the-bad-and-the-ugly.html",
+        "url":  "/blog/pt/ai-in-job-hunting-the-good-the-bad-and-the-ugly.html",
+        "category":  "Carreira, competências remotas e híbridas",
+        "title":  "A IA na procura de emprego: o bom, o mau e o pior",
+        "excerpt":  "A inteligência artificial mudou a forma como profissionais em regime remoto ou híbrido analisam funções, preparam candidaturas e avançam nos processos. Quando bem aplicada, afina o critério; quando usada como atalho, multiplica o ruído e as más decisões."
+    },
+    {
+        "lang":  "pt",
+        "file":  "ai-recruiting-algorithms-matching-accuracy.html",
+        "url":  "/blog/pt/ai-recruiting-algorithms-matching-accuracy.html",
+        "category":  "Carreira, Trabalho Remoto e Híbrido",
+        "title":  "Recrutamento e IA: quão precisos são os algoritmos na correspondência entre candidatos e funções?",
+        "excerpt":  "Pergunte a qualquer líder que contrata ou a um candidato experiente o que pensa sobre recrutamento com IA e ouvirá quase sempre dois extremos: ou os algoritmos vão resolver da noite para o dia processos de contratação ineficientes, ou estão apenas a automatizar más decisões em grande escala. A realidade está bem no meio e depende muito dos sinais que o sistema realmente lê."
     },
     {
         "lang":  "pt",
@@ -357,7 +573,7 @@
         "url":  "/blog/pt/efficiency-vs-effectiveness-operational-value.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Eficiência vs. Eficácia: Por Que Velocidade sem Direção Destrói Valor Operacional",
-        "meta":  "Dezembro 2026 · 5 min de leitura · Por Marius Marai"
+        "excerpt":  "Cortar segundos de um fluxo defeituoso não conserta o negócio — apenas produz falhas mais rápido. Veja como líderes de operações separam velocidade de impacto real, eliminam atritos na causa raiz e decidem o que merece ser automatizado."
     },
     {
         "lang":  "pt",
@@ -365,7 +581,7 @@
         "url":  "/blog/pt/executive-positioning-distributed-organizations.html",
         "category":  "Career, Remote \u0026 Hybrid Skills",
         "title":  "Posicionamento Executivo em Organizações Distribuídas: Liderar sem Proximidade Física",
-        "meta":  "Novembro 2026 · 5 min de leitura · Por Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "pt",
@@ -373,7 +589,23 @@
         "url":  "/blog/pt/experimental-pocs-to-production-value.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "De PoCs Experimentais a Valor em Produção: Viabilidade Operacional e Guardrails de P\u0026L para a IA Corporativa",
-        "meta":  "Dezembro 2026 · 6 min de leitura · Por Marius Marai"
+        "excerpt":  "A maioria dos pilotos de IA corporativa parece impressionante em um ambiente isolado e trava na demonstração de resultados. Veja como avaliar a viabilidade operacional, contabilizar os custos ocultos e proteger a economia unitária antes de aprovar o orçamento de produção."
+    },
+    {
+        "lang":  "pt",
+        "file":  "how-companies-are-valuing-themselves-in-the-ai-era.html",
+        "url":  "/blog/pt/how-companies-are-valuing-themselves-in-the-ai-era.html",
+        "category":  "IA, Tecnologia \u0026 Indústria 4.0",
+        "title":  "Como as empresas se avaliam na era da IA",
+        "excerpt":  "Os títulos das rondas de investimento privado celebram habitualmente startups de inteligência artificial que fecham entre 24x e 30x a receita anual recorrente (ARR), mas os compradores em operações de M\u0026A integral concluem aquisições privadas de IA perto de uma mediana de 7,4x–12x. Compreender como as empresas se avaliam realmente — e onde os conselhos de administração se queimam — exige separar rondas minoritárias impulsionadas pela narrativa da economia unitária real."
+    },
+    {
+        "lang":  "pt",
+        "file":  "how-stock-market-bubbles-form-and-how-to-spot-them-early.html",
+        "url":  "/blog/pt/how-stock-market-bubbles-form-and-how-to-spot-them-early.html",
+        "category":  "Business, Geo \u0026 FinTech",
+        "title":  "Como se formam as bolhas na bolsa (e como identificá-las cedo)",
+        "excerpt":  "As bolhas raramente começam como fraude; têm origem numa mudança tecnológica ou macroeconómica real que é extrapolada muito além da geração efetiva de caixa. Eis como os ciclos especulativos ganham impulso — e os sinais operacionais que os expõem antes da correção."
     },
     {
         "lang":  "pt",
@@ -381,7 +613,7 @@
         "url":  "/blog/pt/human-in-the-loop-architecture-operations.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Automatize o Repetível, Delegue o Julgamento: Arquitetura Human-in-the-Loop em Operações",
-        "meta":  "Dezembro 2026 · 6 min de leitura · Por Marius Marai"
+        "excerpt":  "Tratar a IA como um oráculo universal ou obrigar pessoas a supervisionar cada etapa rotineira fracassa em escala. Veja como estruturar sistemas operacionais híbridos nos quais código determinístico, agentes de IA e julgamento humano assumem o que fazem de melhor."
     },
     {
         "lang":  "pt",
@@ -389,7 +621,7 @@
         "url":  "/blog/pt/hybrid-operational-architecture.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Arquitetura Operacional Híbrida: Por Que os Motores Determinísticos Ainda Sustentam a IA Empresarial",
-        "meta":  "Novembro 2026 · 6 min de leitura · Por Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "pt",
@@ -397,7 +629,7 @@
         "url":  "/blog/pt/index.html",
         "category":  "Career, Remote \u0026 Hybrid Skills",
         "title":  "mariusmarAI Blog",
-        "meta":  ""
+        "excerpt":  ""
     },
     {
         "lang":  "pt",
@@ -405,7 +637,7 @@
         "url":  "/blog/pt/industrial-ai-compute-energy-bottlenecks.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "O Gargalo Físico da IA Corporativa: Energia, Infraestrutura e Alocação de Capital",
-        "meta":  "Novembro 2026 · 5 min de leitura · Por Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "pt",
@@ -413,7 +645,7 @@
         "url":  "/blog/pt/margin-discipline-across-borders.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "Disciplina de Margens Além-Fronteiras: Navegar Alterações de Custos Regionais e Atritos Operacionais",
-        "meta":  "Novembro 2026 · 5 min de leitura · Por Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "pt",
@@ -421,7 +653,7 @@
         "url":  "/blog/pt/market-signals-capital-energy-execution.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "Sinais de Mercado, Capital, Energia e Execução: Lendo as Mudanças Reais Sob o Ruído",
-        "meta":  "Dezembro 2026 · 6 min de leitura · Por Marius Marai"
+        "excerpt":  "Manchetes amplificam cada guinada narrativa, mas a realidade comercial e operacional avança sobre restrições mais lentas e rígidas: retorno sobre capital, gargalos energéticos e de infraestrutura, e orçamentos reais de compra. Veja como operadores leem os sinais do mercado sem perseguir modismos."
     },
     {
         "lang":  "pt",
@@ -429,7 +661,7 @@
         "url":  "/blog/pt/remote-executive-leadership-operational-clarity.html",
         "category":  "Career, Remote \u0026 Hybrid Skills",
         "title":  "Liderança Executiva Remota e Clareza Operacional: Conduzindo Equipes de Alta Responsabilidade Entre Fusos Horários",
-        "meta":  "Dezembro 2026 · 6 min de leitura · Por Marius Marai"
+        "excerpt":  "Liderar à distância entre regiões e fusos horários não falha por causa da latência de vídeo — falha quando direitos de decisão, contexto escrito e cadências operacionais são ambíguos. Veja como executivos experientes conduzem equipes remotas de alta responsabilidade com baixa burocracia."
     },
     {
         "lang":  "pt",
@@ -437,7 +669,39 @@
         "url":  "/blog/pt/unit-economics-pnl-discipline-scale.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "Unit Economics e Disciplina de P\u0026L: Por Que Volume Bruto Não É Escala Lucrativa",
-        "meta":  "Dezembro 2026 · 6 min de leitura · Por Marius Marai"
+        "excerpt":  "Crescer a receita enquanto pioram o custo por pedido, o retrabalho ou o prazo de retorno da aquisição não é escala: é atividade ocupada subsidiada. Veja como líderes comerciais e operacionais conectam cada transação e fluxo à saúde real do P\u0026L."
+    },
+    {
+        "lang":  "pt",
+        "file":  "what-happens-to-big-tech-if-openai-or-anthropic-stumble.html",
+        "url":  "/blog/pt/what-happens-to-big-tech-if-openai-or-anthropic-stumble.html",
+        "category":  "AI, Tech \u0026 Industry 4.0",
+        "title":  "O que acontece às Big Tech se a OpenAI ou a Anthropic tropeçarem?",
+        "excerpt":  "Biliões de dólares em capitalização bolsista assentam numa premissa tácita: que os laboratórios de IA de fronteira continuarão a escalar indefinidamente sem colidir com um teto de financiamento, de inferência ou de retorno sobre o investimento empresarial. Quando entre 50% e 70% da procura incremental dos maiores gigantes do silício e da nuvem depende de um punhado de criadores de modelos, qualquer tropeço no topo desencadeia uma onda de choque estrutural em toda a cadeia."
+    },
+    {
+        "lang":  "ro",
+        "file":  "5-red-flags-that-a-stock-is-overvalued.html",
+        "url":  "/blog/ro/5-red-flags-that-a-stock-is-overvalued.html",
+        "category":  "Business, Geo \u0026 FinTech",
+        "title":  "5 semnale de alarmă că o acțiune este supraevaluată",
+        "excerpt":  "Un preț ridicat pe acțiune nu face o companie scumpă, la fel cum o scădere bruscă nu o face ieftină. Adevărata supraevaluare apare atunci când capitalizarea bursieră este fabricată prin avânt narativ, contabilitate agresivă și efect de levier financiar, în locul fluxului de numerar liber sustenabil."
+    },
+    {
+        "lang":  "ro",
+        "file":  "ai-in-job-hunting-the-good-the-bad-and-the-ugly.html",
+        "url":  "/blog/ro/ai-in-job-hunting-the-good-the-bad-and-the-ugly.html",
+        "category":  "Carieră, competențe la distanță și hibride",
+        "title":  "IA în căutarea unui loc de muncă: partea bună, partea rea și partea urâtă",
+        "excerpt":  "Inteligența artificială a schimbat modul în care profesioniștii care lucrează la distanță sau în regim hibrid analizează rolurile, își pregătesc candidaturile și parcurg procesele de recrutare. Folosită cu discernământ, îți ascute judecata; folosită ca scurtătură, multiplică zgomotul și alegerile greșite."
+    },
+    {
+        "lang":  "ro",
+        "file":  "ai-recruiting-algorithms-matching-accuracy.html",
+        "url":  "/blog/ro/ai-recruiting-algorithms-matching-accuracy.html",
+        "category":  "Carieră, Muncă Remote și Hibridă",
+        "title":  "Recrutare și IA: cât de preciși sunt algoritmii în potrivirea candidaților cu rolurile?",
+        "excerpt":  "Întreabă orice lider care recrutează sau orice candidat cu experiență ce părere are despre recrutarea asistată de IA și vei auzi aproape întotdeauna două extreme: fie algoritmii vor rezolva peste noapte procesele ineficiente de angajare, fie nu fac decât să automatizeze decizii greșite la scară largă. Realitatea se află exact la mijloc și depinde decisiv de datele pe care sistemul le citește cu adevărat."
     },
     {
         "lang":  "ro",
@@ -445,7 +709,7 @@
         "url":  "/blog/ro/efficiency-vs-effectiveness-operational-value.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Eficiență vs. Eficacitate: De Ce Viteza fără Direcție Distruge Valoare Operațională",
-        "meta":  "Decembrie 2026 · 5 min de citire · De Marius Marai"
+        "excerpt":  "Să tai câteva secunde dintr-un flux defectuos nu repară businessul — doar produce erori mai repede. Iată cum separă liderii operaționali viteza de impactul real, elimină fricțiunea din cauza rădăcină și decid ce merită automatizat."
     },
     {
         "lang":  "ro",
@@ -453,7 +717,7 @@
         "url":  "/blog/ro/executive-positioning-distributed-organizations.html",
         "category":  "Career, Remote \u0026 Hybrid Skills",
         "title":  "Poziționarea Executivă în Organizațiile Distribuite: Leadership fără Proximitate Fizică",
-        "meta":  "Noiembrie 2026 · 5 min de citit · De Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "ro",
@@ -461,7 +725,23 @@
         "url":  "/blog/ro/experimental-pocs-to-production-value.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "De la PoC-uri Experimentale la Valoare în Producție: Fezabilitate Operațională \u0026 Guardrails de P\u0026L pentru AI Enterprise",
-        "meta":  "Decembrie 2026 · 6 min de citit · De Marius Marai"
+        "excerpt":  "Majoritatea proiectelor-pilot de AI enterprise arată spectaculos într-un mediu izolat și se blochează în contul de profit și pierdere. Iată cum evaluezi fezabilitatea operațională, contabilizezi costurile ascunse și protejezi economia unitară înainte de a aproba bugetul de producție."
+    },
+    {
+        "lang":  "ro",
+        "file":  "how-companies-are-valuing-themselves-in-the-ai-era.html",
+        "url":  "/blog/ro/how-companies-are-valuing-themselves-in-the-ai-era.html",
+        "category":  "IA, Tehnologie \u0026 Industrie 4.0",
+        "title":  "Cum se evaluează companiile în era IA",
+        "excerpt":  "Titlurile despre rundele de investiții private celebrează frecvent startup-uri de inteligență artificială evaluate între 24x și 30x venitul anual recurent (ARR), însă cumpărătorii din tranzacțiile de fuziuni și achiziții (M\u0026A) închid achizițiile private de IA în jurul unei mediane de 7,4x–12x. Înțelegerea modului în care companiile se evaluează real — și unde consiliile de administrație riscă să se ardă — impune separarea rundelor minoritare bazate pe narațiune de economia unitară reală."
+    },
+    {
+        "lang":  "ro",
+        "file":  "how-stock-market-bubbles-form-and-how-to-spot-them-early.html",
+        "url":  "/blog/ro/how-stock-market-bubbles-form-and-how-to-spot-them-early.html",
+        "category":  "Business, Geo \u0026 FinTech",
+        "title":  "Cum se formează bulele bursiere (și cum le poți identifica din timp)",
+        "excerpt":  "Bulele bursiere pornesc rareori ca o fraudă; ele încep cu o schimbare tehnologică sau macroeconomică reală care este extrapolată mult dincolo de capacitatea efectivă de a genera numerar. Iată cum capătă avânt ciclurile speculative — și semnalele operaționale care le deconspiră înainte de corecție."
     },
     {
         "lang":  "ro",
@@ -469,7 +749,7 @@
         "url":  "/blog/ro/human-in-the-loop-architecture-operations.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Automatizează Repetitivul, Delegă Judecata: Arhitectura Human-in-the-Loop în Operațiuni",
-        "meta":  "Decembrie 2026 · 6 min de citit · De Marius Marai"
+        "excerpt":  "Să tratezi AI-ul ca pe un oracol universal sau să obligi oamenii să supravegheze fiecare pas de rutină eșuează la scară. Iată cum structurezi sisteme operaționale hibride în care codul determinist, agenții AI și judecata umană dețin fiecare ceea ce fac cel mai bine."
     },
     {
         "lang":  "ro",
@@ -477,7 +757,7 @@
         "url":  "/blog/ro/hybrid-operational-architecture.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Arhitectură Operațională Hibridă: De Ce Motoarele Deterministe Ancorează Încă AI-ul de Enterprise",
-        "meta":  "Noiembrie 2026 · 6 min de lectură · De Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "ro",
@@ -485,7 +765,7 @@
         "url":  "/blog/ro/index.html",
         "category":  "Career, Remote \u0026 Hybrid Skills",
         "title":  "mariusmarAI Blog",
-        "meta":  ""
+        "excerpt":  ""
     },
     {
         "lang":  "ro",
@@ -493,7 +773,7 @@
         "url":  "/blog/ro/industrial-ai-compute-energy-bottlenecks.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "Blocajul Fizic al AI-ului Enterprise: Energie, Infrastructură și Alocarea Capitalului",
-        "meta":  "Noiembrie 2026 · 5 min de citit · De Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "ro",
@@ -501,7 +781,7 @@
         "url":  "/blog/ro/margin-discipline-across-borders.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "Disciplina Marjelor Transfrontaliere: Gestionarea Schimbărilor de Costuri Regionale și a Fricțiunilor de Lanț",
-        "meta":  "Noiembrie 2026 · 5 min de lectură · De Marius Marai"
+        "excerpt":  ""
     },
     {
         "lang":  "ro",
@@ -509,7 +789,7 @@
         "url":  "/blog/ro/market-signals-capital-energy-execution.html",
         "category":  "Market Trends \u0026 Pulse",
         "title":  "Semnale de Piață, Capital, Energie și Execuție: Citirea Schimbărilor Reale Dincolo de Zgomot",
-        "meta":  "Decembrie 2026 · 6 min de citit · De Marius Marai"
+        "excerpt":  "Titlurile amplifică fiecare oscilație narativă, însă realitatea comercială și operațională se mișcă pe constrângeri mai lente și mai dure: recuperarea capitalului, blocajele energetice și de infrastructură, și bugetele reale ale cumpărătorilor. Iată cum citesc operatorii semnalele pieței fără a alerga după hype."
     },
     {
         "lang":  "ro",
@@ -517,7 +797,7 @@
         "url":  "/blog/ro/remote-executive-leadership-operational-clarity.html",
         "category":  "Career, Remote \u0026 Hybrid Skills",
         "title":  "Leadership Executiv Remote și Claritate Operațională: Conducerea Echipelor cu Responsabilitate Ridicată Între Fusuri Orare",
-        "meta":  "Decembrie 2026 · 6 min de citit · De Marius Marai"
+        "excerpt":  "Leadershipul la distanță între regiuni și fusuri orare nu eșuează din cauza latenței video — eșuează atunci când drepturile de decizie, contextul scris și cadențele operaționale sunt ambigue. Iată cum conduc operatorii seniori echipe remote cu responsabilitate ridicată și birocrație minimă."
     },
     {
         "lang":  "ro",
@@ -525,6 +805,14 @@
         "url":  "/blog/ro/unit-economics-pnl-discipline-scale.html",
         "category":  "Business, Geo \u0026 FinTech",
         "title":  "Unit Economics și Disciplina P\u0026L: De Ce Volumul Brut Nu Înseamnă Scalare Profitabilă",
-        "meta":  "Decembrie 2026 · 6 min de citit · De Marius Marai"
+        "excerpt":  "Să crești veniturile în timp ce costul per comandă, refacerea sau perioada de recuperare a achiziției se deteriorează nu înseamnă scalare — ci agitație subvenționată. Iată cum leagă liderii comerciali și operaționali fiecare tranzacție și flux de sănătatea reală a P\u0026L-ului."
+    },
+    {
+        "lang":  "ro",
+        "file":  "what-happens-to-big-tech-if-openai-or-anthropic-stumble.html",
+        "url":  "/blog/ro/what-happens-to-big-tech-if-openai-or-anthropic-stumble.html",
+        "category":  "AI, Tech \u0026 Industry 4.0",
+        "title":  "Ce se întâmplă cu Big Tech dacă OpenAI sau Anthropic se împiedică?",
+        "excerpt":  "Mii de miliarde de dolari în capitalizare bursieră se sprijină pe o presupunere tacită: că laboratoarele de IA de frontieră vor continua să escaladeze la nesfârșit fără să lovească un plafon de finanțare, inferență sau randament al investiției (ROI) în companii. Când 50%–70% din cererea incrementală a celor mai mari giganți din siliciu și cloud provine de la o mână de dezvoltatori de modele, orice pas greșit la vârf declanșează o undă de șoc structurală în întregul lanț."
     }
 ]

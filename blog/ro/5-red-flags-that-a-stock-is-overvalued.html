@@ -343,15 +343,19 @@
     .signal-tile.ugly::after { background: linear-gradient(90deg, var(--rose) 86%, transparent 86%); }
     .signal-eyebrow {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.18rem;
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.5rem;
     }
-    .signal-tile.good .signal-eyebrow { color: var(--emerald); }
+    .signal-eyebrow span:last-child {
+      font-size: 0.68rem;
+      opacity: 0.78;
+    }od .signal-eyebrow { color: var(--emerald); }
     .signal-tile.bad .signal-eyebrow { color: var(--accent); }
     .signal-tile.ugly .signal-eyebrow { color: var(--rose); }
     .signal-value {

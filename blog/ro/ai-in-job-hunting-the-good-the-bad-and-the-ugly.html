@@ -1432,6 +1432,24 @@
         ro: { kicker: "Continuă Lectura", heading: "Articole Similare", back: "← Înapoi la Blogul mariusmarAI", more: "Încarcă mai multe" }
       };
 
+      function toTopicSlug(catText) {
+        var norm = (catText || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .trim();
+        if (/career|cariera|carrera|carriere|carriera|carreira|remote|hybrid|hibrid|remoto|distancia/.test(norm)) {
+          return "career-remote-hybridskills";
+        }
+        if (/market|pulse|tendint|tendenc|tendenze|tendances|puls|piet|mercado|mercato|marche/.test(norm)) {
+          return "market-trends-pulse";
+        }
+        if (/business|fintech|geo|afaceri|negocios|affaires|affari|finant|finanz|finance/.test(norm)) {
+          return "business-geo-fintech";
+        }
+        return "ai-automation-ops";
+      }
+
       var lang = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
       var t = LABELS[lang] || LABELS.en;
       var midBack = document.getElementById("mid-back-link");
@@ -1439,15 +1457,16 @@
 
       var tagEl = document.querySelector(".topic-tag");
       if (!tagEl) return;
-      var currentCat = (tagEl.textContent || "").trim();
+      var currentSlug = toTopicSlug(tagEl.textContent || "");
       var currentFile = window.location.pathname.split("/").pop();
 
       fetch("/blog/articles-index.json")
         .then(function (r) { return r.ok ? r.json() : []; })
         .then(function (list) {
           var matches = list.filter(function (item) {
+            var itemSlug = item.topicSlug || toTopicSlug(item.category || "");
             return item.lang === lang &&
-                   item.category === currentCat &&
+                   itemSlug === currentSlug &&
                    item.file !== currentFile &&
                    !/^index/i.test(item.file || "") &&
                    (item.title || "").indexOf("mariusmarAI Blog") === -1;
@@ -1466,7 +1485,7 @@
           if (heading) heading.textContent = t.heading;
 
           var shown = 0;
-          var STEP = 2;
+          var STEP = 4;
 
           function renderNextBatch() {
             var slice = matches.slice(shown, shown + STEP);
@@ -1487,7 +1506,8 @@
             if (moreWrap && moreBtn) {
               var remaining = matches.length - shown;
               if (remaining > 0) {
-                moreBtn.textContent = t.more + " (" + remaining + ")";
+                var nextCount = Math.min(STEP, remaining);
+                moreBtn.textContent = t.more + " (" + nextCount + ")";
                 moreWrap.style.display = "block";
               } else {
                 moreWrap.style.display = "none";
@@ -1507,6 +1527,7 @@
   </script>
 </body>
 </html>
+
 
 
 

@@ -1583,7 +1583,7 @@
       if (archiveMoreWrap && archiveLoadMoreBtn) {
         const remaining = matchingGridCards.length - shownCards.length;
         if (remaining > 0) {
-          archiveLoadMoreBtn.textContent = LOAD_MORE_LABEL + ' (' + remaining + ')';
+          archiveLoadMoreBtn.textContent = LOAD_MORE_LABEL + ' (' + Math.min(PAGE_SIZE, remaining) + ')';
           archiveMoreWrap.style.display = 'block';
         } else {
           archiveMoreWrap.style.display = 'none';
@@ -1910,4 +1910,5 @@
   </script>
 </body>
 </html>
+
 

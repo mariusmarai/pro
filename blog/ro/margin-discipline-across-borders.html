@@ -609,6 +609,15 @@
     }
     .a11y-chip:hover { color: var(--text-primary, #F8FAFC); border-color: var(--border-strong, rgba(245, 158, 11, 0.42)); }
     .a11y-chip.active { background: var(--accent, #F59E0B); color: #0B1220; border-color: var(--accent, #F59E0B); }
+  
+    .article-pager { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2.5rem; padding-top:1.75rem; border-top:1px solid var(--border); }
+    .article-pager.single { grid-template-columns:1fr; }
+    @media(max-width:640px){ .article-pager { grid-template-columns:1fr; } }
+    .pager-card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1rem 1.2rem; text-decoration:none; display:flex; flex-direction:column; gap:0.35rem; transition:border-color 0.2s ease, background 0.2s ease; }
+    .pager-card:hover { border-color:var(--border-strong); background:var(--bg-card-hover); }
+    .pager-card.next { text-align:right; }
+    .pager-dir { font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--accent); letter-spacing:0.04em; }
+    .pager-title { font-size:0.95rem; font-weight:600; color:var(--text-primary); }
   </style>
   <script data-goatcounter="https://mariusmarai.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -765,6 +774,10 @@
         </p>
       </div>
     </article>
+
+    <!-- MM-CATEGORY-PAGER-START -->
+    <nav class="article-pager single" aria-label="Category article navigation"><a href="experimental-pocs-to-production-value.html" class="pager-card next"><span class="pager-dir">Următorul în Categorie →</span><span class="pager-title">De la PoC-uri Experimentale la Valoare în Producție: Fezabilitate Operațională &amp; Guardrails de P&amp;L pentru AI Enterprise</span></a></nav>
+    <!-- MM-CATEGORY-PAGER-END -->
     <section class="newsletter-section" id="newsletter-subscribe">
       <div class="newsletter-header">
         <span class="section-kicker">Transmisie Directă · Zero Zgomot</span>

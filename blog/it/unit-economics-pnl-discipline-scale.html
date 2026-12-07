@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
@@ -714,6 +714,15 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+  
+    .article-pager { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2.5rem; padding-top:1.75rem; border-top:1px solid var(--border); }
+    .article-pager.single { grid-template-columns:1fr; }
+    @media(max-width:640px){ .article-pager { grid-template-columns:1fr; } }
+    .pager-card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1rem 1.2rem; text-decoration:none; display:flex; flex-direction:column; gap:0.35rem; transition:border-color 0.2s ease, background 0.2s ease; }
+    .pager-card:hover { border-color:var(--border-strong); background:var(--bg-card-hover); }
+    .pager-card.next { text-align:right; }
+    .pager-dir { font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--accent); letter-spacing:0.04em; }
+    .pager-title { font-size:0.95rem; font-weight:600; color:var(--text-primary); }
   </style>
   <script data-goatcounter="https://mariusmarai.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -783,7 +792,7 @@
     <a href="./" class="back-link">← Torna al Blog di mariusmarAI</a>
 
     <header class="article-header">
-      <span class="topic-tag">Finance, Unit Economics &amp; P&amp;L</span>
+      <span class="topic-tag">Business, Geo &amp; FinTech</span>
       <h1>Unit Economics e Disciplina del P&amp;L: Perché il Volume Lordo Non È Scala Profittevole</h1>
       <p class="article-lead">
         Far crescere i ricavi mentre peggiorano costo per ordine, rilavorazioni o tempi di recupero dell'acquisizione non è scala: è attività affannosa sovvenzionata. Ecco come i leader commerciali e operativi collegano ogni transazione e flusso alla salute reale del P&amp;L.
@@ -911,6 +920,10 @@
         Una solida disciplina del P&amp;L non frena la crescita: la rende sostenibile. Quando ambizione commerciale, risoluzione delle cause radice operative e unit economics restano allineati, ogni passo di espansione rafforza l'azienda invece di metterla sotto pressione.
       </p>
     </article>
+
+    <!-- MM-CATEGORY-PAGER-START -->
+    <nav class="article-pager" aria-label="Category article navigation"><a href="hybrid-operational-architecture.html" class="pager-card prev"><span class="pager-dir">← Precedente nella Categoria</span><span class="pager-title">Architettura Operativa Ibrida: Perché i Motori Deterministici Ancorano l'IA Aziendale</span></a><a href="human-in-the-loop-architecture-operations.html" class="pager-card next"><span class="pager-dir">Successivo nella Categoria →</span><span class="pager-title">Automatizza il Ripetibile, Delega il Giudizio: Architettura Human-in-the-Loop nelle Operazioni</span></a></nav>
+    <!-- MM-CATEGORY-PAGER-END -->
 
     <section class="newsletter-section" id="newsletter-subscribe">
       <div class="newsletter-header">
@@ -1278,3 +1291,4 @@
   </script>
 </body>
 </html>
+

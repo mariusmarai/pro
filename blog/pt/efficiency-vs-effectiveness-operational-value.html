@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eficiência vs. Eficácia: Por Que Velocidade sem Direção Destrói Valor Operacional | mariusmarAI Blog</title>
-  <meta name="description" content="Por que otimizar fluxos defeituosos acelera o desperdício, como distinguir eficiência operacional de eficácia estratégica e um filtro prático de causa raiz antes de escalar a automação." />
+  <meta name="description" content="Cortar segundos de um fluxo defeituoso não conserta o negócio — apenas produz falhas mais rápido. Veja como líderes de operações separam velocidade de impacto real, eliminam atritos na causa raiz e decidem o que merece ser automatizado." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mariusmarai.com/blog/pt/efficiency-vs-effectiveness-operational-value.html" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://mariusmarai.com/blog/pt/efficiency-vs-effectiveness-operational-value.html" />
   <meta property="og:title" content="Eficiência vs. Eficácia: Por Que Velocidade sem Direção Destrói Valor Operacional" />
-  <meta property="og:description" content="Um guia operacional testado na prática para separar velocidade de impacto, eliminar atritos na causa raiz e escalar o que realmente move os resultados de clientes e P&amp;L." />
+  <meta property="og:description" content="Cortar segundos de um fluxo defeituoso não conserta o negócio — apenas produz falhas mais rápido. Veja como líderes de operações separam velocidade de impacto real, eliminam atritos na causa raiz e decidem o que merece ser automatizado." />
   <meta property="og:site_name" content="mariusmarAI" />
   <meta property="og:image" content="https://mariusmarai.com/mariusmarAI_Logo.jpg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
@@ -23,731 +23,206 @@
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "Eficiência vs. Eficácia: Por Que Velocidade sem Direção Destrói Valor Operacional",
-      "datePublished": "2026-12-07",
-      "author": {
-        "@type": "Person",
-        "name": "Marius Marai",
-        "url": "https://mariusmarai.com/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "mariusmarAI",
-        "url": "https://mariusmarai.com/"
-      },
+      "datePublished": "2026-12-06",
+      "author": { "@type": "Person", "name": "Marius Marai", "url": "https://mariusmarai.com/" },
+      "publisher": { "@type": "Organization", "name": "mariusmarAI", "url": "https://mariusmarai.com/" },
       "mainEntityOfPage": "https://mariusmarai.com/blog/pt/efficiency-vs-effectiveness-operational-value.html"
     }
   </script>
   <style>
     :root {
-      --bg-primary: #0B1220;
-      --bg-secondary: #111A2E;
-      --bg-card: #162238;
-      --bg-card-hover: #1C2B47;
-      --text-primary: #F8FAFC;
-      --text-secondary: #CBD5E1;
-      --text-muted: #94A3B8;
-      --accent: #F59E0B;
-      --accent-hover: #D97706;
-      --accent-soft: rgba(245, 158, 11, 0.14);
-      --cyan: #38BDF8;
-      --cyan-soft: rgba(56, 189, 248, 0.12);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(245, 158, 11, 0.42);
+      --bg-primary: #0B1220; --bg-secondary: #111A2E; --bg-card: #162238; --bg-card-hover: #1C2B47;
+      --text-primary: #F8FAFC; --text-secondary: #CBD5E1; --text-muted: #94A3B8;
+      --accent: #F59E0B; --accent-hover: #D97706; --accent-soft: rgba(245, 158, 11, 0.14);
+      --cyan: #38BDF8; --cyan-soft: rgba(56, 189, 248, 0.12);
+      --border: rgba(148, 163, 184, 0.16); --border-strong: rgba(245, 158, 11, 0.42);
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; --a11y-scale: 1; font-size: calc(100% * var(--a11y-scale)); }
     html, body { max-width: 100%; overflow-x: clip; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.75; -webkit-font-smoothing: antialiased; }
+    html[data-a11y-font="112.5"] { --a11y-scale: 1.125; }
+    html[data-a11y-font="125"] { --a11y-scale: 1.25; }
+    html[data-a11y-contrast="high"] {
+      --bg-primary: #05080F; --bg-secondary: #0A101D; --bg-card: #101A2E; --bg-card-hover: #172540;
+      --text-primary: #FFFFFF; --text-secondary: #F1F5F9; --text-muted: #E2E8F0;
+      --accent: #FBBF24; --accent-hover: #F59E0B; --accent-soft: rgba(251, 191, 36, 0.2);
+      --border: rgba(248, 250, 252, 0.34); --border-strong: #FBBF24;
     }
 
     /* Unified Sticky Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 9999;
-      background: rgba(11, 18, 32, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      width: 100%;
-    }
-    .header-inner {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 0.65rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      gap: 0.75rem;
-    }
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-      text-decoration: none;
-      color: var(--text-primary);
-      min-width: 0;
-    }
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid var(--border-strong);
-      flex-shrink: 0;
-      display: block;
-    }
-    .brand-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
+    .site-header { position: sticky; top: 0; z-index: 9999; background: rgba(11, 18, 32, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); width: 100%; }
+    .header-inner { max-width: 1060px; margin: 0 auto; padding: 0.65rem 1.25rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 0.75rem; }
+    .brand-link { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--text-primary); min-width: 0; }
+    .brand-logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--border-strong); flex-shrink: 0; display: block; }
+    .brand-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
     .brand-title span { color: var(--accent); }
-    .hamburger-btn {
-      margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      background: var(--bg-secondary);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 1.25rem;
-      line-height: 1;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-    .hamburger-btn:hover,
-    .hamburger-btn[aria-expanded="true"] {
-      border-color: var(--border-strong);
-      background: var(--bg-card);
-      color: var(--accent);
-    }
-    .lang-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-    }
-    .lang-switcher {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.22rem;
-      background: var(--bg-secondary);
-      padding: 0.22rem;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-    }
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 0.28rem 0.54rem;
-      border-radius: 6px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
+    .hamburger-btn { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border); border-radius: 9px; font-size: 1.25rem; line-height: 1; cursor: pointer; flex-shrink: 0; transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease; }
+    .hamburger-btn:hover, .hamburger-btn[aria-expanded="true"] { border-color: var(--border-strong); background: var(--bg-card); color: var(--accent); }
+    .lang-row { display: flex; justify-content: center; align-items: center; width: 100%; }
+    .lang-switcher { display: inline-flex; align-items: center; justify-content: center; gap: 0.22rem; background: var(--bg-secondary); padding: 0.22rem; border-radius: 9px; border: 1px solid var(--border); }
+    .lang-btn { background: transparent; border: none; color: var(--text-muted); font-family: 'Inter', sans-serif; font-size: 0.74rem; font-weight: 600; padding: 0.28rem 0.54rem; border-radius: 6px; cursor: pointer; text-decoration: none; transition: all 0.2s ease; }
     .lang-btn:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); }
     .lang-btn.active { background: var(--accent); color: #0B1220; }
-
-    .nav-drawer {
-      display: none;
-      flex-direction: column;
-      gap: 0.35rem;
-      width: 100%;
-      padding-top: 0.55rem;
-      border-top: 1px solid var(--border);
-    }
+    .nav-drawer { display: none; flex-direction: column; gap: 0.35rem; width: 100%; padding-top: 0.55rem; border-top: 1px solid var(--border); }
     .nav-drawer.open { display: flex; }
-    .nav-link {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 0.58rem 0.85rem;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
-      display: block;
-    }
+    .nav-link { text-decoration: none; color: var(--text-secondary); font-size: 0.9rem; font-weight: 500; padding: 0.58rem 0.85rem; border-radius: 9px; border: 1px solid transparent; transition: all 0.2s ease; display: block; }
     .nav-link:hover { color: var(--text-primary); background: var(--bg-card); border-color: var(--border); }
-    .nav-link.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-      border-color: var(--border-strong);
-      font-weight: 600;
-    }
-
-    @media (max-width: 400px) {
-      .header-inner { padding: 0.55rem 0.85rem; gap: 0.45rem; }
-      .brand-logo { width: 34px; height: 34px; }
-      .brand-title { font-size: 1.02rem; }
-      .hamburger-btn { width: 36px; height: 36px; font-size: 1.1rem; }
-      .lang-btn { font-size: 0.7rem; padding: 0.24rem 0.44rem; }
-    }
+    .nav-link.active { color: var(--accent); background: var(--accent-soft); border-color: var(--border-strong); font-weight: 600; }
 
     /* Article Layout */
-    .article-container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 2.5rem 1.25rem 4.5rem;
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 1.75rem;
-      transition: color 0.2s ease, transform 0.15s ease;
-    }
-    .back-link:hover {
-      color: var(--accent);
-      transform: translateX(-2px);
-    }
-    .bottom-back-wrap {
-      margin-top: 2.25rem;
-    }
-    .bottom-back-wrap .back-link {
-      margin-bottom: 0;
-    }
-    .scroll-top-btn {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      z-index: 9990;
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-secondary);
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      font-weight: 700;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(8px);
-      transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background 0.2s ease, visibility 0.2s ease;
-    }
-    .scroll-top-btn.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-    .scroll-top-btn:hover {
-      color: var(--accent);
-      background: var(--bg-card);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
+    .article-container { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.25rem 4.5rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-bottom: 1.75rem; transition: color 0.2s ease, transform 0.15s ease; }
+    .back-link:hover { color: var(--accent); transform: translateX(-2px); }
+    .bottom-back-wrap { margin-top: 2.25rem; }
+    .bottom-back-wrap .back-link { margin-bottom: 0; }
+    .scroll-top-btn { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 9990; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-secondary); color: var(--text-muted); font-size: 1.1rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.2s ease; }
+    .scroll-top-btn.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .scroll-top-btn:hover { color: var(--accent); background: var(--bg-card); border-color: var(--accent); transform: translateY(-2px); }
 
-    .article-header {
-      margin-bottom: 2.25rem;
-      padding-bottom: 1.75rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .topic-tag {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--border-strong);
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.28rem 0.7rem;
-      border-radius: 6px;
-      margin-bottom: 1rem;
-    }
-    h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
-      line-height: 1.2;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 0.9rem;
-    }
-    .article-lead {
-      font-size: 1.08rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 1.15rem;
-    }
-    .article-meta {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
+    .article-header { margin-bottom: 2.25rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--border); }
+    .topic-tag { display: inline-block; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-strong); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.28rem 0.7rem; border-radius: 6px; margin-bottom: 1rem; }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.85rem, 4.2vw, 2.75rem); line-height: 1.2; font-weight: 700; color: var(--text-primary); margin-bottom: 0.9rem; }
+    .article-lead { font-size: 1.08rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.15rem; }
+    .article-meta { font-size: 0.85rem; color: var(--text-muted); }
 
-    .article-body h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.38rem, 2.6vw, 1.8rem);
-      line-height: 1.28;
-      color: var(--text-primary);
-      margin-top: 2.4rem;
-      margin-bottom: 0.9rem;
-    }
-    .article-body h3 {
-      font-size: 1.06rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-top: 1.5rem;
-      margin-bottom: 0.45rem;
-    }
-    .article-body p {
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-      margin-bottom: 1.15rem;
-    }
-    .article-body strong {
-      color: var(--text-primary);
-    }
+    .article-body h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.38rem, 2.6vw, 1.8rem); line-height: 1.28; color: var(--text-primary); margin-top: 2.4rem; margin-bottom: 0.9rem; }
+    .article-body h3 { font-size: 1.06rem; font-weight: 700; color: var(--accent); margin-top: 1.5rem; margin-bottom: 0.45rem; }
+    .article-body p { color: var(--text-secondary); font-size: 0.98rem; margin-bottom: 1.15rem; }
+    .article-body strong { color: var(--text-primary); }
 
-    .callout-box {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 1.25rem 1.4rem;
-      margin: 1.75rem 0;
-    }
-    .callout-box p {
-      margin-bottom: 0;
-      color: var(--text-primary);
-      font-weight: 500;
-    }
+    /* Callout & Executive Quote */
+    .callout-box { background: var(--bg-secondary); border: 1px solid var(--border-strong); border-left: 4px solid var(--accent); border-radius: 12px; padding: 1.25rem 1.4rem; margin: 1.75rem 0; }
+    .callout-box p { margin-bottom: 0; color: var(--text-primary); font-weight: 500; }
+    .exec-quote { background: var(--bg-secondary); border: 1px solid var(--border); border-left: 4px solid var(--cyan); border-radius: 12px; padding: 1.4rem 1.6rem; margin: 1.85rem 0; }
+    .exec-quote p { font-family: 'Playfair Display', Georgia, serif; font-size: 1.2rem; font-style: italic; color: var(--text-primary); margin-bottom: 0.55rem; }
+    .exec-quote cite { font-style: normal; font-size: 0.84rem; color: var(--accent); font-weight: 600; }
 
-    .trap-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin: 1.25rem 0 1.75rem;
-    }
-    .trap-list li {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.15rem 1.3rem;
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
+    /* KPI Dashboard CSS */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 1.75rem 0; }
+    .kpi-card { background: var(--bg-secondary); border: 1px solid var(--border-strong); border-radius: 14px; padding: 1.25rem; }
+    .kpi-value { font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1.1; margin-bottom: 0.35rem; }
+    .kpi-label { font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; margin-bottom: 0.75rem; }
+    .kpi-bar-track { height: 6px; background: var(--bg-primary); border-radius: 999px; overflow: hidden; }
+    .kpi-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--cyan)); border-radius: 999px; }
 
-    /* Comparison Table */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      margin: 1.5rem 0 2rem;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--bg-secondary);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 620px;
-      font-size: 0.9rem;
-    }
-    th, td {
-      padding: 0.95rem 1.05rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-      line-height: 1.55;
-    }
-    th {
-      background: var(--bg-card);
-      color: var(--text-primary);
-      font-weight: 700;
-      font-size: 0.84rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    td:first-child {
-      font-weight: 700;
-      color: var(--accent);
-      white-space: nowrap;
-    }
+    /* Accordion (+ to x identical to contact.html) */
+    .faq-list { display: flex; flex-direction: column; gap: 0.75rem; margin: 1.65rem 0 2rem; }
+    .faq-item { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; transition: border-color 0.2s ease, background-color 0.2s ease; }
+    .faq-item:hover { border-color: var(--border-strong); }
+    .faq-item[open] { border-color: var(--accent); background: var(--bg-card); }
+    .faq-item summary { list-style: none; cursor: pointer; padding: 1.05rem 1.25rem; font-weight: 600; font-size: 0.98rem; color: var(--text-primary); line-height: 1.45; display: flex; align-items: center; justify-content: space-between; gap: 1rem; user-select: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-icon { width: 20px; height: 20px; flex-shrink: 0; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; fill: none; transition: transform 0.25s ease; }
+    .faq-item[open] .faq-icon { transform: rotate(45deg); }
+    .faq-answer { padding: 0.95rem 1.25rem 1.2rem; color: var(--text-secondary); font-size: 0.94rem; line-height: 1.65; border-top: 1px solid var(--border); }
+    .faq-answer p:last-child { margin-bottom: 0; }
+
+    /* Interactive Tabs */
+    .mm-tabs-box { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 1.75rem 0; }
+    .mm-tabs-header { display: flex; flex-wrap: wrap; background: var(--bg-card); border-bottom: 1px solid var(--border); }
+    .mm-tab-btn { flex: 1; padding: 0.75rem 1rem; background: transparent; border: none; color: var(--text-secondary); font-weight: 600; font-size: 0.88rem; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s ease; }
+    .mm-tab-btn:hover { color: var(--text-primary); }
+    .mm-tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(245,158,11,0.08); }
+    .mm-tab-panel { display: none; padding: 1.25rem 1.4rem; color: var(--text-secondary); font-size: 0.95rem; }
+    .mm-tab-panel.active { display: block; }
+
+    /* Before vs After */
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.75rem 0; }
+    @media (max-width: 720px) { .ba-grid { grid-template-columns: 1fr; } }
+    .ba-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; }
+    .ba-before { border-top: 3px solid #EF4444; }
+    .ba-after { border-top: 3px solid #10B981; }
+    .ba-card h4 { font-size: 1rem; margin-bottom: 0.5rem; }
+    .ba-before h4 { color: #F87171; }
+    .ba-after h4 { color: #34D399; }
+    .ba-card p { margin-bottom: 0; font-size: 0.92rem; }
+
+    /* Timeline */
+    .tl-list { position: relative; border-left: 2px solid var(--border-strong); margin: 1.75rem 0 2rem 0.75rem; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    .tl-item { position: relative; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 1.05rem 1.2rem; }
+    .tl-dot { position: absolute; left: -1.92rem; top: 1.2rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg-primary); }
+    .tl-tag { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.25rem; }
+    .tl-item h4 { font-size: 1rem; color: var(--text-primary); margin-bottom: 0.35rem; }
+    .tl-item p { margin-bottom: 0; font-size: 0.92rem; }
+
+    /* Audit Checklist */
+    .audit-checklist { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin: 1.5rem 0 2rem; }
+    .audit-checklist li { display: flex; align-items: flex-start; gap: 0.75rem; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 0.95rem 1.15rem; color: var(--text-secondary); font-size: 0.94rem; }
+    .chk-mark { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); border: 1px solid var(--border-strong); color: var(--accent); font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 0.15rem; }
+
+    /* Lists, Tables, Decision Grid (Exact Live Styles) */
+    .trap-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin: 1.25rem 0 1.75rem; }
+    .trap-list li { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem 1.3rem; color: var(--text-secondary); font-size: 0.95rem; }
+    .table-wrap { width: 100%; overflow-x: auto; margin: 1.5rem 0 2rem; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-secondary); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 0.9rem; }
+    th, td { padding: 0.95rem 1.05rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.55; }
+    th { background: var(--bg-card); color: var(--text-primary); font-weight: 700; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    td:first-child { font-weight: 700; color: var(--accent); white-space: nowrap; }
     td { color: var(--text-secondary); }
     tr:last-child td { border-bottom: none; }
-
-    /* Decision Filter Cards */
-    .decision-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      margin: 1.35rem 0 1.85rem;
-    }
-    @media (max-width: 740px) {
-      .decision-grid { grid-template-columns: 1fr; }
-    }
-    .decision-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.25rem;
-    }
+    .decision-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.35rem 0 1.85rem; }
+    @media (max-width: 740px) { .decision-grid { grid-template-columns: 1fr; } }
+    .decision-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; }
     .decision-card.elim { border-top: 3px solid #EF4444; }
     .decision-card.simp { border-top: 3px solid var(--cyan); }
     .decision-card.auto { border-top: 3px solid var(--accent); }
-    .decision-card h3 {
-      margin-top: 0;
-      margin-bottom: 0.55rem;
-      font-size: 1rem;
-    }
+    .decision-card h3 { margin-top: 0; margin-bottom: 0.55rem; font-size: 1rem; }
     .decision-card.elim h3 { color: #F87171; }
     .decision-card.simp h3 { color: var(--cyan); }
     .decision-card.auto h3 { color: var(--accent); }
-    .decision-card p {
-      margin-bottom: 0;
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
+    .decision-card p { margin-bottom: 0; font-size: 0.9rem; line-height: 1.6; }
+    .step-list { list-style: none; counter-reset: opstep; display: flex; flex-direction: column; gap: 0.9rem; margin: 1.25rem 0 2.25rem; }
+    .step-list li { counter-increment: opstep; position: relative; padding: 1.05rem 1.2rem 1.05rem 3.2rem; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; color: var(--text-secondary); font-size: 0.94rem; }
+    .step-list li::before { content: counter(opstep); position: absolute; left: 1.05rem; top: 1.05rem; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--border-strong); color: var(--accent); font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 
-    /* Checklist */
-    .step-list {
-      list-style: none;
-      counter-reset: opstep;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-      margin: 1.25rem 0 2.25rem;
-    }
-    .step-list li {
-      counter-increment: opstep;
-      position: relative;
-      padding: 1.05rem 1.2rem 1.05rem 3.2rem;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-    }
-    .step-list li::before {
-      content: counter(opstep);
-      position: absolute;
-      left: 1.05rem;
-      top: 1.05rem;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      border: 1px solid var(--border-strong);
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
+    /* Newsletter & Footer */
+    .newsletter-section { background: var(--bg-secondary); border: 1px solid var(--border-strong); border-radius: 16px; padding: 2.15rem 1.85rem; margin-top: 2.5rem; }
+    .newsletter-header { max-width: 720px; margin-bottom: 1.5rem; }
+    .section-kicker { display: block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 0.4rem; }
+    .newsletter-section h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.35rem, 2.6vw, 1.75rem); color: var(--text-primary); line-height: 1.25; margin-bottom: 0.65rem; }
+    .newsletter-section p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.68; }
+    .ml-embed-wrap { width: 100%; max-width: 520px; margin: 0.5rem auto 0; display: flex; justify-content: center; }
+    .ml-embed-wrap .ml-embedded { width: 100%; }
 
-    .article-footer-cta {
-      margin-top: 2.5rem;
-      padding: 1.65rem;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-strong);
-      border-radius: 15px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .article-footer-cta p {
-      margin: 0;
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      max-width: 520px;
-    }
-    .cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--accent);
-      color: #0B1220;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      padding: 0.65rem 1.15rem;
-      border-radius: 9px;
-      transition: background 0.2s ease;
-    }
-    .cta-btn:hover { background: var(--accent-hover); }
-
-    /* Footer */
-    .site-footer {
-      border-top: 1px solid var(--border);
-      background: var(--bg-secondary);
-      padding: 2.35rem 1.25rem;
-      text-align: center;
-    }
+    .site-footer { border-top: 1px solid var(--border); background: var(--bg-secondary); padding: 2.35rem 1.25rem; text-align: center; }
     .footer-inner { max-width: 960px; margin: 0 auto; }
-    .footer-brand {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      margin-bottom: 1rem;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-    .footer-logo {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--border-strong);
-      display: block;
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.15rem;
-      margin-bottom: 1.15rem;
-    }
-    .footer-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
+    .footer-brand { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; margin-bottom: 1rem; text-decoration: none; color: var(--text-primary); }
+    .footer-logo { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-strong); display: block; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.15rem; margin-bottom: 1.15rem; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s ease; }
     .footer-links a:hover { color: var(--accent); }
+    .footer-share { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1.25rem; }
+    .footer-share-label { font-size: 0.84rem; color: var(--text-muted); margin-right: 2px; }
+    .share-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; color: var(--text-secondary); background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; text-decoration: none; cursor: pointer; transition: all 0.2s ease; }
+    .share-btn:hover { border-color: var(--border-strong); color: var(--accent); background: var(--bg-card-hover); transform: translateY(-1px); }
+    .share-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .footer-a11y-wrap { margin-bottom: 1.15rem; position: relative; z-index: 2; }
+    .a11y-toggle-btn { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 0.42rem 0.8rem; font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .a11y-panel { display: none; max-width: 640px; margin: 0.7rem auto 0; padding: 1rem 1.15rem; background: var(--bg-primary); border: 1px solid var(--border-strong); border-radius: 12px; text-align: left; }
+    .a11y-panel.open { display: block; }
+    .a11y-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; padding: 0.45rem 0; }
+    .a11y-row + .a11y-row { border-top: 1px solid var(--border); }
+    .a11y-label { font-size: 0.84rem; font-weight: 600; color: var(--text-primary); }
+    .a11y-controls { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; }
+    .a11y-chip { background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border); border-radius: 7px; padding: 0.34rem 0.68rem; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .a11y-chip.active { background: var(--accent); color: #0B1220; border-color: var(--accent); }
     .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
     .footer-legal-line { margin-top: 0.45rem; }
-    .footer-legal-line a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+    .footer-legal-line a { color: inherit; text-decoration: none; }
     .footer-legal-line a:hover { color: var(--accent); text-decoration: underline; }
-          /* Accessibility & Footer Controls */
-    html { --a11y-scale: 1; font-size: calc(100% * var(--a11y-scale)); }
-    html[data-a11y-font="112.5"] { --a11y-scale: 1.125; }
-    html[data-a11y-font="125"] { --a11y-scale: 1.25; }
-
-    html[data-a11y-contrast="high"] {
-      --bg-primary: #05080F;
-      --bg-secondary: #0A101D;
-      --bg-card: #101A2E;
-      --bg-card-hover: #172540;
-      --text-primary: #FFFFFF;
-      --text-secondary: #F1F5F9;
-      --text-muted: #E2E8F0;
-      --accent: #FBBF24;
-      --accent-hover: #F59E0B;
-      --accent-soft: rgba(251, 191, 36, 0.2);
-      --border: rgba(248, 250, 252, 0.34);
-      --border-strong: #FBBF24;
-    }
-
-    .footer-a11y-wrap { margin-bottom: 1.15rem; position: relative; z-index: 2; }
-    .a11y-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--bg-card, #162238);
-      color: var(--text-secondary, #CBD5E1);
-      border: 1px solid var(--border, rgba(148, 163, 184, 0.16));
-      border-radius: 8px;
-      padding: 0.42rem 0.8rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-    }
-    .a11y-toggle-btn:hover,
-    .a11y-toggle-btn[aria-expanded="true"] {
-      border-color: var(--border-strong, rgba(245, 158, 11, 0.42));
-      color: var(--accent, #F59E0B);
-      background: var(--bg-card-hover, #1C2B47);
-    }
-    .a11y-panel {
-      display: none;
-      max-width: 640px;
-      margin: 0.7rem auto 0;
-      padding: 1rem 1.15rem;
-      background: var(--bg-primary, #0B1220);
-      border: 1px solid var(--border-strong, rgba(245, 158, 11, 0.42));
-      border-radius: 12px;
-      text-align: left;
-    }
-    .a11y-panel.open { display: block; }
-    .a11y-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      padding: 0.45rem 0;
-    }
-    .a11y-row + .a11y-row { border-top: 1px solid var(--border, rgba(148, 163, 184, 0.16)); }
-    .a11y-label { font-size: 0.84rem; font-weight: 600; color: var(--text-primary, #F8FAFC); }
-    .a11y-controls { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; }
-    .a11y-chip {
-      background: var(--bg-card, #162238);
-      color: var(--text-secondary, #CBD5E1);
-      border: 1px solid var(--border, rgba(148, 163, 184, 0.16));
-      border-radius: 7px;
-      padding: 0.34rem 0.68rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .a11y-chip:hover { color: var(--text-primary, #F8FAFC); border-color: var(--border-strong, rgba(245, 158, 11, 0.42)); }
-    .a11y-chip.active { background: var(--accent, #F59E0B); color: #0B1220; border-color: var(--accent, #F59E0B); }
   
-    /* Newsletter Subscription Block */
-    .newsletter-section {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 2.15rem 1.85rem;
-      margin-top: 2.5rem;
-    }
-    .newsletter-header {
-      max-width: 720px;
-      margin-bottom: 1.5rem;
-    }
-    .section-kicker {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 0.4rem;
-    }
-    .newsletter-section h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.35rem, 2.6vw, 1.75rem);
-      color: var(--text-primary);
-      line-height: 1.25;
-      margin-bottom: 0.65rem;
-    }
-    .newsletter-section p {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      line-height: 1.68;
-    }
-    .ml-embed-wrap {
-      width: 100%;
-      max-width: 520px;
-      margin: 0.5rem auto 0;
-      display: flex;
-      justify-content: center;
-    }
-    .ml-embed-wrap .ml-embedded,
-    .ml-embed-wrap .ml-form-embedWrapper {
-      width: 100%;
-      margin-left: auto !important;
-      margin-right: auto !important;
-    }
-  
-    .footer-share {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 1.25rem;
-    }
-    .footer-share-label {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-right: 2px;
-    }
-    .share-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      color: var(--text-secondary);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      text-decoration: none;
-      cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.15s ease;
-    }
-    .share-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--accent);
-      background: var(--bg-card-hover);
-      transform: translateY(-1px);
-    }
-    .share-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+    .article-pager { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2.5rem; padding-top:1.75rem; border-top:1px solid var(--border); }
+    .article-pager.single { grid-template-columns:1fr; }
+    @media(max-width:640px){ .article-pager { grid-template-columns:1fr; } }
+    .pager-card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1rem 1.2rem; text-decoration:none; display:flex; flex-direction:column; gap:0.35rem; transition:border-color 0.2s ease, background 0.2s ease; }
+    .pager-card:hover { border-color:var(--border-strong); background:var(--bg-card-hover); }
+    .pager-card.next { text-align:right; }
+    .pager-dir { font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--accent); letter-spacing:0.04em; }
+    .pager-title { font-size:0.95rem; font-weight:600; color:var(--text-primary); }
   </style>
-  <script data-goatcounter="https://mariusmarai.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
-  <script>
-    (function () {
-      try {
-        var raw = localStorage.getItem('mariusmarai_a11y');
-        if (!raw) return;
-        var prefs = JSON.parse(raw);
-        if (prefs.font && prefs.font !== '100') {
-          document.documentElement.setAttribute('data-a11y-font', prefs.font);
-        }
-        if (prefs.contrast === 'high') {
-          document.documentElement.setAttribute('data-a11y-contrast', 'high');
-        }
-      } catch (e) {}
-    })();
-  </script>
-  <script id="marius-a11y-early">
-    (function () {
-      try {
-        var raw = localStorage.getItem('mariusmarai_a11y');
-        if (!raw) return;
-        var prefs = JSON.parse(raw);
-        if (prefs.font && prefs.font !== '100') {
-          document.documentElement.setAttribute('data-a11y-font', prefs.font);
-        }
-        if (prefs.contrast === 'high') {
-          document.documentElement.setAttribute('data-a11y-contrast', 'high');
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <script data-goatcounter="https://mariusmarai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -757,19 +232,19 @@
           <img src="../../mariusmarAI_Logo.jpg" alt="mariusmarAI Logo" class="brand-logo" loading="eager" decoding="async" />
           <span class="brand-title">mariusmar<span>AI</span></span>
         </a>
-        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Alternar menu de navegação" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">☰</button>
       </div>
       <div class="lang-row">
-        <div class="lang-switcher" aria-label="Seletor de idioma">
-          <a href="../en/efficiency-vs-effectiveness-operational-value.html" class="lang-btn" data-lang="en">EN</a>
-          <a href="../es/efficiency-vs-effectiveness-operational-value.html" class="lang-btn" data-lang="es">ES</a>
-          <a href="../fr/efficiency-vs-effectiveness-operational-value.html" class="lang-btn" data-lang="fr">FR</a>
-          <a href="../it/efficiency-vs-effectiveness-operational-value.html" class="lang-btn" data-lang="it">IT</a>
+        <div class="lang-switcher" aria-label="Language switcher">
+          <a href="../en/efficiency-vs-effectiveness-operational-value.html" class="lang-btn " data-lang="en">EN</a>
+          <a href="../es/efficiency-vs-effectiveness-operational-value.html" class="lang-btn " data-lang="es">ES</a>
+          <a href="../fr/efficiency-vs-effectiveness-operational-value.html" class="lang-btn " data-lang="fr">FR</a>
+          <a href="../it/efficiency-vs-effectiveness-operational-value.html" class="lang-btn " data-lang="it">IT</a>
           <a href="../pt/efficiency-vs-effectiveness-operational-value.html" class="lang-btn active" data-lang="pt">PT</a>
-          <a href="../ro/efficiency-vs-effectiveness-operational-value.html" class="lang-btn" data-lang="ro">RO</a>
+          <a href="../ro/efficiency-vs-effectiveness-operational-value.html" class="lang-btn " data-lang="ro">RO</a>
         </div>
       </div>
-      <nav class="nav-drawer" id="nav-drawer" aria-label="Navegação principal">
+      <nav class="nav-drawer" id="nav-drawer" aria-label="Main navigation">
         <a href="/" class="nav-link">Início</a>
         <a href="../../cv.html" class="nav-link">CV</a>
         <a href="../../projects.html" class="nav-link">Projetos</a>
@@ -786,245 +261,115 @@
     <header class="article-header">
       <span class="topic-tag">AI, Automation &amp; Ops</span>
       <h1>Eficiência vs. Eficácia: Por Que Velocidade sem Direção Destrói Valor Operacional</h1>
-      <p class="article-lead">
-        Cortar segundos de um fluxo defeituoso não conserta o negócio — apenas produz falhas mais rápido. Veja como líderes de operações separam velocidade de impacto real, eliminam atritos na causa raiz e decidem o que merece ser automatizado.
-      </p>
+      <p class="article-lead">Cortar segundos de um fluxo defeituoso não conserta o negócio — apenas produz falhas mais rápido. Veja como líderes de operações separam velocidade de impacto real, eliminam atritos na causa raiz e decidem o que merece ser automatizado.</p>
       <div class="article-meta">Dezembro 2026 · 5 min de leitura · Por Marius Marai</div>
     </header>
 
     <article class="article-body">
-      <p>
-        Em grandes operações e equipes comerciais de rápido crescimento, poucas palavras são tão celebradas quanto <em>eficiência</em>. Painéis acompanham tempo médio de atendimento, custo por chamado, latência de resposta e produtividade por colaborador. Quando essas linhas descem para a direita, a liderança declara vitória.
-      </p>
-      <p>
-        Ainda assim, na prática, uma organização pode otimizar suas métricas locais à perfeição enquanto perde clientes silenciosamente, infla taxas de recontato e corrói a margem bruta. Essa lacuna é a diferença entre <strong>eficiência</strong> — fazer as coisas rápido e barato — e <strong>eficácia</strong> — resolver o problema real para que ele não volte a acontecer.
-      </p>
-
-      <div class="callout-box">
-        <p>
-          A eficiência otimiza o custo de cada etapa de um processo. A eficácia pergunta se essa etapa — ou o atrito que a originou — deveria sequer existir.
-        </p>
-      </div>
-
-      <h2>1. Três Formas Pelas Quais a Eficiência Local Destrói Valor Sistêmico</h2>
-      <p>
-        Quando as equipes perseguem velocidade sem validar o resultado de ponta a ponta, surgem três padrões previsíveis de falha:
-      </p>
-
-      <ul class="trap-list">
-        <li>
-          <strong>Encerramento Rápido que Gera Volume Repetido:</strong> Fechar um chamado de suporte ou uma consulta comercial em menos de dois minutos parece ótimo no placar individual de um atendente. Se o erro de faturamento, o atraso na entrega ou a cláusula contratual ambígua permanece sem solução, o cliente retorna três vezes — triplicando o custo operacional real.
-        </li>
-        <li>
-          <strong>Automatizar Repasses Quebrados a Montante:</strong> Envolver uma cadeia de aprovação confusa com scripts ou agentes de IA apenas acelera gargalos. Se três departamentos redigitam os mesmos dados porque ninguém governa o esquema mestre, automatizar a passagem institucionaliza o desperdício em vez de removê-lo.
-        </li>
-        <li>
-          <strong>Métricas de Atividade Substituindo Resultados Comerciais:</strong> Uma organização comercial ou de operações pode dobrar o volume de prospecção ou a velocidade de relatórios enquanto a conversão e a retenção estagnam. Alta velocidade na direção errada continua sendo capacidade desperdiçada.
-        </li>
-      </ul>
-
-      <h2>2. Eficiência vs. Eficácia na Operação Diária</h2>
-      <p>
-        Antes de comprometer horas de engenharia ou orçamento para acelerar um fluxo, compare como cada lente avalia o sucesso operacional:
-      </p>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Dimensão</th>
-              <th>Lente Eficiência (Velocidade &amp; Custo Unitário)</th>
-              <th>Lente Eficácia (Resultado &amp; Valor)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Pergunta Central</td>
-              <td>Com que rapidez e baixo custo podemos executar esta etapa?</td>
-              <td>Esta etapa resolve definitivamente a necessidade do cliente ou do negócio?</td>
-            </tr>
-            <tr>
-              <td>Métricas Principais</td>
-              <td>Tempo médio de atendimento, latência de resposta, custo por transação.</td>
-              <td>Resolução no primeiro contato, taxa de defeitos recorrentes, margem líquida e retenção.</td>
-            </tr>
-            <tr>
-              <td>Abordagem ao Atrito</td>
-              <td>Treina equipes ou implanta ferramentas para tratar exceções mais rápido.</td>
-              <td>Usa análise de causa raiz para eliminar o defeito na origem.</td>
-            </tr>
-            <tr>
-              <td>Papel da Automação</td>
-              <td>Comprime o tempo de execução em tarefas existentes.</td>
-              <td>Escala fluxos validados e livres de defeitos depois que o ruído é removido.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2>3. A Sequência Lean Six Sigma: Eliminar, Simplificar e Só Depois Automatizar</h2>
-      <p>
-        Uma transformação operacional disciplinada segue uma sequência rigorosa. Pular direto para a automação antes de limpar o processo subjacente cristaliza defeitos estruturais na velocidade da máquina:
-      </p>
-
-      <div class="decision-grid">
-        <div class="decision-card elim">
-          <h3>1. Eliminar</h3>
-          <p>
-            Remova aprovações redundantes, relatórios duplicados e contatos recorrentes de clientes causados por erros evitáveis a montante. A etapa mais rápida é aquela que ninguém precisa executar.
-          </p>
-        </div>
-        <div class="decision-card simp">
-          <h3>2. Simplificar</h3>
-          <p>
-            Padronize entradas, esclareça responsabilidades e reduza ramificações de decisão para que cada exceção restante tenha um dono claro e uma regra inequívoca.
-          </p>
-        </div>
-        <div class="decision-card auto">
-          <h3>3. Automatizar</h3>
-          <p>
-            Assim que o fluxo estiver limpo e eficaz, aplique regras determinísticas e IA direcionada para comprimir latência, proteger a precisão e escalar volume sem crescimento linear de equipe.
-          </p>
-        </div>
-      </div>
-
-      <h2>4. Quatro Perguntas Antes de Otimizar Qualquer Fluxo</h2>
-      <p>
-        Sempre que uma equipe propuser um novo painel, macro ou agente de IA para acelerar uma operação, passe a proposta primeiro por quatro verificações de causa raiz:
-      </p>
-
-      <ol class="step-list">
-        <li>
-          <strong>O Que Disparou Esse Trabalho na Origem?</strong> Rastreie o defeito até o seu ponto de partida. Se 40% do volume de suporte nasce de uma linha de fatura confusa ou etapa defeituosa de onboarding, corrija a fonte em vez de criar um modelo de resposta mais rápido.
-        </li>
-        <li>
-          <strong>A Execução Mais Rápida Melhora a Resolução Final?</strong> Vincule cada KPI de velocidade (como latência de resposta) a um KPI de qualidade (como taxa de reabertura em 14 dias ou churn de clientes) para que as equipes não sacrifiquem o resultado em nome da rapidez.
-        </li>
-        <li>
-          <strong>Quem Responde pelo Resultado de Ponta a Ponta?</strong> Propriedade fragmentada alimenta otimização local. Atribua responsabilidade única ao longo dos repasses para que nenhuma equipe vença empurrando retrabalho para a fila seguinte.
-        </li>
-        <li>
-          <strong>Ainda Construiríamos Isso Se o Volume Dobrasse Amanhã?</strong> A verdadeira eficácia operacional escala de forma limpa. Se dobrar o volume exige dobrar o tratamento manual de exceções, o desenho base ainda não está pronto para ser automatizado.
-        </li>
-      </ol>
-
-      <p>
-        Velocidade é um multiplicador poderoso — mas apenas quando apontada para o problema certo. Quando líderes corrigem primeiro as causas raízes e automatizam depois, eficiência e eficácia se reforçam mutuamente em vez de competir.
-      </p>
+      <p>Em grandes operações e equipes comerciais de rápido crescimento, poucas palavras são tão celebradas quanto <em>eficiência</em>. Painéis acompanham tempo médio de atendimento, custo por chamado, latência de resposta e produtividade por colaborador. Quando essas linhas descem para a direita, a liderança declara vitória.</p>
+<p>Ainda assim, na prática, uma organização pode otimizar suas métricas locais à perfeição enquanto perde clientes silenciosamente, infla taxas de recontato e corrói a margem bruta. Essa lacuna é a diferença entre <strong>eficiência</strong> — fazer as coisas rápido e barato — e <strong>eficácia</strong> — resolver o problema real para que ele não volte a acontecer.</p>
+<div class="callout-box"><p>A eficiência otimiza o custo de cada etapa de um processo. A eficácia pergunta se essa etapa — ou o atrito que a originou — deveria sequer existir.</p></div>
+<h2>1. Três Formas Pelas Quais a Eficiência Local Destrói Valor Sistêmico</h2>
+<p>Quando as equipes perseguem velocidade sem validar o resultado de ponta a ponta, surgem três padrões previsíveis de falha:</p>
+<ul class="trap-list"><li><strong>Encerramento Rápido que Gera Volume Repetido:</strong> Fechar um chamado de suporte ou uma consulta comercial em menos de dois minutos parece ótimo no placar individual de um atendente. Se o erro de faturamento, o atraso na entrega ou a cláusula contratual ambígua permanece sem solução, o cliente retorna três vezes — triplicando o custo operacional real.</li><li><strong>Automatizar Repasses Quebrados a Montante:</strong> Envolver uma cadeia de aprovação confusa com scripts ou agentes de IA apenas acelera gargalos. Se três departamentos redigitam os mesmos dados porque ninguém governa o esquema mestre, automatizar a passagem institucionaliza o desperdício em vez de removê-lo.</li><li><strong>Métricas de Atividade Substituindo Resultados Comerciais:</strong> Uma organização comercial ou de operações pode dobrar o volume de prospecção ou a velocidade de relatórios enquanto a conversão e a retenção estagnam. Alta velocidade na direção errada continua sendo capacidade desperdiçada.</li></ul>
+<h2>2. Eficiência vs. Eficácia na Operação Diária</h2>
+<p>Antes de comprometer horas de engenharia ou orçamento para acelerar um fluxo, compare como cada lente avalia o sucesso operacional:</p>
+<div class="table-wrap"><table><thead><tr><th>Dimensão</th><th>Lente Eficiência (Velocidade &amp; Custo Unitário)</th><th>Lente Eficácia (Resultado &amp; Valor)</th></tr></thead><tbody><tr><td>Pergunta Central</td><td>Com que rapidez e baixo custo podemos executar esta etapa?</td><td>Esta etapa resolve definitivamente a necessidade do cliente ou do negócio?</td></tr><tr><td>Métricas Principais</td><td>Tempo médio de atendimento, latência de resposta, custo por transação.</td><td>Resolução no primeiro contato, taxa de defeitos recorrentes, margem líquida e retenção.</td></tr><tr><td>Abordagem ao Atrito</td><td>Treina equipes ou implanta ferramentas para tratar exceções mais rápido.</td><td>Usa análise de causa raiz para eliminar o defeito na origem.</td></tr><tr><td>Papel da Automação</td><td>Comprime o tempo de execução em tarefas existentes.</td><td>Escala fluxos validados e livres de defeitos depois que o ruído é removido.</td></tr></tbody></table></div>
+<h2>3. A Sequência Lean Six Sigma: Eliminar, Simplificar e Só Depois Automatizar</h2>
+<p>Uma transformação operacional disciplinada segue uma sequência rigorosa. Pular direto para a automação antes de limpar o processo subjacente cristaliza defeitos estruturais na velocidade da máquina:</p>
+<div class="decision-grid">
+              <div class="decision-card elim">
+                <h3>1. Eliminar</h3>
+                <p>Remova aprovações redundantes, relatórios duplicados e contatos recorrentes de clientes causados por erros evitáveis a montante. A etapa mais rápida é aquela que ninguém precisa executar.</p>
+              </div>
+              <div class="decision-card simp">
+                <h3>2. Simplificar</h3>
+                <p>Padronize entradas, esclareça responsabilidades e reduza ramificações de decisão para que cada exceção restante tenha um dono claro e uma regra inequívoca.</p>
+              </div>
+              <div class="decision-card auto">
+                <h3>3. Automatizar</h3>
+                <p>Assim que o fluxo estiver limpo e eficaz, aplique regras determinísticas e IA direcionada para comprimir latência, proteger a precisão e escalar volume sem crescimento linear de equipe.</p>
+              </div></div>
+<h2>4. Quatro Perguntas Antes de Otimizar Qualquer Fluxo</h2>
+<p>Sempre que uma equipe propuser um novo painel, macro ou agente de IA para acelerar uma operação, passe a proposta primeiro por quatro verificações de causa raiz:</p>
+<ol class="step-list"><li><strong>O Que Disparou Esse Trabalho na Origem?</strong> Rastreie o defeito até o seu ponto de partida. Se 40% do volume de suporte nasce de uma linha de fatura confusa ou etapa defeituosa de onboarding, corrija a fonte em vez de criar um modelo de resposta mais rápido.</li><li><strong>A Execução Mais Rápida Melhora a Resolução Final?</strong> Vincule cada KPI de velocidade (como latência de resposta) a um KPI de qualidade (como taxa de reabertura em 14 dias ou churn de clientes) para que as equipes não sacrifiquem o resultado em nome da rapidez.</li><li><strong>Quem Responde pelo Resultado de Ponta a Ponta?</strong> Propriedade fragmentada alimenta otimização local. Atribua responsabilidade única ao longo dos repasses para que nenhuma equipe vença empurrando retrabalho para a fila seguinte.</li><li><strong>Ainda Construiríamos Isso Se o Volume Dobrasse Amanhã?</strong> A verdadeira eficácia operacional escala de forma limpa. Se dobrar o volume exige dobrar o tratamento manual de exceções, o desenho base ainda não está pronto para ser automatizado.</li></ol>
+<p>Velocidade é um multiplicador poderoso — mas apenas quando apontada para o problema certo. Quando líderes corrigem primeiro as causas raízes e automatizam depois, eficiência e eficácia se reforçam mutuamente em vez de competir.</p>
     </article>
+
+    <!-- MM-CATEGORY-PAGER-START -->
+    <nav class="article-pager single" aria-label="Category article navigation"><a href="human-in-the-loop-architecture-operations.html" class="pager-card prev"><span class="pager-dir">← Anterior na Categoria</span><span class="pager-title">Automatize o Repetível, Delegue o Julgamento: Arquitetura Human-in-the-Loop em Operações</span></a></nav>
+    <!-- MM-CATEGORY-PAGER-END -->
 
     <section class="newsletter-section" id="newsletter-subscribe">
       <div class="newsletter-header">
         <span class="section-kicker">Envio Direto · Zero Ruído</span>
         <h2>Clareza Operacional, Diretamente na Sua Caixa de Entrada</h2>
-        <p>
-          Análises concisas sobre transformação comercial, disciplina de P&L e IA com supervisão humana — enviadas estritamente quando um novo artigo é publicado (em inglês, com versões integrais no site em espanhol, francês, italiano, português e romeno).
-        </p>
+        <p>Análises concisas sobre transformação comercial, disciplina de P&L e IA com supervisão humana — enviadas estritamente quando um novo artigo é publicado.</p>
       </div>
-
       <div class="ml-embed-wrap">
         <div class="ml-embedded" data-form="3IyZ20"></div>
       </div>
     </section>
+
     <div class="bottom-back-wrap">
       <a href="./" class="back-link">← Voltar ao Blog mariusmarAI</a>
     </div>
   </main>
 
-      <footer class="site-footer">
+  <footer class="site-footer">
     <div class="footer-inner">
       <a href="/" class="footer-brand">
         <img src="../../mariusmarAI_Logo.jpg" alt="mariusmarAI" class="footer-logo" loading="lazy" decoding="async" />
         <span style="font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1rem;">mariusmar<span style="color: var(--accent);">AI</span></span>
       </a>
       <div class="footer-links">
-        <a href="https://www.linkedin.com/in/marius-marai" target="_blank" rel="noopener noreferrer">mariusmarAI no LinkedIn ↗</a>
+        <a href="https://www.linkedin.com/in/marius-marai" target="_blank" rel="noopener noreferrer">mariusmarAI on LinkedIn ↗</a>
         <a href="https://www.linkedin.com/newsletters/humans-of-linked-in-holi-7161329778250162176/" target="_blank" rel="noopener noreferrer">Humans of Linked In (HoLI) ↗</a>
         <a href="https://www.linkedin.com/groups/40607397/" target="_blank" rel="noopener noreferrer">HoLI Networking ↗</a>
         <a href="https://www.linkedin.com/groups/14608931/" target="_blank" rel="noopener noreferrer">HoLI Jobs ↗</a>
         <a href="https://www.linkedin.com/groups/16185013/" target="_blank" rel="noopener noreferrer">HoLI Candidates ↗</a>
       </div>
-
-            <div class="footer-share" aria-label="Share this page">
-        <span class="footer-share-label" data-i18n="ft_share">Share page:</span>
-        <a class="share-btn" id="share-linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Share on LinkedIn">
-          <svg viewBox="0 0 24 24">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-            <rect x="2" y="9" width="4" height="12"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a>
-        <a class="share-btn" id="share-whatsapp" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Share on WhatsApp">
-          <svg viewBox="0 0 24 24">
-            <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
-            <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
-          </svg>
-        </a>
-        <a class="share-btn" id="share-email" title="Email" aria-label="Share via Email">
-          <svg viewBox="0 0 24 24">
-            <rect x="2" y="4" width="20" height="16" rx="2"/>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-          </svg>
-        </a>
-        <button type="button" class="share-btn" id="share-copy" title="Copy link" aria-label="Copy page link">
-          <svg id="icon-copy" viewBox="0 0 24 24">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-          </svg>
-          <svg id="icon-check" viewBox="0 0 24 24" style="display: none; color: var(--accent);">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-        </button>
+      <div class="footer-share" aria-label="Share this page">
+        <span class="footer-share-label">Share page:</span>
+        <a class="share-btn" id="share-linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a class="share-btn" id="share-whatsapp" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></a>
+        <a class="share-btn" id="share-email" title="Email" aria-label="Share via Email"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+        <button type="button" class="share-btn" id="share-copy" title="Copy link" aria-label="Copy page link"><svg id="icon-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg id="icon-check" viewBox="0 0 24 24" style="display: none; color: var(--accent);"><polyline points="20 6 9 17 4 12"/></svg></button>
       </div>
       <div class="footer-a11y-wrap">
-        <button type="button" class="a11y-toggle-btn" id="a11y-toggle" aria-expanded="false" aria-controls="a11y-panel">
-          <span aria-hidden="true">♿</span>
-          <span>Acessibilidade</span>
-        </button>
-        <div class="a11y-panel" id="a11y-panel" role="region" aria-label="Configurações de acessibilidade">
-          <div class="a11y-row">
-            <span class="a11y-label">Tamanho do texto</span>
-            <div class="a11y-controls">
-              <button type="button" class="a11y-chip active" data-a11y-font-val="100">100%</button>
-              <button type="button" class="a11y-chip" data-a11y-font-val="112.5">112.5%</button>
-              <button type="button" class="a11y-chip" data-a11y-font-val="125">125%</button>
-              <button type="button" class="a11y-chip a11y-reset-chip" id="a11y-reset-font-btn">Redefinir</button>
-            </div>
-          </div>
-          <div class="a11y-row">
-            <span class="a11y-label">Alto contraste</span>
-            <div class="a11y-controls">
-              <button type="button" class="a11y-chip" id="a11y-contrast-btn" aria-pressed="false">Ativar</button>
-              <button type="button" class="a11y-chip a11y-reset-chip" id="a11y-reset-contrast-btn">Redefinir</button>
-            </div>
-          </div>
+        <button type="button" class="a11y-toggle-btn" id="a11y-toggle" aria-expanded="false" aria-controls="a11y-panel"><span aria-hidden="true">♿</span><span>Accessibility</span></button>
+        <div class="a11y-panel" id="a11y-panel" role="region" aria-label="Accessibility settings">
+          <div class="a11y-row"><span class="a11y-label">Text size</span><div class="a11y-controls"><button type="button" class="a11y-chip active" data-a11y-font-val="100">100%</button><button type="button" class="a11y-chip" data-a11y-font-val="112.5">112.5%</button><button type="button" class="a11y-chip" data-a11y-font-val="125">125%</button><button type="button" class="a11y-chip a11y-reset-chip" id="a11y-reset-font-btn">Reset</button></div></div>
+          <div class="a11y-row"><span class="a11y-label">High contrast</span><div class="a11y-controls"><button type="button" class="a11y-chip" id="a11y-contrast-btn" aria-pressed="false">Turn On</button><button type="button" class="a11y-chip a11y-reset-chip" id="a11y-reset-contrast-btn">Reset</button></div></div>
         </div>
       </div>
-
-      <p class="footer-copy">© mariusmarAI. Operações Globais, Liderança Comercial e Transformação orientada por IA.</p>
-      <p class="footer-copy footer-legal-line">
-        <a href="../../terms.html">Termos e Condições</a>
-        <span> · </span>
-        <a href="../../privacy.html">Política de Privacidade</a>
-      </p>
+      <p class="footer-copy">© mariusmarAI. Global Operations, Commercial Leadership &amp; AI-Driven Transformation.</p>
+      <p class="footer-copy footer-legal-line"><a href="../../terms.html">Terms &amp; Conditions</a><span> · </span><a href="../../privacy.html">Privacy Policy</a></p>
     </div>
   </footer>
 
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+
   <script>
     try { localStorage.setItem('mariusmarai_lang', 'pt'); } catch (e) {}
-
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        try { localStorage.setItem('mariusmarai_lang', btn.dataset.lang); } catch (e) {}
-      });
-    });
-
     const hamburgerBtn = document.getElementById('hamburger-btn');
     const navDrawer = document.getElementById('nav-drawer');
-    hamburgerBtn.addEventListener('click', () => {
-      const isOpen = navDrawer.classList.toggle('open');
-      hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      hamburgerBtn.textContent = isOpen ? '✕' : '☰';
+    if (hamburgerBtn && navDrawer) {
+      hamburgerBtn.addEventListener('click', () => {
+        const isOpen = navDrawer.classList.toggle('open');
+        hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        hamburgerBtn.textContent = isOpen ? '✕' : '☰';
+      });
+    }
+    document.querySelectorAll('.mm-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const box = btn.closest('.mm-tabs-box');
+        box.querySelectorAll('.mm-tab-btn').forEach(b => b.classList.remove('active'));
+        box.querySelectorAll('.mm-tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const panel = document.getElementById(btn.getAttribute('data-tab-target'));
+        if (panel) panel.classList.add('active');
+      });
     });
     const scrollTopBtn = document.getElementById('scroll-top-btn');
     if (scrollTopBtn) {
@@ -1035,247 +380,9 @@
       };
       window.addEventListener('scroll', toggleScrollTop, { passive: true });
       toggleScrollTop();
-      scrollTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     }
   </script>
   <script src="../../cookie-consent.js" defer></script>
-  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
-    <script id="marius-a11y-runtime">
-    (function () {
-      var I18N = {
-        en: { btn: "Accessibility", region: "Accessibility settings", size: "Text size", contrast: "High contrast", on: "Turn On", off: "Turn Off", reset: "Reset", linkedin: "mariusmarAI on LinkedIn", copy: "© mariusmarAI. Global Operations, Commercial Leadership & AI-Driven Transformation.", terms: "Terms & Conditions", privacy: "Privacy Policy" },
-        ro: { btn: "Accesibilitate", region: "Setări de accesibilitate", size: "Dimensiune text", contrast: "Contrast ridicat", on: "Activează", off: "Dezactivează", reset: "Resetează", linkedin: "mariusmarAI pe LinkedIn", copy: "© mariusmarAI. Operațiuni Globale, Leadership Comercial și Transformare bazată pe IA.", terms: "Termeni și Condiții", privacy: "Politica de Confidențialitate" },
-        fr: { btn: "Accessibilité", region: "Paramètres d'accessibilité", size: "Taille du texte", contrast: "Contraste élevé", on: "Activer", off: "Désactiver", reset: "Réinitialiser", linkedin: "mariusmarAI sur LinkedIn", copy: "© mariusmarAI. Opérations Globales, Leadership Commercial et Transformation pilotée par l'IA.", terms: "Conditions Générales", privacy: "Politique de Confidentialité" },
-        es: { btn: "Accesibilidad", region: "Configuración de accesibilidad", size: "Tamaño de texto", contrast: "Alto contraste", on: "Activar", off: "Desactivar", reset: "Restablecer", linkedin: "mariusmarAI en LinkedIn", copy: "© mariusmarAI. Operaciones Globales, Liderazgo Comercial y Transformación impulsada por IA.", terms: "Términos y Condiciones", privacy: "Política de Privacidad" },
-        it: { btn: "Accessibilità", region: "Impostazioni di accessibilità", size: "Dimensione testo", contrast: "Alto contrasto", on: "Attiva", off: "Disattiva", reset: "Ripristina", linkedin: "mariusmarAI su LinkedIn", copy: "© mariusmarAI. Operazioni Globali, Leadership Commerciale e Trasformazione guidata dall'IA.", terms: "Termini e Condizioni", privacy: "Informativa sulla Privacy" },
-        pt: { btn: "Acessibilidade", region: "Configurações de acessibilidade", size: "Tamanho do texto", contrast: "Alto contraste", on: "Ativar", off: "Desativar", reset: "Redefinir", linkedin: "mariusmarAI no LinkedIn", copy: "© mariusmarAI. Operações Globais, Liderança Comercial e Transformação orientada por IA.", terms: "Termos e Condições", privacy: "Política de Privacidade" }
-      };
-
-      function getActiveLang() {
-        var htmlLang = ((document.documentElement.getAttribute('lang') || 'en').toLowerCase()).slice(0, 2);
-        var isBlogArticle = /\/blog\/[a-z]{2}\//i.test(window.location.pathname);
-        if (!isBlogArticle && document.querySelector('.lang-btn')) {
-          try {
-            var saved = (localStorage.getItem('mariusmarai_lang') || '').toLowerCase().slice(0, 2);
-            if (saved && I18N[saved]) return saved;
-          } catch (e) {}
-        }
-        return I18N[htmlLang] ? htmlLang : 'en';
-      }
-
-      function applyFooterTranslations() {
-        var lang = getActiveLang();
-        var t = I18N[lang] || I18N.en;
-        var toggleSpan = document.querySelector('#a11y-toggle span:last-child');
-        if (toggleSpan) toggleSpan.textContent = t.btn;
-        var panel = document.getElementById('a11y-panel');
-        if (panel) panel.setAttribute('aria-label', t.region);
-        var rows = document.querySelectorAll('.a11y-row .a11y-label');
-        if (rows[0]) rows[0].textContent = t.size;
-        if (rows[1]) rows[1].textContent = t.contrast;
-        document.querySelectorAll('.a11y-reset-chip').forEach(function (btn) { btn.textContent = t.reset; });
-        var liLink = document.querySelector('.footer-links a[href*="linkedin.com/in/"]');
-        if (liLink) liLink.textContent = t.linkedin + ' ↗';
-        var copyLines = document.querySelectorAll('.site-footer .footer-copy');
-        if (copyLines[0]) copyLines[0].textContent = t.copy;
-        var termsLink = document.querySelector('.footer-legal-line a[href*="terms.html"]');
-        if (termsLink) termsLink.textContent = t.terms;
-        var privLink = document.querySelector('.footer-legal-line a[href*="privacy.html"]');
-        if (privLink) privLink.textContent = t.privacy;
-      }
-
-      function getA11yPrefs() {
-        try {
-          var parsed = JSON.parse(localStorage.getItem('mariusmarai_a11y') || '{}');
-          return {
-            font: ['100', '112.5', '125'].indexOf(parsed.font) !== -1 ? parsed.font : '100',
-            contrast: parsed.contrast === 'high' ? 'high' : 'normal'
-          };
-        } catch (e) {
-          return { font: '100', contrast: 'normal' };
-        }
-      }
-
-      function syncA11yUI(prefs) {
-        var t = I18N[getActiveLang()] || I18N.en;
-        document.querySelectorAll('[data-a11y-font-val]').forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-a11y-font-val') === prefs.font);
-        });
-        var contrastBtn = document.getElementById('a11y-contrast-btn');
-        if (contrastBtn) {
-          var isHigh = prefs.contrast === 'high';
-          contrastBtn.classList.toggle('active', isHigh);
-          contrastBtn.setAttribute('aria-pressed', isHigh ? 'true' : 'false');
-          contrastBtn.textContent = isHigh ? t.off : t.on;
-        }
-      }
-
-      function applyA11yPrefs(prefs) {
-        try { localStorage.setItem('mariusmarai_a11y', JSON.stringify(prefs)); } catch (e) {}
-        if (prefs.font === '100') {
-          document.documentElement.removeAttribute('data-a11y-font');
-        } else {
-          document.documentElement.setAttribute('data-a11y-font', prefs.font);
-        }
-        if (prefs.contrast === 'high') {
-          document.documentElement.setAttribute('data-a11y-contrast', 'high');
-        } else {
-          document.documentElement.removeAttribute('data-a11y-contrast');
-        }
-        syncA11yUI(prefs);
-      }
-
-      if (!window.__mariusA11yDelegated) {
-        window.__mariusA11yDelegated = true;
-        document.addEventListener('click', function (ev) {
-          var target = ev.target;
-          if (!target || !target.closest) return;
-
-          if (target.closest('.lang-btn')) {
-            setTimeout(function () {
-              applyFooterTranslations();
-              syncA11yUI(getA11yPrefs());
-            }, 40);
-          }
-
-          if (target.closest('#a11y-toggle')) {
-            var panel = document.getElementById('a11y-panel');
-            if (panel) {
-              var isOpen = panel.classList.toggle('open');
-              target.closest('#a11y-toggle').setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            }
-            return;
-          }
-
-          var fontBtn = target.closest('[data-a11y-font-val]');
-          if (fontBtn) {
-            var current = getA11yPrefs();
-            applyA11yPrefs({ font: fontBtn.getAttribute('data-a11y-font-val'), contrast: current.contrast });
-            return;
-          }
-
-          if (target.closest('#a11y-contrast-btn')) {
-            var currContrast = getA11yPrefs();
-            applyA11yPrefs({ font: currContrast.font, contrast: currContrast.contrast === 'high' ? 'normal' : 'high' });
-            return;
-          }
-
-          if (target.closest('#a11y-reset-font-btn')) {
-            var currFontReset = getA11yPrefs();
-            applyA11yPrefs({ font: '100', contrast: currFontReset.contrast });
-            return;
-          }
-
-          if (target.closest('#a11y-reset-contrast-btn')) {
-            var currContrastReset = getA11yPrefs();
-            applyA11yPrefs({ font: currContrastReset.font, contrast: 'normal' });
-            return;
-          }
-        });
-      }
-
-      function initAll() {
-        applyFooterTranslations();
-        syncA11yUI(getA11yPrefs());
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initAll);
-      } else {
-        initAll();
-      }
-    })();
-  </script>
-
-  <script id="marius-share-runtime">
-    (function () {
-      var SHARE_I18N = {
-        en: { region: "Share this page", label: "Share page:", li: "Share on LinkedIn", wa: "Share on WhatsApp", em: "Share via Email", cp: "Copy page link", cpTitle: "Copy link" },
-        ro: { region: "Distribuie această pagină", label: "Distribuie pagina:", li: "Distribuie pe LinkedIn", wa: "Distribuie pe WhatsApp", em: "Trimite prin Email", cp: "Copiază linkul paginii", cpTitle: "Copiază linkul" },
-        fr: { region: "Partager cette page", label: "Partager la page :", li: "Partager sur LinkedIn", wa: "Partager sur WhatsApp", em: "Partager par e-mail", cp: "Copier le lien de la page", cpTitle: "Copier le lien" },
-        es: { region: "Compartir esta página", label: "Compartir página:", li: "Compartir en LinkedIn", wa: "Compartir en WhatsApp", em: "Compartir por correo", cp: "Copiar enlace de la página", cpTitle: "Copiar enlace" },
-        it: { region: "Condividi questa pagina", label: "Condividi pagina:", li: "Condividi su LinkedIn", wa: "Condividi su WhatsApp", em: "Condividi tramite e-mail", cp: "Copia link della pagina", cpTitle: "Copia link" },
-        pt: { region: "Partilhar esta página", label: "Partilhar página:", li: "Partilhar no LinkedIn", wa: "Partilhar no WhatsApp", em: "Partilhar por e-mail", cp: "Copiar ligação da página", cpTitle: "Copiar ligação" }
-      };
-
-      function detectLang() {
-        var pathMatch = window.location.pathname.match(/\/blog\/(en|ro|fr|es|it|pt)\//i);
-        if (pathMatch) return pathMatch[1].toLowerCase();
-        var activeBtn = document.querySelector('.lang-btn.active[data-lang]');
-        if (activeBtn) return activeBtn.getAttribute('data-lang').toLowerCase();
-        try {
-          var stored = localStorage.getItem('mariusmarai_lang');
-          if (stored && SHARE_I18N[stored]) return stored;
-        } catch (e) {}
-        var docLang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
-        return SHARE_I18N[docLang] ? docLang : 'en';
-      }
-
-      function applyShareI18n() {
-        var t = SHARE_I18N[detectLang()] || SHARE_I18N.en;
-        var wrap = document.querySelector('.footer-share');
-        if (wrap) wrap.setAttribute('aria-label', t.region);
-        var lbl = document.querySelector('.footer-share-label');
-        if (lbl) lbl.textContent = t.label;
-        var li = document.getElementById('share-linkedin');
-        if (li) li.setAttribute('aria-label', t.li);
-        var wa = document.getElementById('share-whatsapp');
-        if (wa) wa.setAttribute('aria-label', t.wa);
-        var em = document.getElementById('share-email');
-        if (em) em.setAttribute('aria-label', t.em);
-        var cp = document.getElementById('share-copy');
-        if (cp) {
-          cp.setAttribute('aria-label', t.cp);
-          cp.setAttribute('title', t.cpTitle);
-        }
-      }
-
-      function initShareLinks() {
-        var pageUrl = window.location.href;
-        var encodedUrl = encodeURIComponent(pageUrl);
-        var encodedTitle = encodeURIComponent(document.title);
-        var li = document.getElementById('share-linkedin');
-        var wa = document.getElementById('share-whatsapp');
-        var em = document.getElementById('share-email');
-        var cp = document.getElementById('share-copy');
-
-        if (li && !li.getAttribute('href')) li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodedUrl;
-        if (wa && !wa.getAttribute('href')) wa.href = 'https://api.whatsapp.com/send?text=' + encodedTitle + '%20-%20' + encodedUrl;
-        if (em && !em.getAttribute('href')) em.href = 'mailto:?subject=' + encodedTitle + '&body=' + encodedTitle + '%0A' + encodedUrl;
-
-        if (cp && !cp.dataset.shareBound) {
-          cp.dataset.shareBound = '1';
-          cp.addEventListener('click', function () {
-            if (!navigator.clipboard) return;
-            navigator.clipboard.writeText(pageUrl).then(function () {
-              var copyIcon = document.getElementById('icon-copy');
-              var checkIcon = document.getElementById('icon-check');
-              if (!copyIcon || !checkIcon) return;
-              copyIcon.style.display = 'none';
-              checkIcon.style.display = 'block';
-              setTimeout(function () {
-                checkIcon.style.display = 'none';
-                copyIcon.style.display = 'block';
-              }, 2000);
-            });
-          });
-        }
-      }
-
-      applyShareI18n();
-      initShareLinks();
-
-      document.querySelectorAll('.lang-btn[data-lang]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setTimeout(function () {
-            applyShareI18n();
-            initShareLinks();
-          }, 0);
-        });
-      });
-    })();
-  </script>
 </body>
 </html>

@@ -714,6 +714,15 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+  
+    .article-pager { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2.5rem; padding-top:1.75rem; border-top:1px solid var(--border); }
+    .article-pager.single { grid-template-columns:1fr; }
+    @media(max-width:640px){ .article-pager { grid-template-columns:1fr; } }
+    .pager-card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1rem 1.2rem; text-decoration:none; display:flex; flex-direction:column; gap:0.35rem; transition:border-color 0.2s ease, background 0.2s ease; }
+    .pager-card:hover { border-color:var(--border-strong); background:var(--bg-card-hover); }
+    .pager-card.next { text-align:right; }
+    .pager-dir { font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--accent); letter-spacing:0.04em; }
+    .pager-title { font-size:0.95rem; font-weight:600; color:var(--text-primary); }
   </style>
   <script data-goatcounter="https://mariusmarai.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -911,6 +920,10 @@
         Piețele îi recompensează pe liderii care rămân calmi când crește zgomotul și acționează decisiv când se schimbă constrângerile reale. Ancorând strategia în disciplina capitalului, realitățile energetice și de aprovizionare și o execuție riguroasă, volatilitatea pieței devine un avantaj operațional.
       </p>
     </article>
+
+    <!-- MM-CATEGORY-PAGER-START -->
+    <nav class="article-pager single" aria-label="Category article navigation"><a href="industrial-ai-compute-energy-bottlenecks.html" class="pager-card next"><span class="pager-dir">Următorul în Categorie →</span><span class="pager-title">Blocajul Fizic al AI-ului Enterprise: Energie, Infrastructură și Alocarea Capitalului</span></a></nav>
+    <!-- MM-CATEGORY-PAGER-END -->
 
     <section class="newsletter-section" id="newsletter-subscribe">
       <div class="newsletter-header">

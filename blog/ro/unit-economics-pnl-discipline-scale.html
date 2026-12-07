@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ro">
 <head>
   <meta charset="UTF-8" />
@@ -714,6 +714,15 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+  
+    .article-pager { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2.5rem; padding-top:1.75rem; border-top:1px solid var(--border); }
+    .article-pager.single { grid-template-columns:1fr; }
+    @media(max-width:640px){ .article-pager { grid-template-columns:1fr; } }
+    .pager-card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1rem 1.2rem; text-decoration:none; display:flex; flex-direction:column; gap:0.35rem; transition:border-color 0.2s ease, background 0.2s ease; }
+    .pager-card:hover { border-color:var(--border-strong); background:var(--bg-card-hover); }
+    .pager-card.next { text-align:right; }
+    .pager-dir { font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--accent); letter-spacing:0.04em; }
+    .pager-title { font-size:0.95rem; font-weight:600; color:var(--text-primary); }
   </style>
   <script data-goatcounter="https://mariusmarai.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -783,7 +792,7 @@
     <a href="./" class="back-link">← Înapoi la Blogul mariusmarAI</a>
 
     <header class="article-header">
-      <span class="topic-tag">Finance, Unit Economics &amp; P&amp;L</span>
+      <span class="topic-tag">Business, Geo &amp; FinTech</span>
       <h1>Unit Economics și Disciplina P&amp;L: De Ce Volumul Brut Nu Înseamnă Scalare Profitabilă</h1>
       <p class="article-lead">
         Să crești veniturile în timp ce costul per comandă, refacerea sau perioada de recuperare a achiziției se deteriorează nu înseamnă scalare — ci agitație subvenționată. Iată cum leagă liderii comerciali și operaționali fiecare tranzacție și flux de sănătatea reală a P&amp;L-ului.
@@ -911,6 +920,10 @@
         Disciplina solidă a P&amp;L-ului nu frânează creșterea — o face sustenabilă. Când ambiția comercială, rezolvarea cauzei rădăcină operaționale și unit economics rămân aliniate, fiecare pas de extindere întărește afacerea în loc să o tensioneze.
       </p>
     </article>
+
+    <!-- MM-CATEGORY-PAGER-START -->
+    <nav class="article-pager" aria-label="Category article navigation"><a href="hybrid-operational-architecture.html" class="pager-card prev"><span class="pager-dir">← Anterior în Categorie</span><span class="pager-title">Arhitectură Operațională Hibridă: De Ce Motoarele Deterministe Ancorează Încă AI-ul de Enterprise</span></a><a href="human-in-the-loop-architecture-operations.html" class="pager-card next"><span class="pager-dir">Următorul în Categorie →</span><span class="pager-title">Automatizează Repetitivul, Delegă Judecata: Arhitectura Human-in-the-Loop în Operațiuni</span></a></nav>
+    <!-- MM-CATEGORY-PAGER-END -->
 
     <section class="newsletter-section" id="newsletter-subscribe">
       <div class="newsletter-header">
@@ -1278,3 +1291,4 @@
   </script>
 </body>
 </html>
+

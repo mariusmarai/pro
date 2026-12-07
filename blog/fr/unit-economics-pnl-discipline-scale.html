@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -714,6 +714,15 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+  
+    .article-pager { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2.5rem; padding-top:1.75rem; border-top:1px solid var(--border); }
+    .article-pager.single { grid-template-columns:1fr; }
+    @media(max-width:640px){ .article-pager { grid-template-columns:1fr; } }
+    .pager-card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1rem 1.2rem; text-decoration:none; display:flex; flex-direction:column; gap:0.35rem; transition:border-color 0.2s ease, background 0.2s ease; }
+    .pager-card:hover { border-color:var(--border-strong); background:var(--bg-card-hover); }
+    .pager-card.next { text-align:right; }
+    .pager-dir { font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--accent); letter-spacing:0.04em; }
+    .pager-title { font-size:0.95rem; font-weight:600; color:var(--text-primary); }
   </style>
   <script data-goatcounter="https://mariusmarai.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -783,7 +792,7 @@
     <a href="./" class="back-link">← Retour au Blog mariusmarAI</a>
 
     <header class="article-header">
-      <span class="topic-tag">Finance, Unit Economics &amp; P&amp;L</span>
+      <span class="topic-tag">Business, Geo &amp; FinTech</span>
       <h1>Unit Economics et Discipline P&amp;L : Pourquoi le Volume Brut N'Est Pas une Croissance Rentable</h1>
       <p class="article-lead">
         Faire croître le chiffre d'affaires alors que le coût par commande, les reprises ou le délai d'amortissement d'acquisition se dégradent n'est pas de la croissance d'échelle : c'est de l'agitation subventionnée. Voici comment les dirigeants commerciaux et opérationnels relient chaque transaction et workflow à la santé réelle du P&amp;L.
@@ -911,6 +920,10 @@
         Une discipline P&amp;L solide ne freine pas la croissance : elle la rend durable. Lorsque l'ambition commerciale, la résolution des causes racines opérationnelles et les unit economics restent alignés, chaque étape d'expansion renforce l'entreprise au lieu de la fragiliser.
       </p>
     </article>
+
+    <!-- MM-CATEGORY-PAGER-START -->
+    <nav class="article-pager" aria-label="Category article navigation"><a href="hybrid-operational-architecture.html" class="pager-card prev"><span class="pager-dir">← Précédent dans la Catégorie</span><span class="pager-title">Architecture Opérationnelle Hybride : Pourquoi les Moteurs Déterministes Ancrent Encore l'IA d'Entreprise</span></a><a href="human-in-the-loop-architecture-operations.html" class="pager-card next"><span class="pager-dir">Suivant dans la Catégorie →</span><span class="pager-title">Automatiser le Répétitif, Déléguer le Jugement : Architecture Human-in-the-Loop dans les Opérations</span></a></nav>
+    <!-- MM-CATEGORY-PAGER-END -->
 
     <section class="newsletter-section" id="newsletter-subscribe">
       <div class="newsletter-header">
@@ -1278,3 +1291,4 @@
   </script>
 </body>
 </html>
+

@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   const CONSENT_KEY = 'mariusmarai_cookie_consent';
   const CONSENT_DATE_KEY = 'mariusmarai_cookie_consent_date';
   const LANG_KEY = 'mariusmarai_lang';
@@ -430,8 +430,100 @@
     renderBanner(true);
   };
 
+  function initReadMetrics() {
+    if (window.__readMetricsBound) return;
+    window.__readMetricsBound = true;
+
+    var root = document.querySelector('.article-body') || document.querySelector('main') || document.body;
+    var rawText = (root && root.innerText) ? root.innerText.trim() : '';
+    var words = rawText ? rawText.split(/\s+/).length : 0;
+    var expectedSec = Math.max(12, Math.min(240, Math.round(words / 3.5)));
+
+    var maxScrollPct = 0;
+    var activeMs = 0;
+    var visibleSince = document.visibilityState === 'visible' ? Date.now() : null;
+    var sent = false;
+
+    function updateDepth() {
+      var doc = document.documentElement;
+      var scrollTop = window.pageYOffset || doc.scrollTop || 0;
+      var viewH = window.innerHeight || doc.clientHeight || 0;
+      var totalH = Math.max(doc.scrollHeight || 0, (root ? root.offsetHeight : 0), 1);
+      var pct = Math.min(100, Math.max(0, Math.round(((scrollTop + viewH) / totalH) * 100)));
+      if (pct > maxScrollPct) maxScrollPct = pct;
+    }
+
+    function bucketScroll(p) {
+      if (p >= 90) return 100;
+      if (p >= 70) return 75;
+      if (p >= 45) return 50;
+      if (p >= 20) return 25;
+      return 0;
+    }
+
+    function bucketSec(s) {
+      if (s >= 180) return '180s+';
+      if (s >= 90) return '90s';
+      if (s >= 45) return '45s';
+      if (s >= 20) return '20s';
+      if (s >= 10) return '10s';
+      return '5s';
+    }
+
+    function bucketRatio(sec) {
+      var r = Math.round((sec / expectedSec) * 100);
+      if (r >= 100) return 100;
+      if (r >= 75) return 75;
+      if (r >= 50) return 50;
+      if (r >= 25) return 25;
+      return 10;
+    }
+
+    function flushRead() {
+      if (sent) return;
+      if (visibleSince !== null) {
+        activeMs += Date.now() - visibleSince;
+        visibleSince = null;
+      }
+      updateDepth();
+
+      var spentSec = Math.round(activeMs / 1000);
+      if (spentSec < 5) return;
+
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        sent = true;
+        var cleanPath = (window.location.pathname || '/').replace(/\.html$/i, '').replace(/\/$/, '') || '/home';
+        var sClass = bucketScroll(maxScrollPct);
+        var tClass = bucketSec(spentSec);
+        var pClass = bucketRatio(spentSec);
+
+        window.goatcounter.count({
+          path: '/read' + cleanPath + '/s' + sClass + '-t' + tClass + '-p' + pClass,
+          title: 'read | s' + sClass + '% | t' + tClass + ' | p' + pClass + '% (' + words + 'w)',
+          event: true
+        });
+      }
+    }
+
+    window.addEventListener('scroll', updateDepth, { passive: true });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') {
+        if (visibleSince !== null) {
+          activeMs += Date.now() - visibleSince;
+          visibleSince = null;
+        }
+        flushRead();
+      } else {
+        visibleSince = Date.now();
+      }
+    });
+    window.addEventListener('pagehide', flushRead);
+    updateDepth();
+  }
+
   function init() {
     injectStyles();
+    initReadMetrics();
     injectFooterCookieLink();
 
     const currentConsent = getConsent();
@@ -469,3 +561,4 @@
     init();
   }
 })();
+

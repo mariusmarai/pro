@@ -833,6 +833,24 @@
       } catch (e) {}
     })();
   </script>
+  <style id="mm-excerpt-clamp">
+    .article-summary {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 768px) {
+      .featured-excerpt {
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -2102,6 +2120,7 @@
   </script>
 </body>
 </html>
+
 
 
 

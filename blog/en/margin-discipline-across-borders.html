@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -775,9 +775,19 @@
       </div>
     </article>
 
-    <!-- MM-CATEGORY-PAGER-START -->
-    <nav class="article-pager single" aria-label="Category article navigation"><a href="experimental-pocs-to-production-value.html" class="pager-card next"><span class="pager-dir">Next in Category →</span><span class="pager-title">From Experimental PoCs to Production Value: Operational Feasibility &amp; P&amp;L Guardrails for Enterprise AI</span></a></nav>
-    <!-- MM-CATEGORY-PAGER-END -->
+    <div class="mid-back-wrap" style="margin-top: 1.75rem;">
+      <a href="./" class="back-link" id="mid-back-link" style="margin-bottom: 0;">← Back to mariusmarAI Blog</a>
+    </div>
+
+    <section class="similar-articles-section" id="similar-articles" aria-label="Similar articles" style="display:none; margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--border);">
+      <span class="section-kicker" id="similar-kicker">Continue Reading</span>
+      <h2 id="similar-heading" style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.3rem, 2.4vw, 1.65rem); color: var(--text-primary); margin-bottom: 1.15rem;">Similar Articles</h2>
+      <div id="similar-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;"></div>
+      <div id="similar-more-wrap" style="display:none; margin-top: 1.15rem; text-align: center;">
+        <button type="button" id="similar-load-more" style="background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.58rem 1.2rem; font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.background='var(--bg-card)';this.style.color='var(--accent)'" onmouseout="this.style.background='var(--bg-secondary)';this.style.color='var(--text-primary)'">Load more</button>
+      </div>
+    </section>
+
     <section class="newsletter-section" id="newsletter-subscribe">
       <div class="newsletter-header">
         <span class="section-kicker">Direct Dispatch · Zero Noise</span>
@@ -1173,5 +1183,86 @@
       });
     })();
   </script>
+  <script id="mm-similar-runtime">
+    (function () {
+      var LABELS = {
+        en: { kicker: "Continue Reading", heading: "Similar Articles", back: "← Back to mariusmarAI Blog", more: "Load more" },
+        es: { kicker: "Seguir Leyendo", heading: "Artículos Similares", back: "← Volver al Blog de mariusmarAI", more: "Cargar más" },
+        fr: { kicker: "Continuer la Lecture", heading: "Articles Similaires", back: "← Retour au Blog mariusmarAI", more: "Charger plus" },
+        it: { kicker: "Continua a Leggere", heading: "Articoli Simili", back: "← Torna al Blog di mariusmarAI", more: "Carica altri" },
+        pt: { kicker: "Continuar a Ler", heading: "Artigos Semelhantes", back: "← Voltar ao Blog mariusmarAI", more: "Carregar mais" },
+        ro: { kicker: "Continuă Lectura", heading: "Articole Similare", back: "← Înapoi la Blogul mariusmarAI", more: "Încarcă mai multe" }
+      };
+
+      var lang = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
+      var t = LABELS[lang] || LABELS.en;
+      var midBack = document.getElementById("mid-back-link");
+      if (midBack) midBack.textContent = t.back;
+
+      var tagEl = document.querySelector(".topic-tag");
+      if (!tagEl) return;
+      var currentCat = (tagEl.textContent || "").trim();
+      var currentFile = window.location.pathname.split("/").pop();
+
+      fetch("/blog/articles-index.json")
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (list) {
+          var matches = list.filter(function (item) {
+            return item.lang === lang && item.category === currentCat && item.file !== currentFile;
+          });
+          if (!matches.length) return;
+
+          var section = document.getElementById("similar-articles");
+          var kicker = document.getElementById("similar-kicker");
+          var heading = document.getElementById("similar-heading");
+          var grid = document.getElementById("similar-grid");
+          var moreWrap = document.getElementById("similar-more-wrap");
+          var moreBtn = document.getElementById("similar-load-more");
+          if (!section || !grid) return;
+
+          if (kicker) kicker.textContent = t.kicker;
+          if (heading) heading.textContent = t.heading;
+
+          var shown = 0;
+          var STEP = 2;
+
+          function renderNextBatch() {
+            var slice = matches.slice(shown, shown + STEP);
+            slice.forEach(function (m) {
+              var card = document.createElement("a");
+              card.href = m.file;
+              card.style.cssText = "display:flex; flex-direction:column; justify-content:flex-start; gap:0.55rem; background:var(--bg-secondary); border:1px solid var(--border); border-radius:12px; padding:1.15rem 1.25rem; text-decoration:none; transition:border-color 0.2s ease, transform 0.15s ease;";
+              card.onmouseover = function () { this.style.borderColor = "var(--border-strong)"; this.style.transform = "translateY(-2px)"; };
+              card.onmouseout = function () { this.style.borderColor = "var(--border)"; this.style.transform = "none"; };
+              card.innerHTML =
+                '<span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--accent);">' + m.category + '</span>' +
+                '<span style="font-family:\'Playfair Display\', Georgia, serif; font-size:1.05rem; font-weight:700; color:var(--text-primary); line-height:1.35;">' + m.title + '</span>' +
+                '<span style="font-size:0.86rem; color:var(--text-secondary); line-height:1.55; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">' + (m.excerpt || '') + '</span>';
+              grid.appendChild(card);
+            });
+            shown += slice.length;
+
+            if (moreWrap && moreBtn) {
+              var remaining = matches.length - shown;
+              if (remaining > 0) {
+                moreBtn.textContent = t.more + " (" + remaining + ")";
+                moreWrap.style.display = "block";
+              } else {
+                moreWrap.style.display = "none";
+              }
+            }
+          }
+
+          renderNextBatch();
+          if (moreBtn) {
+            moreBtn.addEventListener("click", renderNextBatch);
+          }
+
+          section.style.display = "block";
+        })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>
+

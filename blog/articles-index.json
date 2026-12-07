@@ -81,14 +81,6 @@
     },
     {
         "lang":  "en",
-        "file":  "index.html",
-        "url":  "/blog/en/index.html",
-        "category":  "Market Trends \u0026 Pulse",
-        "title":  "mariusmarAI Blog",
-        "excerpt":  ""
-    },
-    {
-        "lang":  "en",
         "file":  "industrial-ai-compute-energy-bottlenecks.html",
         "url":  "/blog/en/industrial-ai-compute-energy-bottlenecks.html",
         "category":  "Market Trends \u0026 Pulse",
@@ -213,14 +205,6 @@
         "url":  "/blog/es/hybrid-operational-architecture.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Arquitectura Operativa Híbrida: Por Qué los Motores Deterministas Siguen Sosteniendo la IA Empresarial",
-        "excerpt":  ""
-    },
-    {
-        "lang":  "es",
-        "file":  "index.html",
-        "url":  "/blog/es/index.html",
-        "category":  "Market Trends \u0026 Pulse",
-        "title":  "mariusmarAI Blog",
         "excerpt":  ""
     },
     {
@@ -353,14 +337,6 @@
     },
     {
         "lang":  "fr",
-        "file":  "index.html",
-        "url":  "/blog/fr/index.html",
-        "category":  "Market Trends \u0026 Pulse",
-        "title":  "mariusmarAI Blog",
-        "excerpt":  ""
-    },
-    {
-        "lang":  "fr",
         "file":  "industrial-ai-compute-energy-bottlenecks.html",
         "url":  "/blog/fr/industrial-ai-compute-energy-bottlenecks.html",
         "category":  "Market Trends \u0026 Pulse",
@@ -485,14 +461,6 @@
         "url":  "/blog/it/hybrid-operational-architecture.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Architettura Operativa Ibrida: Perché i Motori Deterministici Ancorano l\u0027IA Aziendale",
-        "excerpt":  ""
-    },
-    {
-        "lang":  "it",
-        "file":  "index.html",
-        "url":  "/blog/it/index.html",
-        "category":  "Market Trends \u0026 Pulse",
-        "title":  "mariusmarAI Blog",
         "excerpt":  ""
     },
     {
@@ -625,14 +593,6 @@
     },
     {
         "lang":  "pt",
-        "file":  "index.html",
-        "url":  "/blog/pt/index.html",
-        "category":  "Career, Remote \u0026 Hybrid Skills",
-        "title":  "mariusmarAI Blog",
-        "excerpt":  ""
-    },
-    {
-        "lang":  "pt",
         "file":  "industrial-ai-compute-energy-bottlenecks.html",
         "url":  "/blog/pt/industrial-ai-compute-energy-bottlenecks.html",
         "category":  "Market Trends \u0026 Pulse",
@@ -757,14 +717,6 @@
         "url":  "/blog/ro/hybrid-operational-architecture.html",
         "category":  "AI, Automation \u0026 Ops",
         "title":  "Arhitectură Operațională Hibridă: De Ce Motoarele Deterministe Ancorează Încă AI-ul de Enterprise",
-        "excerpt":  ""
-    },
-    {
-        "lang":  "ro",
-        "file":  "index.html",
-        "url":  "/blog/ro/index.html",
-        "category":  "Career, Remote \u0026 Hybrid Skills",
-        "title":  "mariusmarAI Blog",
         "excerpt":  ""
     },
     {

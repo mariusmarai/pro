@@ -18,7 +18,8 @@ function decodeHtmlEntities(str) {
 }
 
 function extractFullCleanHtmlText(relPath) {
-  const fullPath = path.join(repoRoot, relPath);
+  const normalizedRel = relPath.replace(/^\/+/, '');
+  const fullPath = path.join(repoRoot, normalizedRel);
   if (!fs.existsSync(fullPath)) return '';
   let html = fs.readFileSync(fullPath, 'utf8');
   html = html.replace(/<script[\s\S]*?<\/script>/gi, ' ');
@@ -51,13 +52,28 @@ for (const page of rootPages) {
 const articlesPath = path.join(repoRoot, 'blog', 'articles-index.json');
 const articlesRaw = fs.readFileSync(articlesPath, 'utf8').replace(/^\uFEFF/, '');
 const articles = JSON.parse(articlesRaw);
-lines.push('', `# PUBLISHED BLOG ARTICLES INDEX (ALL 6 LANGUAGES - ${articles.length} ENTRIES)`);
+
+lines.push('', `# PUBLISHED BLOG ARTICLES - FULL CONTENT (ALL 6 LANGUAGES - ${articles.length} ARTICLES)`);
+let fullArticlesCount = 0;
+
 for (const art of articles) {
-  lines.push(`- [${String(art.lang).toUpperCase()}] [${art.category}] ${art.title} -> https://mariusmarai.com${art.url} | Summary: ${art.excerpt}`);
+  const fullBody = extractFullCleanHtmlText(art.url);
+  if (fullBody) {
+    fullArticlesCount++;
+    lines.push(
+      '',
+      `## ARTICLE [${String(art.lang).toUpperCase()}] [${art.category}] ${art.title} | URL: https://mariusmarai.com${art.url}`,
+      fullBody
+    );
+  } else {
+    lines.push(
+      `- [${String(art.lang).toUpperCase()}] [${art.category}] ${art.title} -> https://mariusmarai.com${art.url} | Summary: ${art.excerpt}`
+    );
+  }
 }
 
 const rawKb = lines.join('\n') + '\n';
 const escapedKb = rawKb.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
 const outPath = path.join(__dirname, 'src', 'knowledge.js');
 fs.writeFileSync(outPath, `export const KNOWLEDGE_BASE = \`${escapedKb}\`;\n`, 'utf8');
-console.log(`OK: knowledge.js generated (${rootPages.length} root pages + ${articles.length} articles).`);
+console.log(`OK: knowledge.js generated (${rootPages.length} root pages + ${fullArticlesCount}/${articles.length} full articles, ${(rawKb.length / 1024).toFixed(1)} KB).`);

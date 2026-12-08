@@ -15,7 +15,7 @@
       topLabel: 'Back to top',
       aiLabel: 'Open AI Assistant',
       welcome: 'Hello. I can help you explore Marius Marai’s executive track record, AI & operational frameworks, or published articles. What would you like to know?',
-      error: 'Connection issue. Please try again or reach out via the <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">Contact page</a>.',
+      error: 'Connection issue. Please try again or reach out via the __MM_CONTACT_LINK__Contact page__END_MM_CONTACT_LINK__.',
       prompts: [
         'Executive track record & KPIs',
         'AI & automation governance',
@@ -45,7 +45,7 @@
       topLabel: 'Haut de page',
       aiLabel: 'Ouvrir l’assistant IA',
       welcome: 'Bonjour. Je peux vous renseigner sur le parcours exécutif de Marius Marai, ses cadres IA et opérationnels ou ses articles. Comment puis-je vous aider ?',
-      error: 'Erreur de connexion. Veuillez réessayer ou passer par la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">page Contact</a>.',
+      error: 'Erreur de connexion. Veuillez réessayer ou passer par la __MM_CONTACT_LINK__page Contact__END_MM_CONTACT_LINK__.',
       prompts: [
         'Parcours exécutif & KPI',
         'Gouvernance IA & opérations',
@@ -60,7 +60,7 @@
       topLabel: 'Volver arriba',
       aiLabel: 'Abrir asistente IA',
       welcome: 'Hola. Puedo ayudarte a explorar la trayectoria ejecutiva de Marius Marai, sus marcos de IA y operaciones o sus artículos publicados. ¿Qué te gustaría saber?',
-      error: 'Error de conexión. Inténtalo de nuevo o usa la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">página de Contacto</a>.',
+      error: 'Error de conexión. Inténtalo de nuevo o usa la __MM_CONTACT_LINK__página de Contacto__END_MM_CONTACT_LINK__.',
       prompts: [
         'Trayectoria ejecutiva y KPI',
         'Gobernanza de IA y automatización',
@@ -75,7 +75,7 @@
       topLabel: 'Torna su',
       aiLabel: 'Apri assistente IA',
       welcome: 'Ciao. Posso aiutarti a esplorare il profilo esecutivo di Marius Marai, i framework di IA e operations o gli articoli pubblicati. Cosa vorresti sapere?',
-      error: 'Errore di connessione. Riprova o usa la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">pagina Contatti</a>.',
+      error: 'Errore di connessione. Riprova o usa la __MM_CONTACT_LINK__pagina Contatti__END_MM_CONTACT_LINK__.',
       prompts: [
         'Esperienza esecutiva e KPI',
         'Governance IA e automazione',
@@ -90,7 +90,7 @@
       topLabel: 'Voltar ao topo',
       aiLabel: 'Abrir assistente IA',
       welcome: 'Olá. Posso ajudar a explorar o percurso executivo de Marius Marai, as arquiteturas de IA e operações ou os artigos publicados. O que gostaria de saber?',
-      error: 'Erro de ligação. Tente novamente ou utilize a <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">página de Contacto</a>.',
+      error: 'Erro de ligação. Tente novamente ou utilize a __MM_CONTACT_LINK__página de Contacto__END_MM_CONTACT_LINK__.',
       prompts: [
         'Percurso executivo e KPIs',
         'Governança de IA e automação',
@@ -324,12 +324,17 @@
           max-height: calc(100vh - 10rem) !important;
         }
       }
+      .mm-ai-typing { display: inline-flex; align-items: center; gap: 5px; padding: 4px 2px; min-height: 18px; }
+      .mm-ai-typing span { width: 7px; height: 7px; border-radius: 50%; background: #F59E0B; opacity: 0.35; animation: mmAiBounce 1.2s infinite ease-in-out; display: inline-block; }
+      .mm-ai-typing span:nth-child(2) { animation-delay: 0.2s; }
+      .mm-ai-typing span:nth-child(3) { animation-delay: 0.4s; }
+      @keyframes mmAiBounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.35; } 40% { transform: translateY(-4px); opacity: 1; } }
     `;
     document.head.appendChild(style);
   }
 
   function formatBotText(text) {
-    let html = text
+    let html = String(text || '').replace(/<a\s+href="\/contact\.html"[^>]*>([^<]+)<\/a>/gi, '__MM_CONTACT_LINK__$1__END_MM_CONTACT_LINK__')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;');
@@ -345,7 +350,7 @@
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\n/g, '<br>');
 
-    return html;
+    return html.replace(/__MM_CONTACT_LINK__(.*?)__END_MM_CONTACT_LINK__/g, '<a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">$1</a>');
   }
 
   function buildUI() {
@@ -439,6 +444,20 @@
     box.scrollTop = box.scrollHeight;
   }
 
+  async function fetchWithRetry(url, options) {
+    try {
+      const r = await fetch(url, options);
+      if (!r.ok && [502, 503, 504].includes(r.status)) {
+        await new Promise(res => setTimeout(res, 800));
+        return await fetch(url, options);
+      }
+      return r;
+    } catch (e) {
+      await new Promise(res => setTimeout(res, 800));
+      return await fetch(url, options);
+    }
+  }
+
   async function sendMessage(text) {
     if (!hasFullConsent() || isBusy) return;
     isBusy = true;
@@ -460,7 +479,7 @@
     }
 
     try {
-      const res = await fetch(WORKER_URL, {
+      const res = await fetchWithRetry(WORKER_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

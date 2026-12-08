@@ -101,7 +101,7 @@
 
   let chatHistory = [];
   let isOpen = false;
-  let isBusy = false;
+  let document.getElementById('mm-ai-typing-bubble')?.remove(); isBusy = false;
 
   function getLang() {
     const htmlLang = (document.documentElement.lang || '').toLowerCase().slice(0, 2);
@@ -448,6 +448,17 @@
     appendMessage('user', text);
     renderQuickPrompts();
 
+        const msgBox = document.getElementById('mm-ai-messages');
+    const typingEl = document.createElement('div');
+    typingEl.id = 'mm-ai-typing-bubble';
+    typingEl.className = 'mm-ai-msg bot';
+    typingEl.setAttribute('aria-label', 'Thinking...');
+    typingEl.innerHTML = '<div class="mm-ai-typing"><span></span><span></span><span></span></div>';
+    if (msgBox) {
+      msgBox.appendChild(typingEl);
+      msgBox.scrollTop = msgBox.scrollHeight;
+    }
+
     try {
       const res = await fetch(WORKER_URL, {
         method: 'POST',
@@ -464,11 +475,11 @@
       }
       chatHistory.push({ role: 'user', text });
       chatHistory.push({ role: 'model', text: data.reply });
-      appendMessage('bot', data.reply);
+      document.getElementById('mm-ai-typing-bubble')?.remove(); appendMessage('bot', data.reply);
     } catch (e) {
-      appendMessage('bot', i18n[getLang()].error);
+      document.getElementById('mm-ai-typing-bubble')?.remove(); appendMessage('bot', i18n[getLang()].error);
     } finally {
-      isBusy = false;
+      document.getElementById('mm-ai-typing-bubble')?.remove(); isBusy = false;
       if (sendBtn) sendBtn.disabled = false;
       renderQuickPrompts();
     }
@@ -498,7 +509,7 @@
 
       const box = document.getElementById('mm-ai-messages');
       if (box && box.children.length === 0) {
-        appendMessage('bot', dict.welcome);
+        document.getElementById('mm-ai-typing-bubble')?.remove(); appendMessage('bot', dict.welcome);
       }
       renderQuickPrompts();
     } else {

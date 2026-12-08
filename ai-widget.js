@@ -15,7 +15,7 @@
       topLabel: 'Back to top',
       aiLabel: 'Open AI Assistant',
       welcome: 'Hello. I can help you explore Marius Marai’s executive track record, AI & operational frameworks, or published articles. What would you like to know?',
-      error: 'Connection issue. Please try again or reach out via the Contact page.',
+      error: 'Connection issue. Please try again or reach out via the <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">Contact page</a>.',
       prompts: [
         'Executive track record & KPIs',
         'AI & automation governance',
@@ -45,7 +45,7 @@
       topLabel: 'Haut de page',
       aiLabel: 'Ouvrir l’assistant IA',
       welcome: 'Bonjour. Je peux vous renseigner sur le parcours exécutif de Marius Marai, ses cadres IA et opérationnels ou ses articles. Comment puis-je vous aider ?',
-      error: 'Erreur de connexion. Veuillez réessayer ou passer par la page Contact.',
+      error: 'Erreur de connexion. Veuillez réessayer ou passer par la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">page Contact</a>.',
       prompts: [
         'Parcours exécutif & KPI',
         'Gouvernance IA & opérations',
@@ -60,7 +60,7 @@
       topLabel: 'Volver arriba',
       aiLabel: 'Abrir asistente IA',
       welcome: 'Hola. Puedo ayudarte a explorar la trayectoria ejecutiva de Marius Marai, sus marcos de IA y operaciones o sus artículos publicados. ¿Qué te gustaría saber?',
-      error: 'Error de conexión. Inténtalo de nuevo o usa la página de Contacto.',
+      error: 'Error de conexión. Inténtalo de nuevo o usa la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">página de Contacto</a>.',
       prompts: [
         'Trayectoria ejecutiva y KPI',
         'Gobernanza de IA y automatización',
@@ -75,7 +75,7 @@
       topLabel: 'Torna su',
       aiLabel: 'Apri assistente IA',
       welcome: 'Ciao. Posso aiutarti a esplorare il profilo esecutivo di Marius Marai, i framework di IA e operations o gli articoli pubblicati. Cosa vorresti sapere?',
-      error: 'Errore di connessione. Riprova o usa la pagina Contatti.',
+      error: 'Errore di connessione. Riprova o usa la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">pagina Contatti</a>.',
       prompts: [
         'Esperienza esecutiva e KPI',
         'Governance IA e automazione',
@@ -90,7 +90,7 @@
       topLabel: 'Voltar ao topo',
       aiLabel: 'Abrir assistente IA',
       welcome: 'Olá. Posso ajudar a explorar o percurso executivo de Marius Marai, as arquiteturas de IA e operações ou os artigos publicados. O que gostaria de saber?',
-      error: 'Erro de ligação. Tente novamente ou utilize a página de Contacto.',
+      error: 'Erro de ligação. Tente novamente ou utilize a <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">página de Contacto</a>.',
       prompts: [
         'Percurso executivo e KPIs',
         'Governança de IA e automação',

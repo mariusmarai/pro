@@ -16,6 +16,7 @@
       aiLabel: 'Open AI Assistant',
       welcome: 'Hello. I can help you explore Marius Marai’s executive track record, AI & operational frameworks, or published articles. What would you like to know?',
       error: 'Connection issue. Please try again or reach out via the <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">Contact page</a>.',
+      abusiveUse: 'Sorry, your message exceeds the allowed length for this assistant. For detailed inquiries or any further questions, please use the <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">Contact page</a>.',
       prompts: [
         'Executive track record & KPIs',
         'AI & automation governance',
@@ -30,7 +31,8 @@
       topLabel: 'Înapoi sus',
       aiLabel: 'Deschide Asistentul AI',
       welcome: 'Salut. Te pot ajuta cu detalii despre experiența executivă a lui Marius Marai, arhitecturile AI & Operațiuni sau articolele publicate. Ce te interesează?',
-      error: 'Eroare de conexiune. Încearcă din nou sau folosește pagina Contact.',
+      error: 'Eroare de conexiune. Încearcă din nou sau folosește <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">pagina Contact</a>.',
+      abusiveUse: 'Ne pare rău, mesajul depășește limita admisă pentru acest asistent. Pentru solicitări detaliate sau orice altă întrebare, te rugăm să folosești <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">pagina Contact</a>.',
       prompts: [
         'Rezultate executive & KPI',
         'Guvernanță AI & automatizare',
@@ -46,6 +48,7 @@
       aiLabel: 'Ouvrir l’assistant IA',
       welcome: 'Bonjour. Je peux vous renseigner sur le parcours exécutif de Marius Marai, ses cadres IA et opérationnels ou ses articles. Comment puis-je vous aider ?',
       error: 'Erreur de connexion. Veuillez réessayer ou passer par la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">page Contact</a>.',
+      abusiveUse: 'Désolé, votre message dépasse la limite autorisée pour cet assistant. Pour toute demande détaillée ou question, veuillez utiliser la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">page Contact</a>.',
       prompts: [
         'Parcours exécutif & KPI',
         'Gouvernance IA & opérations',
@@ -61,6 +64,7 @@
       aiLabel: 'Abrir asistente IA',
       welcome: 'Hola. Puedo ayudarte a explorar la trayectoria ejecutiva de Marius Marai, sus marcos de IA y operaciones o sus artículos publicados. ¿Qué te gustaría saber?',
       error: 'Error de conexión. Inténtalo de nuevo o usa la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">página de Contacto</a>.',
+      abusiveUse: 'Lo sentimos, tu mensaje supera el límite permitido para este asistente. Para consultas detalladas o cualquier pregunta, utiliza la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">página de Contacto</a>.',
       prompts: [
         'Trayectoria ejecutiva y KPI',
         'Gobernanza de IA y automatización',
@@ -76,6 +80,7 @@
       aiLabel: 'Apri assistente IA',
       welcome: 'Ciao. Posso aiutarti a esplorare il profilo esecutivo di Marius Marai, i framework di IA e operations o gli articoli pubblicati. Cosa vorresti sapere?',
       error: 'Errore di connessione. Riprova o usa la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">pagina Contatti</a>.',
+      abusiveUse: 'Siamo spiacenti, il messaggio supera il limite consentito per questo assistente. Per richieste dettagliate o qualsiasi domanda, utilizza la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">pagina Contatti</a>.',
       prompts: [
         'Esperienza esecutiva e KPI',
         'Governance IA e automazione',
@@ -91,6 +96,7 @@
       aiLabel: 'Abrir assistente IA',
       welcome: 'Olá. Posso ajudar a explorar o percurso executivo de Marius Marai, as arquiteturas de IA e operações ou os artigos publicados. O que gostaria de saber?',
       error: 'Erro de ligação. Tente novamente ou utilize a <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">página de Contacto</a>.',
+      abusiveUse: 'Lamentamos, mas a sua mensagem excede o limite permitido para este assistente. Para pedidos detalhados ou qualquer questão, utilize a <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">página de Contacto</a>.',
       prompts: [
         'Percurso executivo e KPIs',
         'Governança de IA e automação',
@@ -102,6 +108,9 @@
   let chatHistory = [];
   let isOpen = false;
   let isBusy = false;
+  let isLocked = false;
+  const MAX_PROMPT_CHARS = 450;
+  const MAX_SESSION_TURNS = 12;
 
   function getLang() {
     const htmlLang = (document.documentElement.lang || '').toLowerCase().slice(0, 2);
@@ -453,8 +462,31 @@
     }
   }
 
+  function lockWidgetForAbuse() {
+    isLocked = true;
+    const inputEl = document.getElementById('mm-ai-input');
+    const sendEl = document.getElementById('mm-ai-send-btn');
+    const promptsEl = document.getElementById('mm-ai-prompts');
+    if (inputEl) {
+      inputEl.disabled = true;
+      inputEl.placeholder = '—';
+    }
+    if (sendEl) {
+      sendEl.disabled = true;
+      sendEl.style.opacity = '0.45';
+      sendEl.style.cursor = 'not-allowed';
+    }
+    if (promptsEl) promptsEl.innerHTML = '';
+    appendMessage('bot', i18n[getLang()].abusiveUse);
+  }
+
   async function sendMessage(text) {
-    if (!hasFullConsent() || isBusy) return;
+    if (!hasFullConsent() || isBusy || isLocked) return;
+    const userTurnCount = chatHistory.filter(m => m.role === 'user').length;
+    if (text.length > MAX_PROMPT_CHARS || userTurnCount >= MAX_SESSION_TURNS) {
+      lockWidgetForAbuse();
+      return;
+    }
     isBusy = true;
     const sendBtn = document.getElementById('mm-ai-send-btn');
     if (sendBtn) sendBtn.disabled = true;
@@ -494,7 +526,7 @@
       document.getElementById('mm-ai-typing-bubble')?.remove(); appendMessage('bot', i18n[getLang()].error);
     } finally {
       document.getElementById('mm-ai-typing-bubble')?.remove(); isBusy = false;
-      if (sendBtn) sendBtn.disabled = false;
+      if (sendBtn && !isLocked) sendBtn.disabled = false;
       renderQuickPrompts();
     }
   }

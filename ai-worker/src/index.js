@@ -107,8 +107,32 @@ export default {
 
     try {
       const body = await request.json();
-      const message = String(body.message || '').trim().slice(0, 1500);
+      const rawMessage = String(body.message || '').trim();
       const lang = String(body.lang || 'en').trim().slice(0, 5);
+      const MAX_USER_CHARS = 450;
+
+      if (rawMessage.length > MAX_USER_CHARS) {
+        const abuseReplies = {
+          en: 'Sorry, your message exceeds the allowed length for this assistant. For detailed inquiries or any further questions, please use https://mariusmarai.com/contact.html.',
+          ro: 'Ne pare rău, mesajul depășește limita admisă pentru acest asistent. Pentru solicitări detaliate sau orice altă întrebare, te rugăm să folosești https://mariusmarai.com/contact.html.',
+          fr: 'Désolé, votre message dépasse la limite autorisée pour cet assistant. Pour toute demande détaillée ou question, veuillez utiliser https://mariusmarai.com/contact.html.',
+          es: 'Lo sentimos, tu mensaje supera el límite permitido para este asistente. Para consultas detalladas o cualquier pregunta, utiliza https://mariusmarai.com/contact.html.',
+          it: 'Siamo spiacenti, il messaggio supera il limite consentito per questo assistente. Per richieste dettagliate o qualsiasi domanda, utilizza https://mariusmarai.com/contact.html.',
+          pt: 'Lamentamos, mas a sua mensagem excede o limite permitido para este assistente. Para pedidos detalhados ou qualquer questão, utilize https://mariusmarai.com/contact.html.'
+        };
+        const abuseReply = abuseReplies[lang] || abuseReplies.en;
+        await logAnonymizedInteraction(env, {
+          lang,
+          question: `[ABUSE-LENGTH:${rawMessage.length}] ` + rawMessage.slice(0, 300),
+          reply: abuseReply
+        });
+        return new Response(JSON.stringify({ reply: abuseReply }), {
+          status: 200,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        });
+      }
+
+      const message = rawMessage.slice(0, MAX_USER_CHARS);
       const history = Array.isArray(body.history) ? body.history.slice(-8) : [];
 
       if (!message) {

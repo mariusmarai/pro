@@ -499,7 +499,7 @@
     typingEl.id = 'mm-ai-typing-bubble';
     typingEl.className = 'mm-ai-msg bot';
     typingEl.setAttribute('aria-label', 'Thinking...');
-    typingEl.innerHTML = '<div class="mm-ai-typing"><span></span><span></span><span></span></div>';
+    typingEl.innerHTML = '<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 2px;min-height:18px;"><span style="width:7px;height:7px;border-radius:50%;background:#F59E0B;display:inline-block;animation:mmAiBounce 1.2s infinite ease-in-out;"></span><span style="width:7px;height:7px;border-radius:50%;background:#F59E0B;display:inline-block;animation:mmAiBounce 1.2s 0.2s infinite ease-in-out;"></span><span style="width:7px;height:7px;border-radius:50%;background:#F59E0B;display:inline-block;animation:mmAiBounce 1.2s 0.4s infinite ease-in-out;"></span></div>';
     if (msgBox) {
       msgBox.appendChild(typingEl);
       msgBox.scrollTop = msgBox.scrollHeight;
@@ -575,6 +575,12 @@
   window.__mmSyncAiWidget = syncWidgetState;
 
   injectStyles();
+  if (!document.getElementById('mm-ai-typing-keyframes')) {
+    const kf = document.createElement('style');
+    kf.id = 'mm-ai-typing-keyframes';
+    kf.textContent = '@keyframes mmAiBounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.35; } 40% { transform: translateY(-4px); opacity: 1; } }';
+    document.head.appendChild(kf);
+  }
   buildUI();
 
   const langObserver = new MutationObserver(() => syncWidgetState());

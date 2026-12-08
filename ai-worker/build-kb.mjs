@@ -33,6 +33,10 @@ function extractFullCleanHtmlText(relPath) {
 const lines = [
   '# OFFICIAL WEBSITE SOURCE OF TRUTH (mariusmarai.com)',
   '- Official Links: Home (https://mariusmarai.com/), CV (https://mariusmarai.com/cv.html), Projects (https://mariusmarai.com/projects.html), Interactive Play (https://mariusmarai.com/interactive-play.html), Contact (https://mariusmarai.com/contact.html), Privacy Policy (https://mariusmarai.com/privacy.html), LinkedIn (https://www.linkedin.com/in/mariusmarai/).',
+  '',
+  '# VERIFIED CAREER TIMELINE & EXACT TENURES (STRICT ATTRIBUTION)',
+  '- Oracle (Inside Sales Representative): 2007–2013 (6 years). Never confuse this with the broader 2005–2014 early career summary span.',
+  '- For all other roles (Amazon, Veeam, Schneider Electric, Embassy of Portugal, etc.), strictly use the exact dates and metrics stated in the CV page content below.',
   '- AI Automation Architecture Summary (Sanitized): Marius designed and governed 36 AI-driven automation tools across 39+ global customer service sites (41,000-48,000+ employees) and 6,000+ leaders using a hybrid deterministic + AI human-in-the-loop model (separating deterministic rules/spreadsheets/VBA/APIs from AI classification and synthesis), achieving a 483x productivity multiplier and saving 286,000+ hours annually.'
 ];
 

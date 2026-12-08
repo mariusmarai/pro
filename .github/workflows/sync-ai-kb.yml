@@ -15,6 +15,7 @@ on:
       - 'ai-worker/src/index.js'
       - 'ai-worker/build-kb.mjs'
       - 'ai-worker/wrangler.toml'
+      - 'ai-worker/package.json'
       - '.github/workflows/sync-ai-kb.yml'
   workflow_dispatch:
 
@@ -35,7 +36,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
+
+      - name: Install Wrangler CLI
+        run: npm install --no-package-lock
 
       - name: Build knowledge.js from HTML pages and articles-index.json
         run: node build-kb.mjs

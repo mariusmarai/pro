@@ -499,7 +499,7 @@
     typingEl.id = 'mm-ai-typing-bubble';
     typingEl.className = 'mm-ai-msg bot';
     typingEl.setAttribute('aria-label', 'Thinking...');
-    typingEl.innerHTML = '<div style="color:#F59E0B;font-size:1.2rem;font-weight:700;letter-spacing:4px;line-height:1;padding:2px 0;animation:mmAiBounce 1.1s infinite ease-in-out;">• • •</div>';
+    typingEl.innerHTML = '<div style="display:inline-flex;align-items:center;gap:6px;color:#F59E0B;font-size:1.25rem;font-weight:700;line-height:1;padding:2px 0;"><span style="display:inline-block;animation:mmAiBounce 1.2s 0s infinite ease-in-out;">•</span><span style="display:inline-block;animation:mmAiBounce 1.2s 0.2s infinite ease-in-out;">•</span><span style="display:inline-block;animation:mmAiBounce 1.2s 0.4s infinite ease-in-out;">•</span></div>';
     if (msgBox) {
       msgBox.appendChild(typingEl);
       msgBox.scrollTop = msgBox.scrollHeight;
@@ -578,7 +578,7 @@
   if (!document.getElementById('mm-ai-typing-keyframes')) {
     const kf = document.createElement('style');
     kf.id = 'mm-ai-typing-keyframes';
-    kf.textContent = '@keyframes mmAiBounce { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }';
+    kf.textContent = '@keyframes mmAiBounce { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }';
     document.head.appendChild(kf);
   }
   buildUI();

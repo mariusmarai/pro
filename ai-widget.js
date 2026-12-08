@@ -101,7 +101,7 @@
 
   let chatHistory = [];
   let isOpen = false;
-  let document.getElementById('mm-ai-typing-bubble')?.remove(); document.getElementById('mm-ai-typing-bubble')?.remove(); isBusy = false;
+  let isBusy = false;
 
   function getLang() {
     const htmlLang = (document.documentElement.lang || '').toLowerCase().slice(0, 2);
@@ -489,11 +489,11 @@
       }
       chatHistory.push({ role: 'user', text });
       chatHistory.push({ role: 'model', text: data.reply });
-      document.getElementById('mm-ai-typing-bubble')?.remove(); document.getElementById('mm-ai-typing-bubble')?.remove(); appendMessage('bot', data.reply);
+      document.getElementById('mm-ai-typing-bubble')?.remove(); appendMessage('bot', data.reply);
     } catch (e) {
-      document.getElementById('mm-ai-typing-bubble')?.remove(); document.getElementById('mm-ai-typing-bubble')?.remove(); appendMessage('bot', i18n[getLang()].error);
+      document.getElementById('mm-ai-typing-bubble')?.remove(); appendMessage('bot', i18n[getLang()].error);
     } finally {
-      document.getElementById('mm-ai-typing-bubble')?.remove(); document.getElementById('mm-ai-typing-bubble')?.remove(); isBusy = false;
+      document.getElementById('mm-ai-typing-bubble')?.remove(); isBusy = false;
       if (sendBtn) sendBtn.disabled = false;
       renderQuickPrompts();
     }
@@ -523,7 +523,7 @@
 
       const box = document.getElementById('mm-ai-messages');
       if (box && box.children.length === 0) {
-        document.getElementById('mm-ai-typing-bubble')?.remove(); document.getElementById('mm-ai-typing-bubble')?.remove(); appendMessage('bot', dict.welcome);
+        document.getElementById('mm-ai-typing-bubble')?.remove(); appendMessage('bot', dict.welcome);
       }
       renderQuickPrompts();
     } else {

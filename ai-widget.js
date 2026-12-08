@@ -512,7 +512,7 @@
       fab.classList.add('mm-mode-top');
       fab.setAttribute('aria-label', dict.topLabel);
       fab.setAttribute('title', dict.topLabel);
-      fab.textContent = '↑';
+      fab.innerHTML = '<span style="font-size:1.15rem;font-weight:700;line-height:1;">&#8593;</span>';
       updateScrollVisibility();
     }
   }

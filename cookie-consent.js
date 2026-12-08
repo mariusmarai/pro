@@ -418,7 +418,7 @@
     const s = document.createElement('script');
     s.id = 'mm-ai-widget-script';
     s.defer = true;
-    s.src = window.location.pathname.includes('/blog/') ? '../../ai-widget.js' : 'ai-widget.js';
+    s.src = (window.location.pathname.includes('/blog/') ? '../../ai-widget.js' : 'ai-widget.js') + '?v=20261208';
     document.body.appendChild(s);
   }
   function applyConsentDecision(choice) {
@@ -436,6 +436,7 @@
     } else {
       disableMailerLite();
       renderMailerLiteFallbacks();
+      loadAiWidget();
     }
   }
 
@@ -543,7 +544,6 @@
     const currentConsent = getConsent();
     if (currentConsent === 'all') {
       loadMailerLite();
-      loadAiWidget();
       renderBanner(false);
     } else if (currentConsent === 'essentials') {
       disableMailerLite();

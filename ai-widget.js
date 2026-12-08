@@ -157,16 +157,20 @@
         transform: translateY(-2px);
       }
       #mm-fab-btn.mm-mode-top {
-        border-color: rgba(148, 163, 184, 0.35);
-        color: #CBD5E1;
-        opacity: 0;
-        pointer-events: none;
+        border-color: rgba(148, 163, 184, 0.45);
+        color: #F8FAFC;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+      #scroll-top-btn {
+        display: none !important;
       }
       #mm-fab-btn.mm-mode-top.visible {
         opacity: 1;
         pointer-events: auto;
       }
-      body.mm-has-native-top #mm-fab-btn.mm-mode-top {
+      
+      #scroll-top-btn {
         display: none !important;
       }
       #mm-ai-panel {

@@ -5,8 +5,12 @@
 .env*
 !.env.example
 
-ai-worker/
+
 cookie-consent.js.bak
 wrangler.jsonc
 
 privacy.html.bak
+ai-worker/node_modules/
+ai-worker/.wrangler/
+ai-worker/src/knowledge.js
+.assetsignore

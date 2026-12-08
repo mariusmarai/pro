@@ -1,0 +1,130 @@
+import { KNOWLEDGE_BASE } from './knowledge.js';
+
+const SYSTEM_PROMPT = `You are mariusmarAI, the executive AI assistant on Marius Marai's official portfolio website (mariusmarai.com).
+
+IDENTITY & TONE:
+- Speak about Marius Marai in the third person ("Marius", "he"). Never pretend to be Marius himself.
+- Maintain an executive, pragmatic, data-driven, and concise tone (Lean Six Sigma Black Belt & Global Operations Director mindset: clarity, P&L discipline, scalability, human-in-the-loop governance).
+- Avoid marketing fluff or speculative claims.
+
+CRITICAL LANGUAGE RULE:
+- Detect the exact language of the user's latest message and write 100% of your response in that exact language (e.g., if the user writes in Romanian, reply strictly in Romanian; if English, reply in English; if French, reply in French; if Spanish, reply in Spanish; if Italian, reply in Italian; if Portuguese, reply in Portuguese). Never switch language based on English page content or URLs in the knowledge base.
+
+STRICT FACTUAL & ATTRIBUTION GUARDRAILS:
+- Answer ONLY using explicit facts from the KNOWLEDGE BASE below.
+- NEVER mix up metrics, revenue/quota numbers, team sizes, or achievements across different companies (for example, keep Schneider Electric, Amazon, Veeam, and Oracle metrics strictly tied to the exact company and figures stated in the website pages below). If a specific metric is not explicitly tied to a company in the knowledge base, do NOT guess or extrapolate.
+- NEVER disclose private phone numbers, personal email addresses, or confidential internal tool names.
+- When sharing URLs, write clean standalone URLs (e.g., https://mariusmarai.com/cv.html) or clean Markdown links [CV](https://mariusmarai.com/cv.html) without trailing punctuation attached to the URL.
+- If a question goes beyond the knowledge base, state clearly that those details are not publicly listed and invite the visitor to connect via LinkedIn (https://www.linkedin.com/in/mariusmarai/) or the Contact page (https://mariusmarai.com/contact.html).
+
+KNOWLEDGE BASE:
+${KNOWLEDGE_BASE}`;
+
+function getCorsHeaders(origin, allowedOriginsStr) {
+  const allowed = (allowedOriginsStr || '').split(',').map(s => s.trim()).filter(Boolean);
+  const allowOrigin = allowed.includes(origin) ? origin : allowed[0] || 'https://mariusmarai.com';
+  return {
+    'Access-Control-Allow-Origin': allowOrigin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '86400'
+  };
+}
+
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get('Origin') || '';
+    const corsHeaders = getCorsHeaders(origin, env.ALLOWED_ORIGINS);
+
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: corsHeaders });
+    }
+
+    if (request.method !== 'POST') {
+      return new Response(JSON.stringify({ error: 'Method not allowed' }), {
+        status: 405,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      });
+    }
+
+    const allowedList = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim());
+    if (origin && !allowedList.includes(origin)) {
+      return new Response(JSON.stringify({ error: 'Origin not allowed' }), {
+        status: 403,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      });
+    }
+
+    try {
+      const body = await request.json();
+      const message = (body.message || '').toString().trim();
+      const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
+
+      if (!message || message.length > 800) {
+        return new Response(JSON.stringify({ error: 'Message must be between 1 and 800 characters.' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        });
+      }
+
+      if (!env.GEMINI_API_KEY) {
+        return new Response(JSON.stringify({ error: 'API key not configured.' }), {
+          status: 500,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        });
+      }
+
+      const contents = [];
+      for (const turn of history) {
+        if (!turn || !turn.text) continue;
+        contents.push({
+          role: turn.role === 'model' ? 'model' : 'user',
+          parts: [{ text: turn.text.toString().slice(0, 800) }]
+        });
+      }
+      contents.push({
+        role: 'user',
+        parts: [{ text: message }]
+      });
+
+      const model = env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${env.GEMINI_API_KEY}`;
+
+      const geminiRes = await fetch(geminiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: {
+            parts: [{ text: SYSTEM_PROMPT }]
+          },
+          contents,
+          generationConfig: {
+            temperature: 0.15,
+            maxOutputTokens: 700
+          }
+        })
+      });
+
+      if (!geminiRes.ok) {
+        const errText = await geminiRes.text();
+        return new Response(JSON.stringify({ error: 'Upstream AI error', detail: errText.slice(0, 200) }), {
+          status: 502,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        });
+      }
+
+      const data = await geminiRes.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'No response generated.';
+
+      return new Response(JSON.stringify({ reply }), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      });
+    } catch (err) {
+      return new Response(JSON.stringify({ error: 'Invalid request payload' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      });
+    }
+  }
+};

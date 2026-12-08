@@ -1,0 +1,49 @@
+name: Sync mariusmarAI Knowledge Base to Cloudflare
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'cv.html'
+      - 'projects.html'
+      - 'interactive-play.html'
+      - 'contact.html'
+      - 'privacy.html'
+      - 'blog/**'
+      - 'ai-worker/src/index.js'
+      - 'ai-worker/build-kb.mjs'
+      - 'ai-worker/wrangler.toml'
+      - '.github/workflows/sync-ai-kb.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-ai-kb-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy-worker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-worker
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build knowledge.js from HTML pages and articles-index.json
+        run: node build-kb.mjs
+
+      - name: Deploy Worker to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: ai-worker
+          command: deploy --config wrangler.toml

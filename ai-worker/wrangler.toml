@@ -5,3 +5,7 @@ compatibility_date = "2026-12-01"
 [vars]
 ALLOWED_ORIGINS = "https://mariusmarai.com,http://localhost:8080,http://127.0.0.1:5500"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+[[kv_namespaces]]
+binding = "CHAT_LOGS"
+id = "9a94e8f1b4c24a148c922be36bb83c13"

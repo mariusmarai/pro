@@ -14,3 +14,5 @@ ai-worker/node_modules/
 ai-worker/.wrangler/
 ai-worker/src/knowledge.js
 .assetsignore
+
+ai-worker/.logs-secret.local

@@ -34,8 +34,67 @@ function getCorsHeaders(origin, allowedOriginsStr) {
   };
 }
 
+function redactPii(text) {
+  if (!text) return '';
+  return String(text)
+    .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[redacted-email]')
+    .replace(/\+?\d[\d\s().-]{6,}\d/g, '[redacted-number]')
+    .slice(0, 600);
+}
+
+async function logAnonymizedInteraction(env, { lang, question, reply }) {
+  try {
+    if (!env.CHAT_LOGS) return;
+    const cleanQ = redactPii(question);
+    const cleanA = redactPii(reply).slice(0, 300);
+    const isGuardrailOrFallback = /contact page|contact\.html|not a topic|nu este o tem|not available at the moment/i.test(cleanA);
+    const now = new Date().toISOString();
+    const rand = Math.random().toString(36).slice(2, 8);
+    const key = `log:${now}:${rand}`;
+    const payload = JSON.stringify({
+      ts: now,
+      lang: String(lang || 'en').slice(0, 5),
+      q: cleanQ,
+      a: cleanA,
+      flagged: isGuardrailOrFallback
+    });
+    await env.CHAT_LOGS.put(key, payload, { expirationTtl: 2592000 });
+  } catch {
+    // Nu bloca niciodata raspunsul catre utilizator
+  }
+}
+
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === 'GET' && url.pathname === '/logs') {
+      const authHeader = request.headers.get('Authorization') || '';
+      const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+      if (!env.LOGS_SECRET || token !== env.LOGS_SECRET) {
+        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+          status: 401,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+      if (!env.CHAT_LOGS) {
+        return new Response(JSON.stringify({ logs: [] }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+      const list = await env.CHAT_LOGS.list({ prefix: 'log:', limit: 200 });
+      const items = await Promise.all(
+        list.keys.map(async (k) => {
+          const val = await env.CHAT_LOGS.get(k.name);
+          return val ? JSON.parse(val) : null;
+        })
+      );
+      const valid = items.filter(Boolean).sort((a, b) => (a.ts < b.ts ? 1 : -1));
+      return new Response(JSON.stringify({ count: valid.length, logs: valid }, null, 2), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
     const origin = request.headers.get('Origin') || '';
     const corsHeaders = getCorsHeaders(origin, env.ALLOWED_ORIGINS);
 
@@ -119,6 +178,7 @@ export default {
       const data = await geminiRes.json();
       const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'No response generated.';
 
+      await logAnonymizedInteraction(env, { lang, question: message, reply });
       return new Response(JSON.stringify({ reply }), {
         status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }

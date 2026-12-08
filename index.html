@@ -275,6 +275,15 @@
       font-weight: 700;
       letter-spacing: -0.01em;
     }
+    .welcome-greet--h1-scale {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.95rem, 4.3vw, 2.95rem);
+      line-height: 1.16;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.35rem;
+    }
     .welcome-q {
       font-size: 0.92rem;
       color: var(--accent);
@@ -924,14 +933,9 @@
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow" data-i18n="hero_badge">Global Operations &amp; Commercial Transformation</div>
-      <h1 data-i18n="hero_title">Turning Operational Complexity Into Scalable Growth and Measurable P&amp;L Impact.</h1>
-      <p class="hero-sub" data-i18n="hero_sub">
-        20+ years in sales, 14+ in management across Amazon, Veeam, Schneider Electric &amp; Oracle. Led complex operations, built high-performing teams &amp; delivered measurable results. Fluent in 5 languages (French, Italian, Portuguese, English, Romanian), bringing cultural awareness to every business approach.
-      </p>
-            <div class="welcome-guide" id="mm-welcome-tabs">
+      <div class="welcome-guide" id="mm-welcome-tabs">
         <div class="welcome-head">
-          <p class="welcome-greet" data-i18n="wg_greet">Welcome to mariusmarAI!</p>
+          <p class="welcome-greet welcome-greet--h1-scale" data-i18n="wg_greet">Welcome to mariusmarAI!</p>
           <p class="welcome-q" data-i18n="wg_q">You might be wondering, “What should I do or look for here?”</p>
         </div>
         <div class="welcome-tabs" role="tablist" aria-label="Site overview">
@@ -1012,7 +1016,14 @@
         </div>
         <p class="welcome-bridge" data-i18n="wg_bridge">With that context in place, choose where you want to start next—or explore the core track record and frameworks below:</p>
       </div>
-      <div class="hero-actions">
+
+      
+      <div class="eyebrow" data-i18n="hero_badge">Global Operations &amp; Commercial Transformation</div>
+      <h1 data-i18n="hero_title">Turning Operational Complexity Into Scalable Growth and Measurable P&amp;L Impact.</h1>
+      <p class="hero-sub" data-i18n="hero_sub">
+        20+ years in sales, 14+ in management across Amazon, Veeam, Schneider Electric &amp; Oracle. Led complex operations, built high-performing teams &amp; delivered measurable results. Fluent in 5 languages (French, Italian, Portuguese, English, Romanian), bringing cultural awareness to every business approach.
+      </p>
+                  <div class="hero-actions">
         <a href="cv.html" class="btn-primary" data-i18n="hero_cta1">Explore mariusmarAI’s CV →</a>
         <a href="projects.html" class="btn-secondary" data-i18n="hero_cta2">View Projects &amp; Initiatives →</a>
       </div>

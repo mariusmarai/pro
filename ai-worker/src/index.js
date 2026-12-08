@@ -19,14 +19,14 @@ function redactPii(text) {
   return String(text)
     .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[redacted-email]')
     .replace(/\+?\d[\d\s().-]{6,}\d/g, '[redacted-number]')
-    .slice(0, 600);
+    .slice(0, 6000);
 }
 
 async function logAnonymizedInteraction(env, { lang, question, reply }) {
   try {
     if (!env || !env.CHAT_LOGS) return;
     const cleanQ = redactPii(question);
-    const cleanA = redactPii(reply).slice(0, 300);
+    const cleanA = redactPii(reply);
     const isGuardrailOrFallback = /contact page|contact\.html|not a topic|nu este o tem|not available at the moment|pas un sujet/i.test(cleanA);
     const now = new Date().toISOString();
     const rand = Math.random().toString(36).slice(2, 8);

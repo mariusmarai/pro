@@ -49,7 +49,8 @@ for (const page of rootPages) {
 }
 
 const articlesPath = path.join(repoRoot, 'blog', 'articles-index.json');
-const articles = JSON.parse(fs.readFileSync(articlesPath, 'utf8'));
+const articlesRaw = fs.readFileSync(articlesPath, 'utf8').replace(/^\uFEFF/, '');
+const articles = JSON.parse(articlesRaw);
 lines.push('', `# PUBLISHED BLOG ARTICLES INDEX (ALL 6 LANGUAGES - ${articles.length} ENTRIES)`);
 for (const art of articles) {
   lines.push(`- [${String(art.lang).toUpperCase()}] [${art.category}] ${art.title} -> https://mariusmarai.com${art.url} | Summary: ${art.excerpt}`);

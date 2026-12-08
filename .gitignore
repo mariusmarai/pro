@@ -16,3 +16,5 @@ ai-worker/src/knowledge.js
 .assetsignore
 
 ai-worker/.logs-secret.local
+
+ai-worker/read-logs.ps1

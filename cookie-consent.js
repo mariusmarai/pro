@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   const CONSENT_KEY = 'mariusmarai_cookie_consent';
   const CONSENT_DATE_KEY = 'mariusmarai_cookie_consent_date';
   const LANG_KEY = 'mariusmarai_lang';
@@ -409,6 +409,18 @@
     btn.textContent = dict.footerCookieBtn;
   }
 
+  function loadAiWidget() {
+    if (typeof window.__mmSyncAiWidget === 'function') {
+      window.__mmSyncAiWidget();
+      return;
+    }
+    if (document.getElementById('mm-ai-widget-script')) return;
+    const s = document.createElement('script');
+    s.id = 'mm-ai-widget-script';
+    s.defer = true;
+    s.src = window.location.pathname.includes('/blog/') ? '../../ai-widget.js' : 'ai-widget.js';
+    document.body.appendChild(s);
+  }
   function applyConsentDecision(choice) {
     setConsent(choice);
     const banner = document.getElementById('mm-cookie-banner');
@@ -420,6 +432,7 @@
         return;
       }
       loadMailerLite();
+      loadAiWidget();
     } else {
       disableMailerLite();
       renderMailerLiteFallbacks();
@@ -529,6 +542,7 @@
     const currentConsent = getConsent();
     if (currentConsent === 'all') {
       loadMailerLite();
+      loadAiWidget();
       renderBanner(false);
     } else if (currentConsent === 'essentials') {
       disableMailerLite();

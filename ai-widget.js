@@ -313,6 +313,17 @@
         opacity: 0.55;
         cursor: not-allowed;
       }
+      @media (max-width: 768px) {
+        #mm-fab-btn {
+          bottom: 5.25rem !important;
+          right: 1rem !important;
+        }
+        #mm-ai-panel {
+          bottom: 8.6rem !important;
+          right: 1rem !important;
+          max-height: calc(100vh - 10rem) !important;
+        }
+      }
     `;
     document.head.appendChild(style);
   }

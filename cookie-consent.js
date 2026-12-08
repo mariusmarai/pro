@@ -539,6 +539,7 @@
     initReadMetrics();
     injectFooterCookieLink();
 
+    loadAiWidget();
     const currentConsent = getConsent();
     if (currentConsent === 'all') {
       loadMailerLite();

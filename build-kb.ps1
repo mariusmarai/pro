@@ -19,7 +19,7 @@ $sb = [System.Text.StringBuilder]::new()
 [void]$sb.AppendLine("- Official Links: Home (https://mariusmarai.com/), CV (https://mariusmarai.com/cv.html), Projects (https://mariusmarai.com/projects.html), Interactive Play (https://mariusmarai.com/interactive-play.html), Contact (https://mariusmarai.com/contact.html), LinkedIn (https://www.linkedin.com/in/mariusmarai/).")
 [void]$sb.AppendLine("- AI Automation Architecture Summary (Sanitized): Marius designed and governed 36 AI-driven automation tools across 39+ global customer service sites (41,000-48,000+ employees) and 6,000+ leaders using a hybrid deterministic + AI human-in-the-loop model (separating deterministic rules/spreadsheets/VBA/APIs from AI classification and synthesis), achieving a 483x productivity multiplier and saving 286,000+ hours annually.")
 
-$rootPages = @("index.html", "cv.html", "projects.html", "interactive-play.html", "contact.html")
+$rootPages = @("index.html", "cv.html", "projects.html", "interactive-play.html", "contact.html", "privacy.html")
 foreach ($page in $rootPages) {
     $cleanText = Extract-FullCleanHtmlText ".\$page"
     if ($cleanText) {

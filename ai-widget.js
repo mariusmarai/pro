@@ -2,7 +2,6 @@
   if (window.__mmAiWidgetInitialized) return;
   window.__mmAiWidgetInitialized = true;
 
-  // IMPORTANT: Dupa deploy-ul Cloudflare Worker, inlocuieste URL-ul de mai jos cu URL-ul tau .workers.dev
   const WORKER_URL = 'https://mariusmarai-ai-assistant.mariusmar-ai.workers.dev';
   const CONSENT_KEY = 'mariusmarai_cookie_consent';
   const LANG_KEY = 'mariusmarai_lang';
@@ -127,51 +126,41 @@
     const style = document.createElement('style');
     style.id = 'mm-ai-widget-styles';
     style.textContent = `
-      body.mm-ai-enabled #scroll-top-btn {
+      #scroll-top-btn {
         display: none !important;
       }
       #mm-fab-btn {
-        position: fixed;
-        right: 1.25rem;
-        bottom: 1.25rem;
-        z-index: 9995;
-        width: 44px;
-        height: 44px;
-        border-radius: 11px;
-        border: 1px solid rgba(245, 158, 11, 0.55);
-        background: rgba(17, 26, 46, 0.96);
-        color: #F8FAFC;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+        position: fixed !important;
+        right: 1.25rem !important;
+        bottom: 1.25rem !important;
+        z-index: 9995 !important;
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 11px !important;
+        border: 1px solid rgba(245, 158, 11, 0.55) !important;
+        background: rgba(17, 26, 46, 0.96) !important;
+        color: #F8FAFC !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45) !important;
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        transition: transform 0.18s ease, border-color 0.18s ease, opacity 0.2s ease, background 0.18s ease;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
       }
       #mm-fab-btn:hover {
-        border-color: #F59E0B;
-        color: #F59E0B;
-        transform: translateY(-2px);
+        border-color: #F59E0B !important;
+        color: #F59E0B !important;
+        transform: translateY(-2px) !important;
       }
       #mm-fab-btn.mm-mode-top {
-        border-color: rgba(148, 163, 184, 0.45);
-        color: #F8FAFC;
-        opacity: 1 !important;
-        pointer-events: auto !important;
-      }
-      #scroll-top-btn {
-        display: none !important;
-      }
-      #mm-fab-btn.mm-mode-top.visible {
-        opacity: 1;
-        pointer-events: auto;
-      }
-      
-      #scroll-top-btn {
-        display: none !important;
+        border-color: rgba(148, 163, 184, 0.45) !important;
+        color: #F8FAFC !important;
       }
       #mm-ai-panel {
         position: fixed;
@@ -329,22 +318,27 @@
   }
 
   function formatBotText(text) {
-    const escaped = text
+    let html = text
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;');
-    return escaped
+
+    // 1. Converteste link-urile Markdown [Label](https://...) fara a captura punctuatia finala
+    html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+
+    // 2. Converteste URL-urile simple ramase (fara sa includa ).,;:!? de la sfarsitul propozitiei)
+    html = html.replace(/(^|[\s(>])(https?:\/\/[^\s<)]+?)([.,;:!?)]*(?=\s|$|<))/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>$3');
+
+    // 3. Bold si linii noi
+    html = html
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
       .replace(/\n/g, '<br>');
+
+    return html;
   }
 
   function buildUI() {
     if (document.getElementById('mm-fab-btn')) return;
-
-    if (document.getElementById('scroll-top-btn')) {
-      document.body.classList.add('mm-has-native-top');
-    }
 
     const fab = document.createElement('button');
     fab.type = 'button';
@@ -399,15 +393,7 @@
       sendMessage(val);
     });
 
-    window.addEventListener('scroll', updateScrollVisibility, { passive: true });
     syncWidgetState();
-  }
-
-  function updateScrollVisibility() {
-    const fab = document.getElementById('mm-fab-btn');
-    if (!fab || hasFullConsent()) return;
-    const scrolled = (window.pageYOffset || document.documentElement.scrollTop || 0) > 260;
-    fab.classList.toggle('visible', scrolled);
   }
 
   function renderQuickPrompts() {
@@ -494,8 +480,7 @@
     if (sendEl) sendEl.textContent = dict.send;
 
     if (hasFullConsent()) {
-      document.body.classList.add('mm-ai-enabled');
-      fab.classList.remove('mm-mode-top', 'visible');
+      fab.classList.remove('mm-mode-top');
       fab.setAttribute('aria-label', dict.aiLabel);
       fab.setAttribute('title', dict.aiLabel);
       fab.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`;
@@ -506,7 +491,6 @@
       }
       renderQuickPrompts();
     } else {
-      document.body.classList.remove('mm-ai-enabled');
       isOpen = false;
       panel.classList.remove('open');
       chatHistory = [];
@@ -516,8 +500,7 @@
       fab.classList.add('mm-mode-top');
       fab.setAttribute('aria-label', dict.topLabel);
       fab.setAttribute('title', dict.topLabel);
-      fab.innerHTML = '<span style="font-size:1.15rem;font-weight:700;line-height:1;">&#8593;</span>';
-      updateScrollVisibility();
+      fab.innerHTML = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>`;
     }
   }
 

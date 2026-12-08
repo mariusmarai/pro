@@ -47,8 +47,8 @@ A: Marius brings extensive experience across the IT ecosystem—including softwa
 Q: Why did Marius leave his previous role at Amazon?
 A: Details regarding his transition from Amazon are best confirmed directly with Marius. Please reach out to him via the Contact page (https://mariusmarai.com/contact.html).
 
-Q: Is MarsΩM a real company or a fictional case study?
-A: MarsΩM is a fictional company created by Marius Marai as an educational case study for his YouTube videos. To learn more, please check the @mariusmarAI YouTube channel description or the Projects page (https://mariusmarai.com/projects.html).
+Q: Is MarsΩM (also written MarsOM) a real company or a fictional case study?
+A: MarsΩM (MarsOM) is a fictional company created by Marius Marai as an educational case study for his YouTube videos. To learn more, please check the @mariusmarAI YouTube channel description or the Projects page (https://mariusmarai.com/projects.html).
 
 Q: Can Marius help our organization implement AI automations similar to the 36 tools he built at Amazon?
 A: That depends on what kind of support you are looking for and your existing technical infrastructure. Marius is an executive operations and commercial leader rather than a hands-on software engineer, so he can provide high-level strategic perspective, process architecture, and governance recommendations. Please reach out to him via the Contact page (https://mariusmarai.com/contact.html) to discuss your context.

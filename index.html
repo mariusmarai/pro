@@ -250,79 +250,216 @@
       color: var(--text-primary);
       margin-bottom: 1.15rem;
     }
-    .hero-sub { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 1.75rem; max-width: 780px; }    /* Welcome Orientation Tabs */
+    .hero-sub { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 1.75rem; max-width: 780px; }        /* Welcome Orientation Guide - Polished Visual Cards */
     .welcome-guide {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.25rem 1.35rem;
-      margin-bottom: 1.5rem;
+      position: relative;
+      background: linear-gradient(160deg, rgba(22, 34, 56, 0.92) 0%, rgba(17, 26, 46, 0.98) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 1.5rem 1.55rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 14px 34px rgba(3, 7, 18, 0.42);
+    }
+    .welcome-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 1rem;
+      margin-bottom: 1.05rem;
     }
     .welcome-greet {
-      font-size: 0.98rem;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.24rem;
       color: var(--text-primary);
-      font-weight: 600;
-      margin-bottom: 0.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
     .welcome-q {
       font-size: 0.92rem;
-      color: var(--text-muted);
-      font-style: italic;
-      margin-bottom: 0.95rem;
+      color: var(--accent);
+      font-weight: 500;
     }
     .welcome-tabs {
-      display: flex;
+      display: inline-flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 0.9rem;
+      gap: 0.35rem;
+      background: rgba(11, 18, 32, 0.65);
+      padding: 0.3rem;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.1rem;
     }
     .welcome-tab-btn {
-      background: var(--bg-card);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: transparent;
       color: var(--text-secondary);
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
       border-radius: 8px;
-      padding: 0.45rem 0.85rem;
+      padding: 0.48rem 0.95rem;
       font-family: 'Inter', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
     }
     .welcome-tab-btn:hover {
       color: var(--text-primary);
-      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
     }
     .welcome-tab-btn.active {
       background: var(--accent);
       color: #0B1220;
-      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
     }
     .welcome-panel {
       display: none;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-      margin-bottom: 0.95rem;
+      margin-bottom: 1.1rem;
     }
     .welcome-panel.active { display: block; }
-    .welcome-list {
-      margin: 0.5rem 0 0 1.15rem;
+    .welcome-intro-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+    .wg-pillars-grid {
       display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .wg-pillar-card {
+      background: rgba(11, 18, 32, 0.56);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    .wg-pillar-card:hover {
+      border-color: var(--border-strong);
+      background: rgba(22, 34, 56, 0.78);
+      transform: translateY(-1px);
+    }
+    .wg-pillar-card.wg-span-2 {
+      grid-column: 1 / -1;
+    }
+    .wg-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.1rem;
+    }
+    .wg-card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      min-width: 0;
+    }
+    .wg-persona-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
       gap: 0.35rem;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 6px;
+      padding: 0.16rem 0.55rem;
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .wg-body strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .wg-body {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .wg-not-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .wg-not-card {
+      background: rgba(11, 18, 32, 0.56);
+      border: 1px solid var(--border);
+      border-top: 2px solid rgba(248, 113, 113, 0.55);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+    }
+    .wg-not-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: #FCA5A5;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.1rem;
+    }
+    .wg-meta-stack {
+      display: grid;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
     }
     .welcome-note {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      background: rgba(11, 18, 32, 0.44);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.62rem 0.85rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .welcome-note-icon {
+      flex-shrink: 0;
+      color: var(--accent);
+      font-size: 0.95rem;
+      line-height: 1.35;
     }
     .welcome-bridge {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
+      font-size: 0.89rem;
+      color: var(--text-primary);
       font-weight: 500;
-      padding-top: 0.55rem;
+      padding-top: 0.7rem;
       border-top: 1px solid var(--border);
-      margin-bottom: 0;
+      margin: 0;
+    }
+    @media (max-width: 720px) {
+      .welcome-guide { padding: 1.15rem 1rem; }
+      .wg-pillars-grid, .wg-not-grid { grid-template-columns: 1fr; }
+      .wg-pillar-card.wg-span-2 { grid-column: auto; }
     }
 
     .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
@@ -792,32 +929,87 @@
       <p class="hero-sub" data-i18n="hero_sub">
         20+ years in sales, 14+ in management across Amazon, Veeam, Schneider Electric &amp; Oracle. Led complex operations, built high-performing teams &amp; delivered measurable results. Fluent in 5 languages (French, Italian, Portuguese, English, Romanian), bringing cultural awareness to every business approach.
       </p>
-      <div class="welcome-guide" id="mm-welcome-tabs">
-        <p class="welcome-greet" data-i18n="wg_greet">Welcome to mariusmarAI!</p>
-        <p class="welcome-q" data-i18n="wg_q">You might be wondering, “What should I do or look for here?”</p>
+            <div class="welcome-guide" id="mm-welcome-tabs">
+        <div class="welcome-head">
+          <p class="welcome-greet" data-i18n="wg_greet">Welcome to mariusmarAI!</p>
+          <p class="welcome-q" data-i18n="wg_q">You might be wondering, “What should I do or look for here?”</p>
+        </div>
         <div class="welcome-tabs" role="tablist" aria-label="Site overview">
-          <button type="button" class="welcome-tab-btn active" role="tab" aria-selected="true" data-wg-tab="what" data-i18n="wg_tab1">What is mariusmarai.com?</button>
-          <button type="button" class="welcome-tab-btn" role="tab" aria-selected="false" data-wg-tab="whatnot" data-i18n="wg_tab2">What is not mariusmarai.com?</button>
+          <button type="button" class="welcome-tab-btn active" role="tab" aria-selected="true" data-wg-tab="what">
+            <span aria-hidden="true">✦</span>
+            <span data-i18n="wg_tab1">What is mariusmarai.com?</span>
+          </button>
+          <button type="button" class="welcome-tab-btn" role="tab" aria-selected="false" data-wg-tab="whatnot">
+            <span aria-hidden="true">◈</span>
+            <span data-i18n="wg_tab2">What is not mariusmarai.com?</span>
+          </button>
         </div>
         <div class="welcome-panel active" id="wg-panel-what" role="tabpanel">
-          <span data-i18n="wg_t1_intro">There are 5 main pillars that might interest you:</span>
-          <ol class="welcome-list">
-            <li data-i18n="wg_t1_1">If you are a recruiter, founder, or decision-maker looking for your next hire, this site can help you find answers in a few seconds—either by browsing the pages or asking the mariusmarAI assistant.</li>
-            <li data-i18n="wg_t1_2">If you are a business owner looking for a free business chat on new perspectives, practical innovations, business automation, and AI, this is one of the few places where you can explore that in a structured way.</li>
-            <li data-i18n="wg_t1_3">If you are a professional looking for a free conversation on career growth, skill development, and informal (“soft”) mentoring or coaching, take a look around and, if it resonates, ping Marius.</li>
-            <li data-i18n="wg_t1_4">If you are a professional looking for networking and connections with Marius and other professionals from your own field or adjacent ones, you are in the right place.</li>
-            <li data-i18n="wg_t1_5">If you like reading about business perspectives, technologies, trends, opportunities, and risk mitigation, the built-in blog is a great fit—and you can subscribe to email dispatches for new posts.</li>
-          </ol>
+          <span class="welcome-intro-label" data-i18n="wg_t1_intro">There are 5 main pillars that might interest you:</span>
+                    <div class="wg-pillars-grid">
+            <div class="wg-pillar-card">
+              <span class="wg-num">01</span>
+              <div class="wg-card-content">
+                <span class="wg-persona-badge" data-i18n="wg_p1_role">Recruiters, Founders &amp; Decision-Makers</span>
+                <div class="wg-body" data-i18n-html="wg_t1_1">If you are a <strong>recruiter, founder, or decision-maker</strong> looking for your next hire, this site can help you find answers in a few seconds—either by browsing the pages or asking the mariusmarAI assistant.</div>
+              </div>
+            </div>
+            <div class="wg-pillar-card">
+              <span class="wg-num">02</span>
+              <div class="wg-card-content">
+                <span class="wg-persona-badge" data-i18n="wg_p2_role">Business Owners</span>
+                <div class="wg-body" data-i18n-html="wg_t1_2">If you are a <strong>business owner</strong> looking for a free business chat on new perspectives, practical innovations, business automation, and AI, this is one of the few places where you can explore that in a structured way.</div>
+              </div>
+            </div>
+            <div class="wg-pillar-card">
+              <span class="wg-num">03</span>
+              <div class="wg-card-content">
+                <span class="wg-persona-badge" data-i18n="wg_p3_role">Professionals · Career &amp; Skills</span>
+                <div class="wg-body" data-i18n-html="wg_t1_3">If you are a <strong>professional</strong> looking for a free conversation on career growth, skill development, and informal (“soft”) mentoring or coaching, take a look around and, if it resonates, ping Marius.</div>
+              </div>
+            </div>
+            <div class="wg-pillar-card">
+              <span class="wg-num">04</span>
+              <div class="wg-card-content">
+                <span class="wg-persona-badge" data-i18n="wg_p4_role">Professionals · Networking</span>
+                <div class="wg-body" data-i18n-html="wg_t1_4">If you are a <strong>professional</strong> looking for networking and connections with Marius and other professionals from your own field or adjacent ones, you are in the right place.</div>
+              </div>
+            </div>
+            <div class="wg-pillar-card wg-span-2">
+              <span class="wg-num">05</span>
+              <div class="wg-card-content">
+                <span class="wg-persona-badge" data-i18n="wg_p5_role">Business &amp; Tech Readers</span>
+                <div class="wg-body" data-i18n-html="wg_t1_5">If you like <strong>reading about business perspectives, technologies, trends, opportunities, and risk mitigation</strong>, the built-in blog is a great fit—and you can subscribe to email dispatches for new posts.</div>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="welcome-panel" id="wg-panel-whatnot" role="tabpanel">
-          <ul class="welcome-list">
-            <li data-i18n="wg_t2_1">This is not a commercial website. There are no hidden fees or commercial sales pitches here.</li>
-            <li data-i18n="wg_t2_2">This is not a certified coaching or mentoring practice. For formal, certified services, please check certified providers in the field.</li>
-            <li data-i18n="wg_t2_3">This site is not built to harvest personal data for tracking or ads.</li>
-          </ul>
+          <div class="wg-not-grid">
+            <div class="wg-not-card">
+              <span class="wg-not-icon" aria-hidden="true">✕</span>
+              <div class="wg-body" data-i18n="wg_t2_1">This is not a commercial website. There are no hidden fees or commercial sales pitches here.</div>
+            </div>
+            <div class="wg-not-card">
+              <span class="wg-not-icon" aria-hidden="true">✕</span>
+              <div class="wg-body" data-i18n="wg_t2_2">This is not a certified coaching or mentoring practice. For formal, certified services, please check certified providers in the field.</div>
+            </div>
+            <div class="wg-not-card">
+              <span class="wg-not-icon" aria-hidden="true">✕</span>
+              <div class="wg-body" data-i18n="wg_t2_3">This site is not built to harvest personal data for tracking or ads.</div>
+            </div>
+          </div>
         </div>
-        <p class="welcome-note" data-i18n="wg_a11y">For a more comfortable reading experience, accessibility options—including text size adjustment and high-contrast mode—are available at the bottom of the page whenever you need them.</p>
-        <p class="welcome-note" data-i18n="wg_ai_cookies">If you’d like to explore the site interactively, the mariusmarAI assistant loads and runs strictly based on your cookie consent—so you stay in full control of your preferences.</p>
+        <div class="wg-meta-stack">
+          <p class="welcome-note">
+            <span class="welcome-note-icon" aria-hidden="true">♿</span>
+            <span data-i18n="wg_a11y">For a more comfortable reading experience, accessibility options—including text size adjustment and high-contrast mode—are available at the bottom of the page whenever you need them.</span>
+          </p>
+          <p class="welcome-note">
+            <span class="welcome-note-icon" aria-hidden="true">✦</span>
+            <span data-i18n="wg_ai_cookies">If you’d like to explore the site interactively, the mariusmarAI assistant loads and runs strictly based on your cookie consent—so you stay in full control of your preferences.</span>
+          </p>
+        </div>
         <p class="welcome-bridge" data-i18n="wg_bridge">With that context in place, choose where you want to start next—or explore the core track record and frameworks below:</p>
       </div>
       <div class="hero-actions">

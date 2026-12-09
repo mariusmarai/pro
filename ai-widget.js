@@ -324,9 +324,42 @@
       }
       @media (max-width: 768px) {
     #mm-fab-btn {
-      bottom: 1.1rem !important;
+      bottom: 4.75rem !important;
       right: 0.9rem !important;
     }
+    #mm-ai-panel {
+      bottom: 8.05rem !important;
+      right: 0.75rem !important;
+      left: 0.75rem !important;
+      width: auto !important;
+      max-width: none !important;
+      height: auto !important;
+      max-height: calc(100vh - 12.2rem);
+      max-height: calc(100dvh - 12.2rem) !important;
+    }
+    .mm-ai-header {
+      padding: 0.6rem 0.85rem;
+      flex-shrink: 0;
+    }
+    .mm-ai-messages {
+      flex: 0 1 auto;
+      padding: 0.65rem 0.8rem;
+      gap: 0.45rem;
+    }
+    .mm-ai-prompts {
+      padding: 0 0.8rem 0.5rem;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+    .mm-ai-chip {
+      padding: 0.24rem 0.56rem;
+      font-size: 0.72rem;
+    }
+    .mm-ai-form {
+      padding: 0.5rem 0.7rem;
+      flex-shrink: 0;
+    }
+  }
     #mm-ai-panel {
       bottom: 4.4rem !important;
       right: 0.75rem !important;

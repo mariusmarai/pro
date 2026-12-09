@@ -591,9 +591,20 @@ document.head.appendChild(style);
       fab.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`;
 
       const box = document.getElementById('mm-ai-messages');
-      if (box && box.children.length === 0) {
-        document.getElementById('mm-ai-typing-bubble')?.remove(); appendMessage('bot', dict.welcome);
+  if (box) {
+    if (box.children.length === 0) {
+      document.getElementById('mm-ai-typing-bubble')?.remove();
+      appendMessage('bot', dict.welcome);
+      if (box.firstElementChild) {
+        box.firstElementChild.setAttribute('data-mm-welcome', '1');
       }
+    } else if (chatHistory.length === 0) {
+      const welcomeEl = box.querySelector('[data-mm-welcome="1"]');
+      if (welcomeEl) {
+        welcomeEl.innerHTML = formatBotText(dict.welcome);
+      }
+    }
+  }
       renderQuickPrompts();
     } else {
       isOpen = false;

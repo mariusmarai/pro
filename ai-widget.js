@@ -1,0 +1,625 @@
+(function () {
+  if (window.__mmAiWidgetInitialized) return;
+  window.__mmAiWidgetInitialized = true;
+
+  const WORKER_URL = 'https://mariusmarai-ai-assistant.mariusmar-ai.workers.dev';
+  const CONSENT_KEY = 'mariusmarai_cookie_consent';
+  const LANG_KEY = 'mariusmarai_lang';
+
+  const i18n = {
+    en: {
+      title: 'mariusmarAI Assistant',
+      subtitle: 'Executive & Operational Briefings',
+      placeholder: 'Ask about experience, AI ops, or articles...',
+      send: 'Send',
+      topLabel: 'Back to top',
+      aiLabel: 'Open AI Assistant',
+      welcome: 'Hello. I can help you explore Marius Marai’s executive track record, AI & operational frameworks, or published articles. What would you like to know?',
+      error: 'Connection issue. Please try again or reach out via the <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">Contact page</a>.',
+      abusiveUse: 'Sorry, your message exceeds the allowed length for this assistant. For detailed inquiries or any further questions, please use the <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">Contact page</a>.',
+      prompts: [
+        'Executive track record & KPIs',
+        'AI & automation governance',
+        'How to connect with Marius'
+      ]
+    },
+    ro: {
+      title: 'Asistent mariusmarAI',
+      subtitle: 'Briefing Executiv & Operațional',
+      placeholder: 'Întreabă despre experiență, AI ops sau articole...',
+      send: 'Trimite',
+      topLabel: 'Înapoi sus',
+      aiLabel: 'Deschide Asistentul AI',
+      welcome: 'Salut. Te pot ajuta cu detalii despre experiența executivă a lui Marius Marai, arhitecturile AI & Operațiuni sau articolele publicate. Ce te interesează?',
+      error: 'Eroare de conexiune. Încearcă din nou sau folosește <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">pagina Contact</a>.',
+      abusiveUse: 'Ne pare rău, mesajul depășește limita admisă pentru acest asistent. Pentru solicitări detaliate sau orice altă întrebare, te rugăm să folosești <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">pagina Contact</a>.',
+      prompts: [
+        'Rezultate executive & KPI',
+        'Guvernanță AI & automatizare',
+        'Cum îl pot contacta pe Marius'
+      ]
+    },
+    fr: {
+      title: 'Assistant mariusmarAI',
+      subtitle: 'Briefing Exécutif & Opérationnel',
+      placeholder: 'Posez une question sur son parcours ou l’IA...',
+      send: 'Envoyer',
+      topLabel: 'Haut de page',
+      aiLabel: 'Ouvrir l’assistant IA',
+      welcome: 'Bonjour. Je peux vous renseigner sur le parcours exécutif de Marius Marai, ses cadres IA et opérationnels ou ses articles. Comment puis-je vous aider ?',
+      error: 'Erreur de connexion. Veuillez réessayer ou passer par la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">page Contact</a>.',
+      abusiveUse: 'Désolé, votre message dépasse la limite autorisée pour cet assistant. Pour toute demande détaillée ou question, veuillez utiliser la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">page Contact</a>.',
+      prompts: [
+        'Parcours exécutif & KPI',
+        'Gouvernance IA & opérations',
+        'Contacter Marius'
+      ]
+    },
+    es: {
+      title: 'Asistente mariusmarAI',
+      subtitle: 'Resumen Ejecutivo y Operativo',
+      placeholder: 'Pregunta sobre experiencia, IA o artículos...',
+      send: 'Enviar',
+      topLabel: 'Volver arriba',
+      aiLabel: 'Abrir asistente IA',
+      welcome: 'Hola. Puedo ayudarte a explorar la trayectoria ejecutiva de Marius Marai, sus marcos de IA y operaciones o sus artículos publicados. ¿Qué te gustaría saber?',
+      error: 'Error de conexión. Inténtalo de nuevo o usa la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">página de Contacto</a>.',
+      abusiveUse: 'Lo sentimos, tu mensaje supera el límite permitido para este asistente. Para consultas detalladas o cualquier pregunta, utiliza la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">página de Contacto</a>.',
+      prompts: [
+        'Trayectoria ejecutiva y KPI',
+        'Gobernanza de IA y automatización',
+        'Cómo contactar con Marius'
+      ]
+    },
+    it: {
+      title: 'Assistente mariusmarAI',
+      subtitle: 'Briefing Esecutivo e Operativo',
+      placeholder: 'Chiedi informazioni su esperienza, IA o articoli...',
+      send: 'Invia',
+      topLabel: 'Torna su',
+      aiLabel: 'Apri assistente IA',
+      welcome: 'Ciao. Posso aiutarti a esplorare il profilo esecutivo di Marius Marai, i framework di IA e operations o gli articoli pubblicati. Cosa vorresti sapere?',
+      error: 'Errore di connessione. Riprova o usa la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">pagina Contatti</a>.',
+      abusiveUse: 'Siamo spiacenti, il messaggio supera il limite consentito per questo assistente. Per richieste dettagliate o qualsiasi domanda, utilizza la <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">pagina Contatti</a>.',
+      prompts: [
+        'Esperienza esecutiva e KPI',
+        'Governance IA e automazione',
+        'Come contattare Marius'
+      ]
+    },
+    pt: {
+      title: 'Assistente mariusmarAI',
+      subtitle: 'Briefing Executivo e Operacional',
+      placeholder: 'Pergunte sobre experiência, IA ou artigos...',
+      send: 'Enviar',
+      topLabel: 'Voltar ao topo',
+      aiLabel: 'Abrir assistente IA',
+      welcome: 'Olá. Posso ajudar a explorar o percurso executivo de Marius Marai, as arquiteturas de IA e operações ou os artigos publicados. O que gostaria de saber?',
+      error: 'Erro de ligação. Tente novamente ou utilize a <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">página de Contacto</a>.',
+      abusiveUse: 'Lamentamos, mas a sua mensagem excede o limite permitido para este assistente. Para pedidos detalhados ou qualquer questão, utilize a <a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">página de Contacto</a>.',
+      prompts: [
+        'Percurso executivo e KPIs',
+        'Governança de IA e automação',
+        'Como contactar Marius'
+      ]
+    }
+  };
+
+  let chatHistory = [];
+  let isOpen = false;
+  let isBusy = false;
+  let isLocked = false;
+  const MAX_PROMPT_CHARS = 450;
+  const MAX_SESSION_TURNS = 12;
+
+  function getLang() {
+    const htmlLang = (document.documentElement.lang || '').toLowerCase().slice(0, 2);
+    if (i18n[htmlLang]) return htmlLang;
+    try {
+      const stored = (localStorage.getItem(LANG_KEY) || '').toLowerCase().slice(0, 2);
+      if (i18n[stored]) return stored;
+    } catch (e) {}
+    return 'en';
+  }
+
+  function hasFullConsent() {
+    try {
+      return localStorage.getItem(CONSENT_KEY) === 'all';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function injectStyles() {
+    if (document.getElementById('mm-ai-widget-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'mm-ai-widget-styles';
+    style.textContent = `
+  #scroll-top-btn {
+    display: none !important;
+  }
+  #mm-fab-btn {
+    position: fixed !important;
+    right: 1.25rem !important;
+    bottom: 1.25rem !important;
+    z-index: 9995 !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 11px !important;
+    border: 1px solid rgba(245, 158, 11, 0.55) !important;
+    background: rgba(17, 26, 46, 0.96) !important;
+    color: #F8FAFC !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+  #mm-fab-btn:hover {
+    border-color: #F59E0B !important;
+    color: #F59E0B !important;
+    transform: translateY(-2px) !important;
+  }
+  #mm-fab-btn.mm-mode-top {
+    border-color: rgba(148, 163, 184, 0.45) !important;
+    color: #F8FAFC !important;
+  }
+  #mm-ai-panel {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 4.6rem;
+    z-index: 9996;
+    width: 370px;
+    max-width: calc(100vw - 2rem);
+    height: 490px;
+    max-height: calc(100vh - 6.5rem);
+    background: rgba(17, 26, 46, 0.98);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 14px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #F8FAFC;
+  }
+  #mm-ai-panel.open {
+    display: flex;
+  }
+  .mm-ai-header {
+    padding: 0.85rem 1rem;
+    background: #162238;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .mm-ai-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #F8FAFC;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .mm-ai-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #F59E0B;
+    display: inline-block;
+  }
+  .mm-ai-sub {
+    font-size: 0.72rem;
+    color: #94A3B8;
+  }
+  .mm-ai-close {
+    background: none;
+    border: none;
+    color: #94A3B8;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.2rem 0.4rem;
+  }
+  .mm-ai-close:hover {
+    color: #F8FAFC;
+  }
+  .mm-ai-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+  .mm-ai-msg {
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    max-width: 88%;
+    word-wrap: break-word;
+  }
+  .mm-ai-msg.bot {
+    align-self: flex-start;
+    background: #162238;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    color: #E2E8F0;
+  }
+  .mm-ai-msg.bot a {
+    color: #38BDF8;
+    text-decoration: underline;
+  }
+  .mm-ai-msg.user {
+    align-self: flex-end;
+    background: #F59E0B;
+    color: #0B1220;
+    font-weight: 600;
+  }
+  .mm-ai-prompts {
+    padding: 0 0.9rem 0.65rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .mm-ai-chip {
+    background: #162238;
+    color: #CBD5E1;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 999px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.74rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mm-ai-chip:hover {
+    border-color: #F59E0B;
+    color: #F8FAFC;
+  }
+  .mm-ai-form {
+    padding: 0.7rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    background: #0F172A;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .mm-ai-input {
+    flex: 1;
+    background: #162238;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 8px;
+    padding: 0.52rem 0.7rem;
+    color: #F8FAFC;
+    font-family: inherit;
+    font-size: 0.83rem;
+    outline: none;
+  }
+  .mm-ai-input:focus {
+    border-color: #F59E0B;
+  }
+  .mm-ai-send {
+    background: #F59E0B;
+    color: #0B1220;
+    border: none;
+    border-radius: 8px;
+    padding: 0 0.85rem;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .mm-ai-send:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  @media (max-width: 768px) {
+    #mm-fab-btn {
+      bottom: 3.675rem !important;
+      right: 0.9rem !important;
+      z-index: 10051 !important;
+    }
+    #mm-ai-panel {
+      bottom: 6.975rem !important;
+      right: 0.75rem !important;
+      left: 0.75rem !important;
+      width: auto !important;
+      max-width: none !important;
+      height: auto !important;
+      max-height: calc(100vh - 14.8rem) !important;
+      max-height: calc(100dvh - 14.8rem) !important;
+      z-index: 10050 !important;
+    }
+    .mm-ai-header {
+      padding: 0.6rem 0.85rem;
+      flex-shrink: 0;
+    }
+    .mm-ai-close {
+      font-size: 1.45rem;
+      padding: 0.25rem 0.5rem;
+      color: #F8FAFC;
+    }
+    .mm-ai-messages {
+      flex: 0 1 auto;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      padding: 0.65rem 0.8rem;
+      gap: 0.45rem;
+    }
+    .mm-ai-prompts {
+      padding: 0 0.8rem 0.5rem;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+    .mm-ai-chip {
+      padding: 0.24rem 0.56rem;
+      font-size: 0.72rem;
+    }
+    .mm-ai-form {
+      padding: 0.5rem 0.7rem;
+      flex-shrink: 0;
+    }
+  }
+`;
+document.head.appendChild(style);
+  }
+
+  function formatBotText(text) {
+    let html = String(text || '').replace(/<a\s+href="\/contact\.html"[^>]*>([^<]+)<\/a>/gi, '__MM_CONTACT_LINK__$1__END_MM_CONTACT_LINK__')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    // 1. Converteste link-urile Markdown [Label](https://...) fara a captura punctuatia finala
+    html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+
+    // 2. Converteste URL-urile simple ramase (fara sa includa ).,;:!? de la sfarsitul propozitiei)
+    html = html.replace(/(^|[\s(>])(https?:\/\/[^\s<)]+?)([.,;:!?)]*(?=\s|$|<))/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>$3');
+
+    // 3. Bold si linii noi
+    html = html
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+
+    return html.replace(/__MM_CONTACT_LINK__(.*?)__END_MM_CONTACT_LINK__/g, '<a href="/contact.html" style="color:inherit;text-decoration:underline;font-weight:600;">$1</a>');
+  }
+
+  function buildUI() {
+    if (document.getElementById('mm-fab-btn')) return;
+
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.id = 'mm-fab-btn';
+    document.body.appendChild(fab);
+
+    const panel = document.createElement('aside');
+    panel.id = 'mm-ai-panel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'mariusmarAI Assistant');
+    panel.innerHTML = `
+      <div class="mm-ai-header">
+        <div>
+          <div class="mm-ai-title"><span class="mm-ai-dot"></span><span id="mm-ai-title-text"></span></div>
+          <div class="mm-ai-sub" id="mm-ai-sub-text"></div>
+        </div>
+        <button type="button" class="mm-ai-close" id="mm-ai-close-btn" aria-label="Close">×</button>
+      </div>
+      <div class="mm-ai-messages" id="mm-ai-messages"></div>
+      <div class="mm-ai-prompts" id="mm-ai-prompts"></div>
+      <form class="mm-ai-form" id="mm-ai-form">
+        <input type="text" class="mm-ai-input" id="mm-ai-input" maxlength="800" autocomplete="off" />
+        <button type="submit" class="mm-ai-send" id="mm-ai-send-btn"></button>
+      </form>
+    `;
+    document.body.appendChild(panel);
+
+    fab.addEventListener('click', () => {
+      if (!hasFullConsent()) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      isOpen = !isOpen;
+      panel.classList.toggle('open', isOpen);
+      if (isOpen) {
+        const input = document.getElementById('mm-ai-input');
+        if (input) input.focus();
+      }
+    });
+
+    document.getElementById('mm-ai-close-btn').addEventListener('click', () => {
+      isOpen = false;
+      panel.classList.remove('open');
+    });
+
+    document.getElementById('mm-ai-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('mm-ai-input');
+      const val = (input.value || '').trim();
+      if (!val || isBusy) return;
+      input.value = '';
+      sendMessage(val);
+    });
+
+    syncWidgetState();
+  }
+
+  function renderQuickPrompts() {
+    const wrap = document.getElementById('mm-ai-prompts');
+    if (!wrap) return;
+    if (chatHistory.length > 0) {
+      wrap.innerHTML = '';
+      return;
+    }
+    const dict = i18n[getLang()];
+    wrap.innerHTML = dict.prompts
+      .map(p => `<button type="button" class="mm-ai-chip">${p}</button>`)
+      .join('');
+    wrap.querySelectorAll('.mm-ai-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!isBusy) sendMessage(btn.textContent);
+      });
+    });
+  }
+
+  function appendMessage(role, text) {
+    const box = document.getElementById('mm-ai-messages');
+    if (!box) return;
+    const div = document.createElement('div');
+    div.className = `mm-ai-msg ${role}`;
+    if (role === 'bot') {
+      div.innerHTML = formatBotText(text);
+    } else {
+      div.textContent = text;
+    }
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function fetchWithRetry(url, options) {
+    try {
+      const r = await fetch(url, options);
+      if (!r.ok && [502, 503, 504].includes(r.status)) {
+        await new Promise(res => setTimeout(res, 800));
+        return await fetch(url, options);
+      }
+      return r;
+    } catch (e) {
+      await new Promise(res => setTimeout(res, 800));
+      return await fetch(url, options);
+    }
+  }
+
+  function lockWidgetForAbuse() {
+    isLocked = true;
+    const inputEl = document.getElementById('mm-ai-input');
+    const sendEl = document.getElementById('mm-ai-send-btn');
+    const promptsEl = document.getElementById('mm-ai-prompts');
+    if (inputEl) {
+      inputEl.disabled = true;
+      inputEl.placeholder = '—';
+    }
+    if (sendEl) {
+      sendEl.disabled = true;
+      sendEl.style.opacity = '0.45';
+      sendEl.style.cursor = 'not-allowed';
+    }
+    if (promptsEl) promptsEl.innerHTML = '';
+    appendMessage('bot', i18n[getLang()].abusiveUse);
+  }
+
+  async function sendMessage(text) {
+    if (!hasFullConsent() || isBusy || isLocked) return;
+    const userTurnCount = chatHistory.filter(m => m.role === 'user').length;
+    if (text.length > MAX_PROMPT_CHARS || userTurnCount >= MAX_SESSION_TURNS) {
+      lockWidgetForAbuse();
+      return;
+    }
+    isBusy = true;
+    const sendBtn = document.getElementById('mm-ai-send-btn');
+    if (sendBtn) sendBtn.disabled = true;
+
+    appendMessage('user', text);
+    renderQuickPrompts();
+
+        const msgBox = document.getElementById('mm-ai-messages');
+    const typingEl = document.createElement('div');
+    typingEl.id = 'mm-ai-typing-bubble';
+    typingEl.className = 'mm-ai-msg bot';
+    typingEl.setAttribute('aria-label', 'Thinking...');
+    typingEl.innerHTML = '<div style="display:inline-flex;align-items:center;gap:6px;color:#F59E0B;font-size:1.25rem;font-weight:700;line-height:1;padding:2px 0;"><span style="display:inline-block;animation:mmAiBounce 1.2s 0s infinite ease-in-out;">•</span><span style="display:inline-block;animation:mmAiBounce 1.2s 0.2s infinite ease-in-out;">•</span><span style="display:inline-block;animation:mmAiBounce 1.2s 0.4s infinite ease-in-out;">•</span></div>';
+    if (msgBox) {
+      msgBox.appendChild(typingEl);
+      msgBox.scrollTop = msgBox.scrollHeight;
+    }
+
+    try {
+      const res = await fetchWithRetry(WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: text,
+          lang: getLang(),
+          history: chatHistory
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.reply) {
+        throw new Error(data.error || 'Error');
+      }
+      chatHistory.push({ role: 'user', text });
+      chatHistory.push({ role: 'model', text: data.reply });
+      document.getElementById('mm-ai-typing-bubble')?.remove(); appendMessage('bot', data.reply);
+    } catch (e) {
+      document.getElementById('mm-ai-typing-bubble')?.remove(); appendMessage('bot', i18n[getLang()].error);
+    } finally {
+      document.getElementById('mm-ai-typing-bubble')?.remove(); isBusy = false;
+      if (sendBtn && !isLocked) sendBtn.disabled = false;
+      renderQuickPrompts();
+    }
+  }
+
+  function syncWidgetState() {
+    const dict = i18n[getLang()];
+    const fab = document.getElementById('mm-fab-btn');
+    const panel = document.getElementById('mm-ai-panel');
+    if (!fab || !panel) return;
+
+    const titleEl = document.getElementById('mm-ai-title-text');
+    const subEl = document.getElementById('mm-ai-sub-text');
+    const inputEl = document.getElementById('mm-ai-input');
+    const sendEl = document.getElementById('mm-ai-send-btn');
+
+    if (titleEl) titleEl.textContent = dict.title;
+    if (subEl) subEl.textContent = dict.subtitle;
+    if (inputEl) inputEl.placeholder = dict.placeholder;
+    if (sendEl) sendEl.textContent = dict.send;
+
+    if (hasFullConsent()) {
+      fab.classList.remove('mm-mode-top');
+      fab.setAttribute('aria-label', dict.aiLabel);
+      fab.setAttribute('title', dict.aiLabel);
+      fab.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`;
+
+      const box = document.getElementById('mm-ai-messages');
+      if (box && box.children.length === 0) {
+        document.getElementById('mm-ai-typing-bubble')?.remove(); appendMessage('bot', dict.welcome);
+      }
+      renderQuickPrompts();
+    } else {
+      isOpen = false;
+      panel.classList.remove('open');
+      chatHistory = [];
+      const box = document.getElementById('mm-ai-messages');
+      if (box) box.innerHTML = '';
+
+      fab.classList.add('mm-mode-top');
+      fab.setAttribute('aria-label', dict.topLabel);
+      fab.setAttribute('title', dict.topLabel);
+      fab.innerHTML = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>`;
+    }
+  }
+
+  window.__mmSyncAiWidget = syncWidgetState;
+
+  injectStyles();
+  if (!document.getElementById('mm-ai-typing-keyframes')) {
+    const kf = document.createElement('style');
+    kf.id = 'mm-ai-typing-keyframes';
+    kf.textContent = '@keyframes mmAiBounce { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }';
+    document.head.appendChild(kf);
+  }
+  buildUI();
+
+  const langObserver = new MutationObserver(() => syncWidgetState());
+  langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();

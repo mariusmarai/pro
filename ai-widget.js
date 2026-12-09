@@ -10,7 +10,7 @@
     en: {
       title: 'mariusmarAI Assistant',
       subtitle: 'Executive & Operational Briefings',
-      placeholder: 'Ask about Marius or blog articles?',
+      placeholder: 'Ask about Marius or blog articles...',
       send: 'Send',
       topLabel: 'Back to top',
       aiLabel: 'Open AI Assistant',
@@ -26,7 +26,7 @@
     ro: {
       title: 'Asistent mariusmarAI',
       subtitle: 'Briefing Executiv & Operațional',
-      placeholder: 'Întreabă despre Marius sau articole',
+      placeholder: 'Întreabă despre Marius sau articole...',
       send: 'Trimite',
       topLabel: 'Înapoi sus',
       aiLabel: 'Deschide Asistentul AI',
@@ -42,7 +42,7 @@
     fr: {
       title: 'Assistant mariusmarAI',
       subtitle: 'Briefing Exécutif & Opérationnel',
-      placeholder: 'Questions sur Marius ou articles',
+      placeholder: 'Questions sur Marius ou articles...',
       send: 'Envoyer',
       topLabel: 'Haut de page',
       aiLabel: 'Ouvrir l’assistant IA',
@@ -58,7 +58,7 @@
     es: {
       title: 'Asistente mariusmarAI',
       subtitle: 'Resumen Ejecutivo y Operativo',
-      placeholder: 'Pregunta sobre Marius o artículos',
+      placeholder: 'Pregunta sobre Marius o artículos...',
       send: 'Enviar',
       topLabel: 'Volver arriba',
       aiLabel: 'Abrir asistente IA',
@@ -74,7 +74,7 @@
     it: {
       title: 'Assistente mariusmarAI',
       subtitle: 'Briefing Esecutivo e Operativo',
-      placeholder: 'Chiedi di Marius o degli articoli',
+      placeholder: 'Chiedi di Marius o degli articoli...',
       send: 'Invia',
       topLabel: 'Torna su',
       aiLabel: 'Apri assistente IA',
@@ -90,7 +90,7 @@
     pt: {
       title: 'Assistente mariusmarAI',
       subtitle: 'Briefing Executivo e Operacional',
-      placeholder: 'Pergunte sobre Marius ou artigos',
+      placeholder: 'Pergunte sobre Marius ou artigos...',
       send: 'Enviar',
       topLabel: 'Voltar ao topo',
       aiLabel: 'Abrir assistente IA',

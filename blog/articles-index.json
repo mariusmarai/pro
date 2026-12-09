@@ -1,111 +1,111 @@
 [
     {
         "lang":  "en",
-        "topicSlug":  "ai-automation-ops",
-        "category":  "AI, Automation \u0026 Ops",
         "file":  "brad-smith-ai-warning-multi-agent-governance.html",
+        "url":  "/blog/en/brad-smith-ai-warning-multi-agent-governance.html",
+        "category":  "AI, Automation \u0026 Ops",
+        "topicSlug":  "ai-automation-ops",
         "title":  "Beyond the Headlines: What Brad Smith’s AI Warning Actually Means for Enterprise Architecture",
-        "excerpt":  "Microsoft’s Brad Smith warned of AI agents using \u0027neuralese\u0027 and bypassing rules. Here is the technical reality behind multi-agent opacity—and how to govern it.",
-        "date":  "2026-12-09"
+        "excerpt":  "Microsoft’s Brad Smith warned of AI agents using \u0027neuralese\u0027 and bypassing rules. Here is the technical reality behind multi-agent opacity—and how to govern it."
     },
     {
         "lang":  "en",
-        "topicSlug":  "ai-automation-ops",
-        "category":  "AI, Automation \u0026 Ops",
         "file":  "the-illusion-of-ai-productivity-rework-tax.html",
+        "url":  "/blog/en/the-illusion-of-ai-productivity-rework-tax.html",
+        "category":  "AI, Automation \u0026 Ops",
+        "topicSlug":  "ai-automation-ops",
         "title":  "The Illusion of AI Productivity: Why 80% Drafts Create a 200% Rework Tax",
-        "excerpt":  "AI makes generating first drafts effortless, yet enterprise throughput often stalls. Here is the unit economics behind the AI rework tax and how to measure true net velocity.",
-        "date":  "2026-12-09"
+        "excerpt":  "AI makes generating first drafts effortless, yet enterprise throughput often stalls. Here is the unit economics behind the AI rework tax and how to measure true net velocity."
     },
     {
         "lang":  "es",
-        "topicSlug":  "ai-automation-ops",
-        "category":  "AI, Automation \u0026 Ops",
         "file":  "brad-smith-ai-warning-multi-agent-governance.html",
+        "url":  "/blog/es/brad-smith-ai-warning-multi-agent-governance.html",
+        "category":  "AI, Automation \u0026 Ops",
+        "topicSlug":  "ai-automation-ops",
         "title":  "Más allá de los titulares: qué significa realmente la advertencia de Brad Smith sobre la IA para la arquitectura empresarial",
-        "excerpt":  "Brad Smith, presidente de Microsoft, advirtió sobre agentes de IA que usan \u0027neuralese\u0027 y eluden reglas. Esta es la realidad técnica tras la opacidad multiagente y cómo gobernarla.",
-        "date":  "2026-12-09"
+        "excerpt":  "Brad Smith, presidente de Microsoft, advirtió sobre agentes de IA que usan \u0027neuralese\u0027 y eluden reglas. Esta es la realidad técnica tras la opacidad multiagente y cómo gobernarla."
     },
     {
         "lang":  "es",
-        "topicSlug":  "ai-automation-ops",
-        "category":  "AI, Automation \u0026 Ops",
         "file":  "the-illusion-of-ai-productivity-rework-tax.html",
+        "url":  "/blog/es/the-illusion-of-ai-productivity-rework-tax.html",
+        "category":  "AI, Automation \u0026 Ops",
+        "topicSlug":  "ai-automation-ops",
         "title":  "La ilusión de la productividad de la IA: por qué los borradores al 80% generan un impuesto de retrabajo del 200%",
-        "excerpt":  "La IA reduce casi a cero el coste de generar primeros borradores, pero el rendimiento operativo suele estancarse. He aquí la economía unitaria del impuesto de retrabajo de la IA y cómo medir la velocidad neta real.",
-        "date":  "2026-12-09"
+        "excerpt":  "La IA reduce casi a cero el coste de generar primeros borradores, pero el rendimiento operativo suele estancarse. He aquí la economía unitaria del impuesto de retrabajo de la IA y cómo medir la velocidad neta real."
     },
     {
         "lang":  "fr",
-        "topicSlug":  "ai-automation-ops",
-        "category":  "AI, Automation \u0026 Ops",
         "file":  "brad-smith-ai-warning-multi-agent-governance.html",
+        "url":  "/blog/fr/brad-smith-ai-warning-multi-agent-governance.html",
+        "category":  "AI, Automation \u0026 Ops",
+        "topicSlug":  "ai-automation-ops",
         "title":  "Au-delà des gros titres : ce que l’avertissement de Brad Smith sur l’IA signifie réellement pour l’architecture d’entreprise",
-        "excerpt":  "Brad Smith, président de Microsoft, a mis en garde contre des agents d’IA utilisant le « neuralese » et contournant les règles. Voici la réalité technique derrière l’opacité multi-agents et comment la gouverner.",
-        "date":  "2026-12-09"
+        "excerpt":  "Brad Smith, président de Microsoft, a mis en garde contre des agents d’IA utilisant le « neuralese » et contournant les règles. Voici la réalité technique derrière l’opacité multi-agents et comment la gouverner."
     },
     {
         "lang":  "fr",
-        "topicSlug":  "ai-automation-ops",
-        "category":  "AI, Automation \u0026 Ops",
         "file":  "the-illusion-of-ai-productivity-rework-tax.html",
+        "url":  "/blog/fr/the-illusion-of-ai-productivity-rework-tax.html",
+        "category":  "AI, Automation \u0026 Ops",
+        "topicSlug":  "ai-automation-ops",
         "title":  "L’illusion de la productivité de l’IA : pourquoi les brouillons à 80 % génèrent une taxe de reprise de 200 %",
-        "excerpt":  "L’IA réduit presque à zéro le coût de génération des premiers brouillons, mais le débit opérationnel stagne souvent. Voici l’économie unitaire de la taxe de reprise de l’IA et comment mesurer la véritable vélocité nette.",
-        "date":  "2026-12-09"
+        "excerpt":  "L’IA réduit presque à zéro le coût de génération des premiers brouillons, mais le débit opérationnel stagne souvent. Voici l’économie unitaire de la taxe de reprise de l’IA et comment mesurer la véritable vélocité nette."
     },
     {
         "lang":  "it",
-        "topicSlug":  "ai-automation-ops",
-        "category":  "AI, Automation \u0026 Ops",
         "file":  "brad-smith-ai-warning-multi-agent-governance.html",
+        "url":  "/blog/it/brad-smith-ai-warning-multi-agent-governance.html",
+        "category":  "AI, Automation \u0026 Ops",
+        "topicSlug":  "ai-automation-ops",
         "title":  "Oltre i titoli di giornale: cosa significa davvero l’avvertimento di Brad Smith sull’IA per l’architettura aziendale",
-        "excerpt":  "Il presidente di Microsoft Brad Smith ha messo in guardia sugli agenti IA che comunicano in «neuralese» ed eludono le regole. Ecco la realtà tecnica dietro l’opacità multi-agente e come governarla.",
-        "date":  "2026-12-09"
+        "excerpt":  "Il presidente di Microsoft Brad Smith ha messo in guardia sugli agenti IA che comunicano in «neuralese» ed eludono le regole. Ecco la realtà tecnica dietro l’opacità multi-agente e come governarla."
     },
     {
         "lang":  "it",
-        "topicSlug":  "ai-automation-ops",
-        "category":  "AI, Automation \u0026 Ops",
         "file":  "the-illusion-of-ai-productivity-rework-tax.html",
+        "url":  "/blog/it/the-illusion-of-ai-productivity-rework-tax.html",
+        "category":  "AI, Automation \u0026 Ops",
+        "topicSlug":  "ai-automation-ops",
         "title":  "L’illusione della produttività dell’IA: perché le bozze all’80% generano una tassa di rilavorazione del 200%",
-        "excerpt":  "L’IA riduce quasi a zero il costo di generazione delle prime bozze, ma la resa operativa spesso ristagna. Ecco l’economia unitaria della tassa di rilavorazione dell’IA e come misurare la reale velocità netta.",
-        "date":  "2026-12-09"
+        "excerpt":  "L’IA riduce quasi a zero il costo di generazione delle prime bozze, ma la resa operativa spesso ristagna. Ecco l’economia unitaria della tassa di rilavorazione dell’IA e come misurare la reale velocità netta."
     },
     {
         "lang":  "pt",
-        "topicSlug":  "ai-automation-ops",
-        "category":  "AI, Automation \u0026 Ops",
         "file":  "brad-smith-ai-warning-multi-agent-governance.html",
+        "url":  "/blog/pt/brad-smith-ai-warning-multi-agent-governance.html",
+        "category":  "AI, Automation \u0026 Ops",
+        "topicSlug":  "ai-automation-ops",
         "title":  "Além das manchetes: o que o alerta de Brad Smith sobre IA realmente significa para a arquitetura empresarial",
-        "excerpt":  "O presidente da Microsoft, Brad Smith, alertou sobre agentes de IA a comunicar em «neuralese» e a contornar regras. Eis a realidade técnica por trás da opacidade multiagente e como governá-la.",
-        "date":  "2026-12-09"
+        "excerpt":  "O presidente da Microsoft, Brad Smith, alertou sobre agentes de IA a comunicar em «neuralese» e a contornar regras. Eis a realidade técnica por trás da opacidade multiagente e como governá-la."
     },
     {
         "lang":  "pt",
-        "topicSlug":  "ai-automation-ops",
-        "category":  "AI, Automation \u0026 Ops",
         "file":  "the-illusion-of-ai-productivity-rework-tax.html",
+        "url":  "/blog/pt/the-illusion-of-ai-productivity-rework-tax.html",
+        "category":  "AI, Automation \u0026 Ops",
+        "topicSlug":  "ai-automation-ops",
         "title":  "A ilusão da produtividade da IA: por que rascunhos de 80% geram um imposto de retrabalho de 200%",
-        "excerpt":  "A IA reduz quase a zero o custo de gerar primeiros rascunhos, mas o rendimento operacional costuma estagnar. Eis a economia unitária do imposto de retrabalho da IA e como medir a verdadeira velocidade líquida.",
-        "date":  "2026-12-09"
+        "excerpt":  "A IA reduz quase a zero o custo de gerar primeiros rascunhos, mas o rendimento operacional costuma estagnar. Eis a economia unitária do imposto de retrabalho da IA e como medir a verdadeira velocidade líquida."
     },
     {
         "lang":  "ro",
-        "topicSlug":  "ai-automation-ops",
-        "category":  "AI, Automation \u0026 Ops",
         "file":  "brad-smith-ai-warning-multi-agent-governance.html",
+        "url":  "/blog/ro/brad-smith-ai-warning-multi-agent-governance.html",
+        "category":  "AI, Automation \u0026 Ops",
+        "topicSlug":  "ai-automation-ops",
         "title":  "Dincolo de titluri: ce înseamnă cu adevărat avertismentul lui Brad Smith despre AI pentru arhitectura enterprise",
-        "excerpt":  "Președintele Microsoft, Brad Smith, a avertizat asupra agenților AI care comunică în «neuralese» și ocolesc regulile. Iată realitatea tehnică din spatele opacității multi-agent și cum o guvernăm.",
-        "date":  "2026-12-09"
+        "excerpt":  "Președintele Microsoft, Brad Smith, a avertizat asupra agenților AI care comunică în «neuralese» și ocolesc regulile. Iată realitatea tehnică din spatele opacității multi-agent și cum o guvernăm."
     },
     {
         "lang":  "ro",
-        "topicSlug":  "ai-automation-ops",
-        "category":  "AI, Automation \u0026 Ops",
         "file":  "the-illusion-of-ai-productivity-rework-tax.html",
+        "url":  "/blog/ro/the-illusion-of-ai-productivity-rework-tax.html",
+        "category":  "AI, Automation \u0026 Ops",
+        "topicSlug":  "ai-automation-ops",
         "title":  "Iluzia productivității AI: de ce ciornele la 80% generează o taxă de refacere de 200%",
-        "excerpt":  "AI reduce aproape la zero costul generării primelor ciorne, dar randamentul operațional stagnează adesea. Iată economia unitară a taxei de refacere AI și cum se măsoară viteza netă reală.",
-        "date":  "2026-12-09"
+        "excerpt":  "AI reduce aproape la zero costul generării primelor ciorne, dar randamentul operațional stagnează adesea. Iată economia unitară a taxei de refacere AI și cum se măsoară viteza netă reală."
     },
     {
         "lang":  "en",

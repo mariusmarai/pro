@@ -69,10 +69,11 @@ lines.push('', `# PUBLISHED BLOG ARTICLES INDEX & KEY EXCERPTS (ALL 6 LANGUAGES 
 let fullArticlesCount = 0;
 
 for (const art of articles) {
-  const cleanBody = extractCleanHtmlText(art.url, true, 650);
+  const artUrl = art.url || `/blog/${art.lang}/${art.file}`;
+  const cleanBody = extractCleanHtmlText(artUrl, true, 650);
   if (cleanBody) fullArticlesCount++;
   lines.push(
-    `- [${String(art.lang).toUpperCase()}] [${art.category}] ${art.title} -> https://mariusmarai.com${art.url} | Summary: ${art.excerpt}${cleanBody ? ` | Key Content: ${cleanBody}` : ''}`
+    `- [${String(art.lang).toUpperCase()}] [${art.category}] ${art.title} -> https://mariusmarai.com${artUrl} | Summary: ${art.excerpt}${cleanBody ? ` | Key Content: ${cleanBody}` : ''}`
   );
 }
 

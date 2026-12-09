@@ -1,6 +1,60 @@
 [
     {
         "lang":  "en",
+        "file":  "silicon-squeeze-ai-data-centers-gaming-hardware.html",
+        "url":  "/blog/en/silicon-squeeze-ai-data-centers-gaming-hardware.html",
+        "category":  "Market Trends \u0026 Pulse",
+        "topicSlug":  "market-trends-pulse",
+        "title":  "The Silicon Squeeze: Why AI Data Centers Are Reshaping the Future of Gaming Hardware",
+        "excerpt":  "One 100,000-GPU AI cluster consumes the silicon wafer and HBM memory capacity of 400,000 to 600,000 gaming consoles. Here is how wafer economics is reshaping consumer hardware."
+    },
+    {
+        "lang":  "es",
+        "file":  "silicon-squeeze-ai-data-centers-gaming-hardware.html",
+        "url":  "/blog/es/silicon-squeeze-ai-data-centers-gaming-hardware.html",
+        "category":  "Market Trends \u0026 Pulse",
+        "topicSlug":  "market-trends-pulse",
+        "title":  "La presión del silicio: por qué los centros de datos de IA están rediseñando el futuro del hardware de videojuegos",
+        "excerpt":  "Un solo clúster de IA de 100.000 GPU consume la capacidad de obleas de silicio y memoria HBM de entre 400.000 y 600.000 consolas. Así redefine la economía de obleas el hardware de consumo."
+    },
+    {
+        "lang":  "fr",
+        "file":  "silicon-squeeze-ai-data-centers-gaming-hardware.html",
+        "url":  "/blog/fr/silicon-squeeze-ai-data-centers-gaming-hardware.html",
+        "category":  "Market Trends \u0026 Pulse",
+        "topicSlug":  "market-trends-pulse",
+        "title":  "La pression du silicium : pourquoi les centres de données IA redessinent l’avenir du matériel gaming",
+        "excerpt":  "Un seul cluster IA de 100 000 GPU absorbe la capacité de tranches de silicium et de mémoire HBM de 400 000 à 600 000 consoles. Analyse économique de la chaîne des semi-conducteurs."
+    },
+    {
+        "lang":  "it",
+        "file":  "silicon-squeeze-ai-data-centers-gaming-hardware.html",
+        "url":  "/blog/it/silicon-squeeze-ai-data-centers-gaming-hardware.html",
+        "category":  "Market Trends \u0026 Pulse",
+        "topicSlug":  "market-trends-pulse",
+        "title":  "La stretta del silicio: perché i data center IA stanno ridisegnando il futuro dell’hardware gaming",
+        "excerpt":  "Un singolo cluster IA da 100.000 GPU assorbe la capacità di wafer di silicio e memoria HBM di 400.000–600.000 console. Analisi economica della filiera dei semiconduttori."
+    },
+    {
+        "lang":  "pt",
+        "file":  "silicon-squeeze-ai-data-centers-gaming-hardware.html",
+        "url":  "/blog/pt/silicon-squeeze-ai-data-centers-gaming-hardware.html",
+        "category":  "Market Trends \u0026 Pulse",
+        "topicSlug":  "market-trends-pulse",
+        "title":  "O aperto do silício: por que os data centers de IA estão redesenhando o futuro do hardware de jogos",
+        "excerpt":  "Um único cluster de IA de 100.000 GPUs consome a capacidade de wafers de silício e memória HBM de 400.000 a 600.000 consoles. Entenda como a economia dos wafers molda o hardware."
+    },
+    {
+        "lang":  "ro",
+        "file":  "silicon-squeeze-ai-data-centers-gaming-hardware.html",
+        "url":  "/blog/ro/silicon-squeeze-ai-data-centers-gaming-hardware.html",
+        "category":  "Market Trends \u0026 Pulse",
+        "topicSlug":  "market-trends-pulse",
+        "title":  "Strânsoarea siliciului: de ce centrele de date AI remodelează viitorul hardware-ului de gaming",
+        "excerpt":  "Un singur cluster AI de 100.000 de GPU-uri consumă capacitatea de wafere de siliciu și memorie HBM a 400.000–600.000 de console de gaming. Analiza economică a lanțului de semiconductori."
+    },
+    {
+        "lang":  "en",
         "file":  "brad-smith-ai-warning-multi-agent-governance.html",
         "url":  "/blog/en/brad-smith-ai-warning-multi-agent-governance.html",
         "category":  "AI, Automation \u0026 Ops",

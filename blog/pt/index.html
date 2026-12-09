@@ -2189,29 +2189,69 @@
   <script id="mm-index-progress-runtime">
     (function () {
       var bar = document.getElementById('reading-progress-bar');
-      var target = document.getElementById('newsletter-subscribe');
       if (!bar) return;
 
       function updateIndexProgress() {
-        var progress = 0;
-        if (target) {
-          var endTarget = target.getBoundingClientRect().top + window.scrollY;
+        var fCard = document.querySelector('.featured-card');
+        var gCards = Array.prototype.slice.call(document.querySelectorAll('#articles-grid .article-card'));
+        var sInput = document.getElementById('blog-search-input') || document.querySelector('input[type="search"], .search-input');
+        var isSearching = Boolean(sInput && sInput.value && sInput.value.trim() !== '');
+
+        var activeBtn = document.querySelector('.filter-btn.active');
+        var topic = activeBtn ? (activeBtn.dataset.filter || 'all') : 'all';
+
+        var featTopic = fCard ? (fCard.dataset.topic || '') : '';
+        var featHref = fCard && fCard.querySelector('h2 a') ? fCard.querySelector('h2 a').getAttribute('href') : '';
+        var showFeatured = Boolean(fCard) && fCard.style.display !== 'none' && (isSearching || topic === 'all' || featTopic === topic);
+
+        var visibleGridCards = gCards.filter(function (c) {
+          return c.style.display !== 'none';
+        });
+
+        var totalEligible = 0;
+        var shownCount = (showFeatured ? 1 : 0) + visibleGridCards.length;
+
+        if (isSearching) {
+          totalEligible = Math.max(1, shownCount);
+        } else {
+          var matchingCount = gCards.filter(function (c) {
+            var cHref = c.querySelector('h3 a') ? c.querySelector('h3 a').getAttribute('href') : '';
+            if (showFeatured && featHref && cHref === featHref) return false;
+            if (topic === 'all') return true;
+            return c.dataset.topic === topic;
+          }).length;
+          totalEligible = Math.max(1, (showFeatured ? 1 : 0) + matchingCount);
+        }
+
+        var coverageRatio = Math.min(1, shownCount / totalEligible);
+
+        // Punctul de final este baza ultimului articol vizibil de pe pagina
+        var lastVisibleEl = visibleGridCards.length > 0
+          ? visibleGridCards[visibleGridCards.length - 1]
+          : (showFeatured ? fCard : document.getElementById('newsletter-subscribe'));
+
+        var scrollRatio = 0;
+        if (lastVisibleEl) {
+          var rect = lastVisibleEl.getBoundingClientRect();
+          var endTarget = rect.top + window.scrollY + rect.height;
           var readableSpan = Math.max(1, endTarget - window.innerHeight);
-          progress = Math.min(1, Math.max(0, window.scrollY / readableSpan));
+          scrollRatio = Math.min(1, Math.max(0, window.scrollY / readableSpan));
         } else {
           var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-          progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+          scrollRatio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
         }
-        bar.style.width = (progress * 100).toFixed(1) + '%';
+
+        var finalProgress = scrollRatio * coverageRatio;
+        bar.style.width = (finalProgress * 100).toFixed(1) + '%';
       }
 
       window.addEventListener('scroll', updateIndexProgress, { passive: true });
       window.addEventListener('resize', updateIndexProgress, { passive: true });
       document.addEventListener('click', function () {
-        setTimeout(updateIndexProgress, 30);
+        setTimeout(updateIndexProgress, 35);
       });
       document.addEventListener('input', function () {
-        setTimeout(updateIndexProgress, 30);
+        setTimeout(updateIndexProgress, 35);
       });
       updateIndexProgress();
     })();

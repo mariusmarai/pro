@@ -287,7 +287,35 @@
     border-color: #F59E0B;
     color: #F8FAFC;
   }
-  .mm-ai-form {
+  .mm-ai-input-wrap {
+        position: relative;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+      }
+      .mm-ai-char-counter {
+        position: absolute;
+        right: 0.55rem;
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: #94A3B8;
+        background: rgba(22, 34, 56, 0.92);
+        padding: 0.08rem 0.3rem;
+        border-radius: 4px;
+        pointer-events: none;
+        display: none;
+      }
+      .mm-ai-char-counter.visible {
+        display: inline-block;
+      }
+      .mm-ai-char-counter.warn {
+        color: #F59E0B;
+      }
+      .mm-ai-char-counter.over {
+        color: #F87171;
+      }
+      .mm-ai-form {
     padding: 0.7rem;
     border-top: 1px solid rgba(148, 163, 184, 0.18);
     background: #0F172A;
@@ -365,7 +393,35 @@
       padding: 0.24rem 0.56rem;
       font-size: 0.72rem;
     }
-    .mm-ai-form {
+    .mm-ai-input-wrap {
+        position: relative;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+      }
+      .mm-ai-char-counter {
+        position: absolute;
+        right: 0.55rem;
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: #94A3B8;
+        background: rgba(22, 34, 56, 0.92);
+        padding: 0.08rem 0.3rem;
+        border-radius: 4px;
+        pointer-events: none;
+        display: none;
+      }
+      .mm-ai-char-counter.visible {
+        display: inline-block;
+      }
+      .mm-ai-char-counter.warn {
+        color: #F59E0B;
+      }
+      .mm-ai-char-counter.over {
+        color: #F87171;
+      }
+      .mm-ai-form {
       padding: 0.5rem 0.7rem;
       flex-shrink: 0;
     }
@@ -417,7 +473,7 @@ document.head.appendChild(style);
       <div class="mm-ai-messages" id="mm-ai-messages"></div>
       <div class="mm-ai-prompts" id="mm-ai-prompts"></div>
       <form class="mm-ai-form" id="mm-ai-form">
-        <input type="text" class="mm-ai-input" id="mm-ai-input" maxlength="800" autocomplete="off" />
+        <div class="mm-ai-input-wrap"><input type="text" class="mm-ai-input" id="mm-ai-input" maxlength="800" autocomplete="off" /><span class="mm-ai-char-counter" id="mm-ai-char-counter"></span></div>
         <button type="submit" class="mm-ai-send" id="mm-ai-send-btn"></button>
       </form>
     `;
@@ -441,12 +497,33 @@ document.head.appendChild(style);
       panel.classList.remove('open');
     });
 
+    const inputNode = document.getElementById('mm-ai-input');
+    const counterNode = document.getElementById('mm-ai-char-counter');
+    function updateCharCounter() {
+      if (!inputNode || !counterNode) return;
+      const len = inputNode.value.length;
+      if (len >= 380 && !isLocked) {
+        counterNode.textContent = `${len}/${MAX_PROMPT_CHARS}`;
+        counterNode.classList.add('visible');
+        counterNode.classList.toggle('over', len > MAX_PROMPT_CHARS);
+        counterNode.classList.toggle('warn', len > 430 && len <= MAX_PROMPT_CHARS);
+        inputNode.style.paddingRight = '3.6rem';
+      } else {
+        counterNode.classList.remove('visible', 'warn', 'over');
+        inputNode.style.paddingRight = '';
+      }
+    }
+    if (inputNode) {
+      inputNode.addEventListener('input', updateCharCounter);
+    }
+
     document.getElementById('mm-ai-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('mm-ai-input');
       const val = (input.value || '').trim();
       if (!val || isBusy) return;
       input.value = '';
+      updateCharCounter();
       sendMessage(val);
     });
 
@@ -514,13 +591,15 @@ document.head.appendChild(style);
       sendEl.style.cursor = 'not-allowed';
     }
     if (promptsEl) promptsEl.innerHTML = '';
+    const counterEl = document.getElementById('mm-ai-char-counter');
+    if (counterEl) counterEl.classList.remove('visible', 'warn', 'over');
     appendMessage('bot', i18n[getLang()].abusiveUse);
   }
 
   async function sendMessage(text) {
     if (!hasFullConsent() || isBusy || isLocked) return;
     const userTurnCount = chatHistory.filter(m => m.role === 'user').length;
-    if (text.length > MAX_PROMPT_CHARS || userTurnCount >= MAX_SESSION_TURNS) {
+    if (text.length > MAX_PROMPT_CHARS || /\S{45,}/.test(text) || userTurnCount >= MAX_SESSION_TURNS) {
       lockWidgetForAbuse();
       return;
     }

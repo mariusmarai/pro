@@ -990,20 +990,121 @@
       <p>
         Because wafer starts per month at leading-edge foundries like TSMC and Samsung are strictly capped, every wafer allocated to an AI accelerator is a wafer denied to consumer electronics. When you compare the silicon and memory footprint of a hyperscale AI facility against consumer gaming hardware, the scale of the mismatch becomes obvious.
       </p>
+
+      <!-- Visual Anchor 2: Native Inline SVG Wafer & Capacity Allocation Diagram -->
+      <figure class="visual-diagram-card" aria-label="Silicon wafer and memory capacity comparison between gaming consoles and a 100,000-GPU AI cluster">
+        <div class="diagram-header">
+          <span class="diagram-title">300mm Wafer Economics · Consumer Gaming vs. Hyperscale AI Cluster</span>
+          <span class="diagram-badge">Foundry Allocation</span>
+        </div>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 720 225" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-silicon-en">
+            <title id="diagram-silicon-en">Comparison of silicon area, memory wafer multiplier, and gross margin between gaming consoles and a 100,000-GPU AI cluster</title>
+            <!-- Track 1: Consumer Gaming -->
+            <rect x="8" y="10" width="704" height="88" rx="10" fill="#162238" stroke="#334155" stroke-width="1"/>
+            <text x="24" y="32" fill="#38BDF8" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="0.05em">CONSUMER GAMING TRACK: HIGH VOLUME, RAZOR-THIN HARDWARE MARGIN</text>
+
+            <rect x="24" y="45" width="175" height="39" rx="7" fill="#0B1220" stroke="#38BDF8" stroke-width="1.2"/>
+            <text x="111" y="68" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">1 Console SoC (~300 mm²)</text>
+
+            <line x1="199" y1="64" x2="225" y2="64" stroke="#38BDF8" stroke-width="1.5"/>
+            <polygon points="225,60 233,64 225,68" fill="#38BDF8"/>
+
+            <rect x="235" y="45" width="185" height="39" rx="7" fill="#0B1220" stroke="#38BDF8" stroke-width="1.2"/>
+            <text x="327" y="68" fill="#38BDF8" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">16 GB GDDR6 (1x Wafer)</text>
+
+            <line x1="420" y1="64" x2="446" y2="64" stroke="#38BDF8" stroke-width="1.5"/>
+            <polygon points="446,60 454,64 446,68" fill="#38BDF8"/>
+
+            <rect x="456" y="45" width="238" height="39" rx="7" fill="#0B1220" stroke="#64748B" stroke-width="1.2"/>
+            <text x="575" y="68" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle"> Retail Box (~5% Margin)</text>
+
+            <!-- Track 2: Hyperscale AI -->
+            <rect x="8" y="116" width="704" height="96" rx="10" fill="#162238" stroke="rgba(245, 158, 11, 0.45)" stroke-width="1.2"/>
+            <text x="24" y="138" fill="#F59E0B" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="0.05em">HYPERSCALE AI CLUSTER (100,000 GPUs): 400K–600K CONSOLES ABSORBED</text>
+
+            <rect x="24" y="151" width="195" height="44" rx="7" fill="#0B1220" stroke="#F59E0B" stroke-width="1.2"/>
+            <text x="121" y="170" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">800–1,600 mm² + CoWoS</text>
+            <text x="121" y="186" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle">Per AI Accelerator Module</text>
+
+            <line x1="219" y1="173" x2="241" y2="173" stroke="#F59E0B" stroke-width="1.5"/>
+            <polygon points="241,169 249,173 241,177" fill="#F59E0B"/>
+
+            <rect x="251" y="151" width="195" height="44" rx="7" fill="#0B1220" stroke="#F59E0B" stroke-width="1.2"/>
+            <text x="348" y="170" fill="#FBBF24" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">HBM3e Stacks (3x Wafer)</text>
+            <text x="348" y="186" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle">8–16 Vertical DRAM Dies</text>
+
+            <line x1="446" y1="173" x2="468" y2="173" stroke="#F59E0B" stroke-width="1.5"/>
+            <polygon points="468,169 476,173 468,177" fill="#F59E0B"/>
+
+            <rect x="478" y="151" width="216" height="44" rx="7" fill="#0B1220" stroke="#10B981" stroke-width="1.2"/>
+            <text x="586" y="170" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle"> Server Blade (~70%)</text>
+            <text x="586" y="186" fill="#10B981" font-family="Inter, sans-serif" font-size="10" text-anchor="middle">Multi-Year CapEx Prepayments</text>
+          </svg>
+        </div>
+        <figcaption class="diagram-caption">
+          A single 100,000-GPU training cluster consumes the leading-edge logic wafer, CoWoS interposer, and DRAM wafer capacity of 400,000 to 600,000 high-end gaming consoles.
+        </figcaption>
+      </figure>
+
       <ul>
         <li><strong>Compute Silicon (Wafer Area):</strong> A modern gaming console system-on-chip (SoC) occupies roughly 250 to 350 mm² of silicon on a mature 4nm or 5nm node. A single flagship AI GPU accelerator—including its compute dies and base interposer—consumes over 800 to 1,600 mm² of leading-edge silicon plus complex CoWoS (Chip-on-Wafer-on-Substrate) advanced packaging.</li>
         <li><strong>The Data Center Multiplier:</strong> A single modern hyperscale AI training cluster—such as a 100,000-GPU facility—consumes roughly the same leading-edge wafer area and advanced packaging capacity as 400,000 to 600,000 high-end gaming consoles. Globally, hyperscalers are deploying the equivalent of millions of flagship AI accelerators per year—absorbing the silicon equivalent of 10 to 15 million gaming consoles from top-tier foundry lines alone.</li>
         <li><strong>The Memory Cannibalization (HBM vs. GDDR):</strong> The bottleneck is even worse in memory. AI accelerators require High-Bandwidth Memory (HBM)—vertical stacks of 8 to 16 DRAM dies bonded together with microscopic through-silicon vias. Producing one gigabyte of HBM consumes roughly three times the wafer capacity of standard DDR5 or GDDR6 gaming memory, and suffers from lower manufacturing yields. Because HBM sells at massive profit margins, memory makers like SK Hynix, Micron, and Samsung have aggressively converted standard DRAM lines into HBM lines—causing consumer memory costs to surge and tightening supply for GPUs and consoles alike.</li>
       </ul>
 
+      <!-- Visual Anchor 3: Pull Quote -->
+      <blockquote class="pull-quote">
+        <p>
+          "The gaming industry is no longer competing against itself for manufacturing lines—it is competing against multi-billion-dollar AI data centers willing to pay ten times more for every square millimeter of silicon."
+        </p>
+      </blockquote>
+
       <h2>3. Unit Economics: Why Gaming Always Loses the Bidding War</h2>
       <p>
         In manufacturing, capacity flows toward margin. When a foundry allocates limited 3nm or 4nm wafers—or when a memory supplier allocates DRAM dies—the financial math leaves zero room for sentimentality.
       </p>
-      <ul>
-        <li><strong>Consumer Gaming Hardware:</strong> A console manufacturer operates on razor-thin or even negative hardware margins, hoping to recoup costs over five years through a 30% cut of digital game sales and subscriptions. Every  increase in bill-of-materials (BOM) cost directly threatens retail adoption.</li>
-        <li><strong>AI Infrastructure:</strong> A cloud hyperscaler purchasing AI accelerators views hardware as capital expenditure (CapEx) tied to multi-billion-dollar enterprise cloud contracts and sovereign AI investments. They will gladly pay ,000 to ,000 per accelerator module and sign multi-year take-or-pay prepayments to lock in foundry allocation years in advance.</li>
-      </ul>
+
+      <!-- Visual Anchor 4: Comparison Matrix Table -->
+      <div class="comparison-table-wrap" role="region" aria-label="Comparison between gaming consoles, single AI accelerators, and a 100,000-GPU AI cluster">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Resource / Metric</th>
+              <th>1 Gaming Console</th>
+              <th>1 Flagship AI GPU</th>
+              <th>1 AI Cluster (100K GPUs)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Logic Silicon Area</td>
+              <td>250 – 350 mm² (4nm/5nm)</td>
+              <td>800 – 1,600 mm² (Leading-edge)</td>
+              <td>~400K – 600K consoles equivalent</td>
+            </tr>
+            <tr>
+              <td>Memory &amp; Wafer Intensity</td>
+              <td>16 GB GDDR6 (1x baseline)</td>
+              <td>80 – 192 GB HBM3e (3x wafer/GB)</td>
+              <td>~600K – 850K consoles DRAM equivalent</td>
+            </tr>
+            <tr>
+              <td>Advanced Packaging</td>
+              <td>Standard organic substrate</td>
+              <td>CoWoS silicon interposer</td>
+              <td>Dedicated CoWoS lines locked years out</td>
+            </tr>
+            <tr>
+              <td>Unit Economics &amp; Margin</td>
+              <td> retail · ~5% (or negative) margin</td>
+              <td>,000 – ,000 · ~70% gross margin</td>
+              <td>+ CapEx with take-or-pay prepayments</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <p>
         When one customer buys wafers to sell a  living-room box at a 5% margin and another buys the exact same wafers to sell a ,000 server blade at a 70% margin, the outcome is guaranteed. Consumer hardware gets pushed to older process nodes, smaller die sizes, and tighter supply allocations.
       </p>
@@ -1015,29 +1116,52 @@
       <p>
         Over the next hardware generations, economic gravity will push consumer gaming devices toward radical simplification:
       </p>
-      <h3>1. Smaller Dies and Heavy Reliance on AI Upscaling</h3>
-      <p>
-        Instead of brute-forcing native 4K rendering with massive, power-hungry dies, future consoles and mid-range GPUs will use significantly smaller, cheaper compute dies paired with dedicated neural rendering units. Frame generation and AI upscaling will do 70% of the visual heavy lifting—substituting algorithmic inference for raw transistor count.
-      </p>
-      <h3>2. The Rise of Hybrid and Thin-Client Consoles</h3>
-      <p>
-        Why pack 32GB of expensive high-speed memory and a 250-watt processor into millions of separate living rooms—where that silicon sits idle 20 hours a day—when the same compute can be centralized in a data center with 80% utilization? Future entry-level consoles and handhelds will increasingly resemble thin clients: lightweight, low-power devices with minimal local silicon that handle basic UI, input latency compensation, and local indie titles, while offloading AAA physics and ray tracing to cloud compute nodes.
-      </p>
-      <h3>3. Modularity and Longer Hardware Cycles</h3>
-      <p>
-        The traditional 5-to-7-year console leap—where every generation delivered a massive jump in local hardware specs at the same – price point—is over. Expect 8-to-10-year hardware lifecycles, standardized off-the-shelf components rather than costly custom silicon, and tiered ecosystems where local high-end hardware becomes a luxury niche while mass-market gaming shifts to subscription-driven thin hardware.
-      </p>
 
-      <h2>The Bottom Line: Silicon Follows Return on Invested Capital</h2>
+      <!-- Visual Anchor 5: Numbered Architectural Layer Cards -->
+      <div class="layer-card">
+        <div class="layer-card-top">
+          <span class="layer-num">1</span>
+          <h3>Smaller Dies and Heavy Reliance on AI Upscaling</h3>
+        </div>
+        <p>
+          Instead of brute-forcing native 4K rendering with massive, power-hungry dies, future consoles and mid-range GPUs will use significantly smaller, cheaper compute dies paired with dedicated neural rendering units. Frame generation and AI upscaling will do 70% of the visual heavy lifting—substituting algorithmic inference for raw transistor count.
+        </p>
+      </div>
+
+      <div class="layer-card">
+        <div class="layer-card-top">
+          <span class="layer-num">2</span>
+          <h3>The Rise of Hybrid and Thin-Client Consoles</h3>
+        </div>
+        <p>
+          Why pack 32GB of expensive high-speed memory and a 250-watt processor into millions of separate living rooms—where that silicon sits idle 20 hours a day—when the same compute can be centralized in a data center with 80% utilization? Future entry-level consoles and handhelds will increasingly resemble thin clients: lightweight, low-power devices with minimal local silicon that handle basic UI, input latency compensation, and local indie titles, while offloading AAA physics and ray tracing to cloud compute nodes.
+        </p>
+      </div>
+
+      <div class="layer-card">
+        <div class="layer-card-top">
+          <span class="layer-num">3</span>
+          <h3>Modularity and Longer Hardware Cycles</h3>
+        </div>
+        <p>
+          The traditional 5-to-7-year console leap—where every generation delivered a massive jump in local hardware specs at the same – price point—is over. Expect 8-to-10-year hardware lifecycles, standardized off-the-shelf components rather than costly custom silicon, and tiered ecosystems where local high-end hardware becomes a luxury niche while mass-market gaming shifts to subscription-driven thin hardware.
+        </p>
+      </div>
+
+      <h2>Silicon Follows Return on Invested Capital</h2>
       <p>
         The future of gaming hardware will not be decided by what gamers want; it will be decided by wafer economics.
       </p>
       <p>
         Semiconductor manufacturing is one of the most capital-intensive industries on Earth. When global compute demand shifts toward centralized AI infrastructure, consumer devices that rely on putting expensive, cutting-edge silicon inside every home become economically inefficient.
       </p>
-      <p>
-        For gamers, that means the era of cheap, brute-force local hardware is ending. For executives and product strategists across any hardware-dependent industry, the lesson is broader: <strong>never build a product roadmap that assumes your suppliers will subsidize low-margin consumer silicon when high-margin enterprise demand is waiting at the factory gate.</strong>
-      </p>
+
+      <div class="closing-callout">
+        <div class="closing-callout-label">Operating Principle</div>
+        <p>
+          For gamers, the era of cheap, brute-force local hardware is ending. For executives and product strategists across any hardware-dependent industry, the lesson is broader: never build a product roadmap that assumes your suppliers will subsidize low-margin consumer silicon when high-margin enterprise demand is waiting at the factory gate.
+        </p>
+      </div>
     </article>
 
     <div class="mid-back-wrap" style="margin-top: 1.75rem;">

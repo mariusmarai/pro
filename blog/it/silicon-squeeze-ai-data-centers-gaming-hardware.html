@@ -981,39 +981,169 @@
       </p>
 
       <h2>2. La matematica dura: un data center IA contro milioni di console</h2>
+      <p>
+        Poiché i wafer avviati ogni mese nelle fonderie di punta come TSMC e Samsung sono rigorosamente limitati, ogni wafer destinato a un acceleratore IA viene sottratto all’elettronica di consumo:
+      </p>
+
+      <figure class="visual-diagram-card" aria-label="Confronto di capacità wafer e memoria tra console gaming e un cluster IA da 100.000 GPU">
+        <div class="diagram-header">
+          <span class="diagram-title">Economia dei wafer 300 mm · Gaming consumer vs. Cluster IA</span>
+          <span class="diagram-badge">Allocazione fonderia</span>
+        </div>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 720 225" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-silicon-it">
+            <title id="diagram-silicon-it">Confronto tra console gaming e cluster IA da 100.000 GPU</title>
+            <rect x="8" y="10" width="704" height="88" rx="10" fill="#162238" stroke="#334155" stroke-width="1"/>
+            <text x="24" y="32" fill="#38BDF8" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="0.05em">GAMING CONSUMER: ALTI VOLUMI, MARGINE HARDWARE MINIMO</text>
+
+            <rect x="24" y="45" width="175" height="39" rx="7" fill="#0B1220" stroke="#38BDF8" stroke-width="1.2"/>
+            <text x="111" y="68" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">1 SoC Console (~300 mm²)</text>
+
+            <line x1="199" y1="64" x2="225" y2="64" stroke="#38BDF8" stroke-width="1.5"/>
+            <polygon points="225,60 233,64 225,68" fill="#38BDF8"/>
+
+            <rect x="235" y="45" width="185" height="39" rx="7" fill="#0B1220" stroke="#38BDF8" stroke-width="1.2"/>
+            <text x="327" y="68" fill="#38BDF8" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">16 GB GDDR6 (1x wafer)</text>
+
+            <line x1="420" y1="64" x2="446" y2="64" stroke="#38BDF8" stroke-width="1.5"/>
+            <polygon points="446,60 454,64 446,68" fill="#38BDF8"/>
+
+            <rect x="456" y="45" width="238" height="39" rx="7" fill="#0B1220" stroke="#64748B" stroke-width="1.2"/>
+            <text x="575" y="68" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle"> Retail (~5% margine)</text>
+
+            <rect x="8" y="116" width="704" height="96" rx="10" fill="#162238" stroke="rgba(245, 158, 11, 0.45)" stroke-width="1.2"/>
+            <text x="24" y="138" fill="#F59E0B" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="0.05em">CLUSTER IA HYPERSCALE (100.000 GPU): 400K–600K CONSOLE ASSORBITE</text>
+
+            <rect x="24" y="151" width="195" height="44" rx="7" fill="#0B1220" stroke="#F59E0B" stroke-width="1.2"/>
+            <text x="121" y="170" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">800–1.600 mm² + CoWoS</text>
+            <text x="121" y="186" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle">Per modulo acceleratore IA</text>
+
+            <line x1="219" y1="173" x2="241" y2="173" stroke="#F59E0B" stroke-width="1.5"/>
+            <polygon points="241,169 249,173 241,177" fill="#F59E0B"/>
+
+            <rect x="251" y="151" width="195" height="44" rx="7" fill="#0B1220" stroke="#F59E0B" stroke-width="1.2"/>
+            <text x="348" y="170" fill="#FBBF24" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Stack HBM3e (3x wafer)</text>
+            <text x="348" y="186" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle">8–16 die DRAM verticali</text>
+
+            <line x1="446" y1="173" x2="468" y2="173" stroke="#F59E0B" stroke-width="1.5"/>
+            <polygon points="468,169 476,173 468,177" fill="#F59E0B"/>
+
+            <rect x="478" y="151" width="216" height="44" rx="7" fill="#0B1220" stroke="#10B981" stroke-width="1.2"/>
+            <text x="586" y="170" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Server  (~70% margine)</text>
+            <text x="586" y="186" fill="#10B981" font-family="Inter, sans-serif" font-size="10" text-anchor="middle">Pagamenti CapEx pluriennali</text>
+          </svg>
+        </div>
+        <figcaption class="diagram-caption">
+          Un singolo cluster di addestramento da 100.000 GPU assorbe la superficie di wafer logici avanzati, interposer CoWoS e wafer DRAM di 400.000–600.000 console di fascia alta.
+        </figcaption>
+      </figure>
+
       <ul>
         <li><strong>Silicio di calcolo (area wafer):</strong> Il SoC di una console moderna occupa circa 250–350 mm² su nodi da 4 nm o 5 nm. Un singolo acceleratore GPU IA di punta supera 800–1.600 mm² di silicio avanzato più packaging CoWoS.</li>
         <li><strong>Il moltiplicatore data center:</strong> Un singolo cluster hyperscale da 100.000 GPU consuma approssimativamente la stessa superficie di wafer avanzati e capacità di packaging di 400.000–600.000 console di fascia alta. A livello globale, gli hyperscaler assorbono ogni anno l’equivalente di 10–15 milioni di console.</li>
         <li><strong>Cannibalizzazione della memoria (HBM vs GDDR):</strong> La memoria HBM impila verticalmente 8–16 die DRAM. Produrre un gigabyte di HBM richiede circa tre volte la capacità wafer della GDDR6, con rese inferiori. SK Hynix, Micron e Samsung stanno convertendo linee DRAM standard verso HBM, facendo impennare i costi per tutto il segmento consumer.</li>
       </ul>
 
+      <blockquote class="pull-quote">
+        <p>
+          «L’industria del gaming non compete più solo con sé stessa per le linee produttive: compete contro data center IA multimiliardari pronti a pagare dieci volte di più ogni millimetro quadrato di silicio.»
+        </p>
+      </blockquote>
+
       <h2>3. Unit economics: perché il gaming perde sempre l’asta</h2>
-      <ul>
-        <li><strong>Hardware gaming consumer:</strong> I produttori di console operano con margini hardware minimi o negativi, recuperando i costi in cinque anni tramite vendite digitali e abbonamenti. Ogni aumento di 50 dollari nella distinta base (BOM) frena le vendite.</li>
-        <li><strong>Infrastruttura IA:</strong> Un hyperscaler acquista acceleratori come CapEx legato a contratti cloud pluriennali, pagando 30.000–40.000 dollari per modulo con pagamenti anticipati pluriennali per bloccare la capacità produttiva.</li>
-      </ul>
+      <p>
+        Nella produzione industriale la capacità confluisce sempre verso il margine:
+      </p>
+
+      <div class="comparison-table-wrap" role="region" aria-label="Confronto tra console gaming, GPU IA e cluster da 100.000 GPU">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Risorsa / Metrica</th>
+              <th>1 Console Gaming</th>
+              <th>1 GPU IA di Punta</th>
+              <th>1 Cluster IA (100K GPU)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Silicio logico</td>
+              <td>250 – 350 mm² (4nm/5nm)</td>
+              <td>800 – 1.600 mm² (Avanzato)</td>
+              <td>Equivalente 400K–600K console</td>
+            </tr>
+            <tr>
+              <td>Memoria e intensità wafer</td>
+              <td>16 GB GDDR6 (1x base)</td>
+              <td>80 – 192 GB HBM3e (3x wafer/GB)</td>
+              <td>Equivalente DRAM 600K–850K console</td>
+            </tr>
+            <tr>
+              <td>Packaging avanzato</td>
+              <td>Substrato organico standard</td>
+              <td>Interposer in silicio CoWoS</td>
+              <td>Linee CoWoS bloccate con anni di anticipo</td>
+            </tr>
+            <tr>
+              <td>Unit economics e margine</td>
+              <td> retail · ~5% (o negativo)</td>
+              <td>.000 – .000 · ~70% margine</td>
+              <td>+ CapEx con anticipi vincolanti</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <p>
         Quando un cliente acquista wafer per vendere una console da 499 dollari con margine del 5% e un altro acquista gli stessi wafer per vendere un server da 35.000 dollari con margine del 70%, l’esito è scontato.
       </p>
 
       <h2>4. Perché le future console e i PC gaming diventeranno più semplici</h2>
-      <h3>1. Chip più piccoli e forte ricorso all’upscaling IA</h3>
       <p>
-        Invece del rendering 4K nativo a forza bruta, le prossime console utilizzeranno die più compatti ed economici abbinati a unità neurali dedicate: generazione di frame e upscaling IA sosterranno il 70% del carico visivo.
-      </p>
-      <h3>2. Ascesa di console ibride e thin client</h3>
-      <p>
-        Immobilizzare 32 GB di memoria veloce e 250 W in milioni di salotti inattivi per 20 ore al giorno è inefficiente rispetto a un data center utilizzato all’80%. I modelli entry-level diventeranno sempre più simili a thin client che demandano fisica AAA e ray tracing al cloud.
-      </p>
-      <h3>3. Modularità e cicli hardware più lunghi</h3>
-      <p>
-        Il salto generazionale ogni 5–7 anni allo stesso prezzo di 399–499 dollari è finito: ci attendono cicli di 8–10 anni, componenti standardizzati e un ecosistema a due livelli.
+        Se il silicio di punta e la memoria ad alta larghezza di banda restano strutturalmente costosi e scarsi, la gravità economica spingerà l’hardware consumer verso una semplificazione radicale:
       </p>
 
-      <h2>Conclusione: il silicio segue il ritorno sul capitale investito</h2>
+      <div class="layer-card">
+        <div class="layer-card-top">
+          <span class="layer-num">1</span>
+          <h3>Chip più piccoli e forte ricorso all’upscaling IA</h3>
+        </div>
+        <p>
+          Invece del rendering 4K nativo a forza bruta, le prossime console utilizzeranno die più compatti ed economici abbinati a unità neurali dedicate: generazione di frame e upscaling IA sosterranno il 70% del carico visivo.
+        </p>
+      </div>
+
+      <div class="layer-card">
+        <div class="layer-card-top">
+          <span class="layer-num">2</span>
+          <h3>Ascesa di console ibride e thin client</h3>
+        </div>
+        <p>
+          Immobilizzare 32 GB di memoria veloce e 250 W in milioni di salotti inattivi per 20 ore al giorno è inefficiente rispetto a un data center utilizzato all’80%. I modelli entry-level diventeranno sempre più simili a thin client che demandano fisica AAA e ray tracing al cloud.
+        </p>
+      </div>
+
+      <div class="layer-card">
+        <div class="layer-card-top">
+          <span class="layer-num">3</span>
+          <h3>Modularità e cicli hardware più lunghi</h3>
+        </div>
+        <p>
+          Il salto generazionale ogni 5–7 anni allo stesso prezzo di 399–499 dollari è finito: ci attendono cicli di 8–10 anni, componenti standardizzati e un ecosistema a due livelli.
+        </p>
+      </div>
+
+      <h2>Il silicio segue il ritorno sul capitale investito</h2>
       <p>
-        Il futuro dell’hardware gaming sarà deciso dall’economia dei wafer. Per qualsiasi dirigente o stratega di prodotto, la lezione è chiara: <strong>non costruire mai una roadmap dando per scontato che i fornitori sovvenzionino silicio consumer a basso margine quando alla porta della fabbrica attende una domanda enterprise ad alto margine.</strong>
+        Il futuro dell’hardware gaming sarà deciso dall’economia dei wafer. Quando la domanda globale di calcolo si sposta verso infrastrutture IA centralizzate, inserire silicio costoso di ultima generazione in ogni casa diventa economicamente inefficiente.
       </p>
+
+      <div class="closing-callout">
+        <div class="closing-callout-label">Principio operativo</div>
+        <p>
+          Per i giocatori si chiude l’era dell’hardware locale economico a forza bruta. Per qualsiasi dirigente o stratega di prodotto, la lezione è chiara: non costruire mai una roadmap dando per scontato che i fornitori sovvenzionino silicio consumer a basso margine quando alla porta della fabbrica attende una domanda enterprise ad alto margine.
+        </p>
+      </div>
     </article>
 
     <div class="mid-back-wrap" style="margin-top: 1.75rem;">

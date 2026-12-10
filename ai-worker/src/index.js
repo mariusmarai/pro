@@ -176,12 +176,12 @@ try {
     const role = turn.role === "model" || turn.role === "assistant" ? "model" : "user";
     contents.push({
       role,
-      parts: [{ text: String(turn.text).slice(0, MAX_HISTORY_ITEM_CHARS) }]
+      parts: [{ text: String(turn.text).slice(0, MAX_HISTORY_ITEM_CHARS)  + "\n\nKeep answers well-structured, concise (around 180-320 words), and always finish every response with a complete sentence."}]
     });
   }
   contents.push({
     role: "user",
-    parts: [{ text: message }]
+    parts: [{ text: message  + "\n\nKeep answers well-structured, concise (around 180-320 words), and always finish every response with a complete sentence."}]
   });
 
   const model = env.GEMINI_MODEL || "gemini-2.5-flash";
@@ -193,10 +193,11 @@ try {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       systemInstruction: {
-        parts: [{ text: SYSTEM_PROMPT }]
+        parts: [{ text: SYSTEM_PROMPT  + "\n\nKeep answers well-structured, concise (around 180-320 words), and always finish every response with a complete sentence."}]
       },
       contents,
       generationConfig: {
+          maxOutputTokens: 1400,
         temperature: 0.25,
         maxOutputTokens: MAX_OUTPUT_TOKENS
       }
@@ -215,10 +216,16 @@ try {
   const reply =
     data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() ||
     "Information is not available at the moment. Please reach out via https://mariusmarai.com/contact.html.";
+const finishReason = data?.candidates?.[0]?.finishReason;
+const cleanReply = (finishReason === 'MAX_TOKENS' && /[.!?]["'»”)]?\s+[^.!?]+$/.test(reply))
+  ? reply.replace(/([.!?]["'»”)]?)\s+[^.!?]+$/, 'const reply =
+    data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() ||
+    "Information is not available at the moment. Please reach out via https://mariusmarai.com/contact.html.";')
+  : reply;
 
   await logAnonymizedInteraction(env, { lang, question: message, reply });
 
-  return new Response(JSON.stringify({ reply }), {
+  return new Response(JSON.stringify({ reply: cleanReply }), {
     status: 200,
     headers: { ...corsHeaders, "Content-Type": "application/json" }
   });

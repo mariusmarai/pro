@@ -1037,15 +1037,43 @@ domObs.observe(document.body, { childList: true, subtree: true });
   `;
   document.head.appendChild(style);
 
+  function isDesktopKeyboard() {
+    const isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    return window.innerWidth > 640 && !isCoarsePointer;
+  }
+
+  function syncEnterKeyHint(textarea) {
+    textarea.setAttribute('enterkeyhint', isDesktopKeyboard() ? 'send' : 'enter');
+  }
+
   function bindMultilineBehavior() {
     const textarea = document.getElementById('mm-ai-input');
     if (!textarea || textarea.dataset.multilineBound === '1') return;
     textarea.dataset.multilineBound = '1';
-    textarea.setAttribute('enterkeyhint', 'enter');
+    syncEnterKeyHint(textarea);
+    window.addEventListener('resize', () => syncEnterKeyHint(textarea), { passive: true });
 
-    // Enter insereaza linie noua; trimiterea se face exclusiv din butonul Send
     textarea.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') {
+      if (e.key !== 'Enter') return;
+
+      if (isDesktopKeyboard()) {
+        // Pe PC: Shift+Enter = rand nou; Enter simplu = trimite mesajul
+        if (e.shiftKey) {
+          e.stopPropagation();
+          return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        const form = document.getElementById('mm-ai-form');
+        const sendBtn = document.getElementById('mm-ai-send-btn');
+        if (sendBtn && sendBtn.disabled) return;
+        if (form && typeof form.requestSubmit === 'function') {
+          form.requestSubmit();
+        } else if (sendBtn) {
+          sendBtn.click();
+        }
+      } else {
+        // Pe telefon/tableta touch: Enter = rand nou; trimitere doar din butonul Send
         e.stopPropagation();
       }
     });

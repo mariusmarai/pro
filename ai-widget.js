@@ -473,7 +473,7 @@ document.head.appendChild(style);
       <div class="mm-ai-messages" id="mm-ai-messages"></div>
       <div class="mm-ai-prompts" id="mm-ai-prompts"></div>
       <form class="mm-ai-form" id="mm-ai-form">
-        <div class="mm-ai-input-wrap"><input type="text" class="mm-ai-input" id="mm-ai-input" maxlength="800" autocomplete="off" /><span class="mm-ai-char-counter" id="mm-ai-char-counter"></span></div>
+        <div class="mm-ai-input-wrap"><textarea rows="2"   class="mm-ai-input" id="mm-ai-input" maxlength="800" autocomplete="off" /></textarea><span class="mm-ai-char-counter" id="mm-ai-char-counter"></span></div>
         <button type="submit" class="mm-ai-send" id="mm-ai-send-btn"></button>
       </form>
     `;
@@ -999,4 +999,60 @@ const domObs = new MutationObserver(initPolish);
 if (document.body) {
 domObs.observe(document.body, { childList: true, subtree: true });
 }
+})();
+
+/* mm-ai-multiline-input */
+(function () {
+  if (typeof document === 'undefined' || document.getElementById('mm-ai-multiline-input')) return;
+
+  const style = document.createElement('style');
+  style.id = 'mm-ai-multiline-input';
+  style.textContent = `
+    .mm-ai-form {
+      align-items: flex-end !important;
+    }
+    textarea#mm-ai-input.mm-ai-input {
+      resize: none !important;
+      min-height: 2.95rem !important;
+      max-height: 4.5rem !important;
+      line-height: 1.35 !important;
+      padding-top: 0.52rem !important;
+      padding-bottom: 0.52rem !important;
+      overflow-y: auto !important;
+      font-family: inherit !important;
+    }
+    @media (max-width: 640px) {
+      textarea#mm-ai-input.mm-ai-input {
+        font-size: 16px !important;
+        min-height: 3.15rem !important;
+        max-height: 4.8rem !important;
+      }
+    }
+    .mm-ai-send {
+      align-self: stretch !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+  `;
+  document.head.appendChild(style);
+
+  function bindMultilineBehavior() {
+    const textarea = document.getElementById('mm-ai-input');
+    if (!textarea || textarea.dataset.multilineBound === '1') return;
+    textarea.dataset.multilineBound = '1';
+    textarea.setAttribute('enterkeyhint', 'enter');
+
+    // Enter insereaza linie noua; trimiterea se face exclusiv din butonul Send
+    textarea.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.stopPropagation();
+      }
+    });
+  }
+
+  bindMultilineBehavior();
+  if (document.body) {
+    new MutationObserver(bindMultilineBehavior).observe(document.body, { childList: true, subtree: true });
+  }
 })();

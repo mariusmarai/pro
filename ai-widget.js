@@ -721,7 +721,7 @@ const style = document.createElement('style');
 style.id = 'mm-ai-mobile-fullscreen';
 style.textContent = `
 @media (max-width: 640px) {
-  .mm-ai-panel.open {
+  #mm-ai-panel.open {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
@@ -741,12 +741,12 @@ style.textContent = `
     padding-top: env(safe-area-inset-top, 0px) !important;
     padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   }
-  .mm-ai-panel.open .mm-ai-header {
+  #mm-ai-panel.open .mm-ai-header {
     padding: 0.9rem 1rem !important;
     border-radius: 0 !important;
     flex-shrink: 0 !important;
   }
-  .mm-ai-panel.open .mm-ai-close {
+  #mm-ai-panel.open .mm-ai-close {
     width: 2.25rem !important;
     height: 2.25rem !important;
     font-size: 1.35rem !important;
@@ -754,26 +754,26 @@ style.textContent = `
     align-items: center !important;
     justify-content: center !important;
   }
-  .mm-ai-panel.open .mm-ai-messages {
+  #mm-ai-panel.open .mm-ai-messages {
     flex: 1 1 auto !important;
     min-height: 0 !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch;
     padding: 1rem !important;
   }
-  .mm-ai-panel.open .mm-ai-prompts {
+  #mm-ai-panel.open .mm-ai-prompts {
     flex-shrink: 0 !important;
     padding: 0.5rem 0.9rem !important;
   }
-  .mm-ai-panel.open .mm-ai-form {
+  #mm-ai-panel.open .mm-ai-form {
     flex-shrink: 0 !important;
     padding: 0.7rem 0.9rem !important;
   }
-  .mm-ai-panel.open .mm-ai-input {
+  #mm-ai-panel.open .mm-ai-input {
     font-size: 16px !important;
     padding: 0.65rem 0.85rem !important;
   }
-  .mm-ai-panel.open .mm-ai-send {
+  #mm-ai-panel.open .mm-ai-send {
     padding: 0.65rem 1rem !important;
   }
   body.mm-ai-lock-scroll {
@@ -785,7 +785,7 @@ style.textContent = `
 document.head.appendChild(style);
 
 function syncScrollLock() {
-const panel = document.querySelector('.mm-ai-panel');
+const panel = document.querySelector('#mm-ai-panel');
 const isMobile = window.innerWidth <= 640;
 const isOpen = Boolean(panel && panel.classList.contains('open'));
 document.body.classList.toggle('mm-ai-lock-scroll', isMobile && isOpen);
@@ -793,7 +793,7 @@ document.body.classList.toggle('mm-ai-lock-scroll', isMobile && isOpen);
 
 const observer = new MutationObserver(syncScrollLock);
 function attachObserver() {
-const panel = document.querySelector('.mm-ai-panel');
+const panel = document.querySelector('#mm-ai-panel');
 if (panel) {
   observer.observe(panel, { attributes: true, attributeFilter: ['class'] });
   syncScrollLock();

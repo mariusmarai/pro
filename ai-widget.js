@@ -812,3 +812,120 @@ if (document.body) {
 }
 window.addEventListener('resize', syncScrollLock, { passive: true });
 })();
+
+/* mm-ai-desktop-polish */
+(function () {
+  if (typeof document === 'undefined' || document.getElementById('mm-ai-desktop-polish')) return;
+
+  // 1. CSS responsive PC & Tablet (+22% dimensiune, clamp fluid, font chip-uri aliniat cu mesajul de intampinare)
+  const style = document.createElement('style');
+  style.id = 'mm-ai-desktop-polish';
+  style.textContent = `
+    @media (min-width: 641px) {
+      #mm-ai-panel {
+        width: clamp(390px, 32vw, 455px) !important;
+        max-width: calc(100vw - 2.5rem) !important;
+        height: min(600px, calc(100vh - 6.75rem)) !important;
+        max-height: calc(100vh - 6.75rem) !important;
+      }
+      .mm-ai-messages {
+        padding: 1.05rem 1.1rem !important;
+      }
+      .mm-ai-prompts {
+        padding: 0.65rem 1.1rem 0.75rem !important;
+        gap: 0.48rem !important;
+      }
+      .mm-ai-chip {
+        font-size: 0.875rem !important;
+        line-height: 1.38 !important;
+        padding: 0.45rem 0.85rem !important;
+      }
+    }
+    .mm-ai-dot.mm-ai-logo-badge {
+      width: 22px !important;
+      height: 22px !important;
+      min-width: 22px !important;
+      border-radius: 50% !important;
+      background: #0f172a !important;
+      border: 1px solid rgba(245, 158, 11, 0.55) !important;
+      box-shadow: none !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      overflow: hidden !important;
+      padding: 0 !important;
+    }
+    .mm-ai-dot.mm-ai-logo-badge img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
+    }
+  `;
+  document.head.appendChild(style);
+
+  const CHAT_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>';
+  const CLOSE_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+
+  function resolveLogoSrc() {
+    const pageLogo = document.querySelector('footer img, header img, nav img, img[alt*="mariusmarAI" i]');
+    if (pageLogo && pageLogo.getAttribute('src')) {
+      return pageLogo.getAttribute('src');
+    }
+    const isNestedBlog = /\/blog\/[a-z]{2}\//i.test(window.location.pathname);
+    return isNestedBlog ? '../../logo.png' : 'logo.png';
+  }
+
+  function applyHeaderLogo() {
+    const dot = document.querySelector('#mm-ai-panel .mm-ai-dot');
+    if (!dot || dot.dataset.logoApplied === '1') return;
+    const img = document.createElement('img');
+    img.src = resolveLogoSrc();
+    img.alt = 'mariusmarAI';
+    img.onerror = function () {
+      dot.classList.remove('mm-ai-logo-badge');
+      dot.innerHTML = '';
+    };
+    dot.classList.add('mm-ai-logo-badge');
+    dot.innerHTML = '';
+    dot.appendChild(img);
+    dot.dataset.logoApplied = '1';
+  }
+
+  function syncFabIcon() {
+    const panel = document.querySelector('#mm-ai-panel');
+    const fab = document.querySelector('#mm-ai-toggle, #mm-ai-fab, .mm-ai-fab, .mm-ai-toggle, [data-mm-ai-toggle]');
+    if (!panel || !fab) return;
+    const isOpen = panel.classList.contains('open');
+    const consent = localStorage.getItem('mariusmarai_cookie_consent');
+    if (consent !== 'all') return;
+
+    if (isOpen && fab.dataset.mmState !== 'close') {
+      if (!fab.dataset.chatHtml) fab.dataset.chatHtml = fab.innerHTML || CHAT_SVG;
+      fab.innerHTML = CLOSE_SVG;
+      fab.dataset.mmState = 'close';
+    } else if (!isOpen && fab.dataset.mmState === 'close') {
+      fab.innerHTML = fab.dataset.chatHtml || CHAT_SVG;
+      fab.dataset.mmState = 'chat';
+    }
+  }
+
+  function initPolish() {
+    applyHeaderLogo();
+    syncFabIcon();
+    const panel = document.querySelector('#mm-ai-panel');
+    if (panel && !panel.dataset.polishObserved) {
+      panel.dataset.polishObserved = '1';
+      new MutationObserver(function () {
+        applyHeaderLogo();
+        syncFabIcon();
+      }).observe(panel, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  initPolish();
+  const domObs = new MutationObserver(initPolish);
+  if (document.body) {
+    domObs.observe(document.body, { childList: true, subtree: true });
+  }
+})();

@@ -1056,3 +1056,64 @@ domObs.observe(document.body, { childList: true, subtree: true });
     new MutationObserver(bindMultilineBehavior).observe(document.body, { childList: true, subtree: true });
   }
 })();
+
+/* mm-ai-smart-scroll */
+(function () {
+  if (typeof document === 'undefined' || window.__mmAiSmartScrollInit) return;
+  window.__mmAiSmartScrollInit = true;
+
+  function scrollToResponseStart(box, botMsg) {
+    // Pastram vizibili ~56px deasupra inceputului raspunsului (finalul intrebarii utilizatorului)
+    const contextPeekPx = 56;
+    const boxRect = box.getBoundingClientRect();
+    const msgRect = botMsg.getBoundingClientRect();
+    const targetTop = Math.max(0, box.scrollTop + (msgRect.top - boxRect.top) - contextPeekPx);
+
+    requestAnimationFrame(() => {
+      box.scrollTo({
+        top: targetTop,
+        behavior: 'smooth'
+      });
+    });
+  }
+
+  function attachScrollObserver() {
+    const box = document.getElementById('mm-ai-messages');
+    if (!box || box.dataset.smartScrollBound === '1') return Boolean(box);
+    box.dataset.smartScrollBound = '1';
+
+    let initialHydrated = false;
+    setTimeout(() => { initialHydrated = true; }, 400);
+
+    const observer = new MutationObserver((mutations) => {
+      if (!initialHydrated) return;
+
+      for (const m of mutations) {
+        for (const node of m.addedNodes) {
+          if (node.nodeType !== 1) continue;
+
+          // La intrebarea utilizatorului sau bula de typing, mergem jos
+          if (node.classList.contains('user') || node.id === 'mm-ai-typing-bubble') {
+            box.scrollTop = box.scrollHeight;
+            continue;
+          }
+
+          // Cand soseste raspunsul final al asistentului, ancoram la inceputul bulei + finalul intrebarii
+          if (node.classList.contains('bot') && node.id !== 'mm-ai-typing-bubble') {
+            scrollToResponseStart(box, node);
+          }
+        }
+      }
+    });
+
+    observer.observe(box, { childList: true });
+    return true;
+  }
+
+  if (!attachScrollObserver() && document.body) {
+    const bodyObs = new MutationObserver(() => {
+      if (attachScrollObserver()) bodyObs.disconnect();
+    });
+    bodyObs.observe(document.body, { childList: true, subtree: true });
+  }
+})();

@@ -301,6 +301,168 @@
       font-weight: 700;
     }
 
+    /* Sub-tabs (Games inside each Pillar) */
+    .subtab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+    .subtab-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.52rem 0.95rem;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+    }
+    .subtab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--bg-card);
+    }
+    .subtab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0B1220;
+      font-weight: 700;
+    }
+    .subtab-badge {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.12rem 0.42rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+    }
+    .subtab-btn.active .subtab-badge {
+      background: rgba(11, 18, 32, 0.16);
+      color: #0B1220;
+    }
+
+    /* Diagnostic Quiz Cards */
+    .quiz-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .quiz-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+    }
+    .quiz-q-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      line-height: 1.45;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.7rem 0.95rem;
+      border-radius: 9px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      transition: all 0.18s ease;
+    }
+    .quiz-opt-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+    .quiz-opt-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .quiz-radio-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+      display: inline-grid;
+      place-content: center;
+    }
+    .quiz-opt-btn.selected .quiz-radio-dot {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+    .quiz-opt-btn.selected .quiz-radio-dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #0B1220;
+    }
+    .verdict-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.1));
+      border: 1px solid var(--accent);
+      border-radius: 13px;
+      padding: 1.35rem 1.4rem;
+      margin-bottom: 1.35rem;
+    }
+    .verdict-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #0B1220;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+    .verdict-box h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.22rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .verdict-box p {
+      margin-bottom: 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+    .verdict-pending {
+      background: var(--bg-primary);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.35rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
     /* Footer */
     .site-footer {
       border-top: 1px solid var(--border);
@@ -677,6 +839,8 @@
       <button type="button" class="tab-btn" data-play="ment" data-i18n="ptab_3">03. Mentoring Play</button>
       <button type="button" class="tab-btn" data-play="coach" data-i18n="ptab_4">04. Coaching Play</button>
     </div>
+
+    <div class="subtab-bar" id="subtab-bar" role="tablist" aria-label="Playbook selector"></div>
 
     <div class="panel-box" id="play-stage">
       <div class="reset-row">
@@ -1569,10 +1733,11 @@
     };
   </script>
 
+    <script src="play-data.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const STORAGE_LANG_KEY = 'mariusmarai_lang';
-      const STORAGE_PLAY_KEY = 'mariusmarai_play_state_v2';
+      const STORAGE_PLAY_KEY = 'mariusmarai_play_state_v3';
 
       try {
         const hamburgerBtn = document.getElementById('hamburger-btn');
@@ -1594,36 +1759,62 @@
         }
       } catch (e) {}
 
-      let activePlay = 'auto';
-      const initialHash = window.location.hash.replace('#', '');
-      if (['auto', 'holi', 'ment', 'coach'].includes(initialHash)) {
-        activePlay = initialHash;
-      }
+      let activePillar = 'auto';
+      let activeGameId = 'hybrid';
 
-      let checkedState = { auto: {}, holi: {}, ment: {}, coach: {} };
+      function parseHashState() {
+        const rawHash = (window.location.hash || '').replace('#', '').trim().toLowerCase();
+        if (!rawHash) return;
+        const parts = rawHash.split('-');
+        if (['auto', 'holi', 'ment', 'coach'].includes(parts[0])) {
+          activePillar = parts[0];
+          if (parts[1]) activeGameId = parts[1];
+        }
+      }
+      parseHashState();
+
+      // State: { "auto:hybrid": { 0: true, ... }, "auto:agentic": { 0: 2, 1: 1, ... } }
+      let playState = {};
       try {
         const raw = localStorage.getItem(STORAGE_PLAY_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            ['auto', 'holi', 'ment', 'coach'].forEach(function (k) {
-              if (parsed[k] && typeof parsed[k] === 'object') {
-                checkedState[k] = parsed[k];
-              }
-            });
-          }
+          if (parsed && typeof parsed === 'object') playState = parsed;
         }
       } catch (e) {}
 
       function savePlayState() {
         try {
-          localStorage.setItem(STORAGE_PLAY_KEY, JSON.stringify(checkedState));
+          localStorage.setItem(STORAGE_PLAY_KEY, JSON.stringify(playState));
         } catch (e) {}
       }
 
-      function updateProgressUI(total) {
-        if (typeof translations === 'undefined') return;
-        const currentMap = checkedState[activePlay] || {};
+      function getLangBundle() {
+        const all = window.MM_PLAY_DATA || {};
+        return all[currentLang] || all.en;
+      }
+
+      function getGamesForPillar(pillar) {
+        const bundle = getLangBundle();
+        return (bundle && bundle.pillars && bundle.pillars[pillar]) || [];
+      }
+
+      function ensureValidGame() {
+        const games = getGamesForPillar(activePillar);
+        if (!games.length) return null;
+        let found = games.find(g => g.id === activeGameId);
+        if (!found) {
+          found = games[0];
+          activeGameId = found.id;
+        }
+        return found;
+      }
+
+      function updateChecklistProgress(game, stateKey) {
+        const bundle = getLangBundle();
+        const ui = bundle.ui;
+        const currentMap = playState[stateKey] || {};
+        const total = game.checks.length;
         let done = 0;
         for (let i = 0; i < total; i++) {
           if (currentMap[i]) done++;
@@ -1632,43 +1823,95 @@
         const pctEl = document.getElementById('prog-pct');
         const fillEl = document.getElementById('prog-fill');
         const statusEl = document.getElementById('prog-status');
-        const dict = translations[currentLang] || translations.en;
 
         if (pctEl) pctEl.textContent = pct + '% (' + done + '/' + total + ')';
         if (fillEl) fillEl.style.width = pct + '%';
         if (statusEl) {
           const statusKey = pct === 0 ? 'st_low' : (pct < 80 ? 'st_mid' : 'st_high');
-          statusEl.textContent = dict[statusKey] || translations.en[statusKey] || '';
+          statusEl.textContent = ui[statusKey] || '';
         }
       }
 
+      function renderSubTabs(games) {
+        const subBar = document.getElementById('subtab-bar');
+        if (!subBar) return;
+        subBar.innerHTML = '';
+        games.forEach(function (g, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'subtab-btn' + (g.id === activeGameId ? ' active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', g.id === activeGameId ? 'true' : 'false');
+
+          const badge = document.createElement('span');
+          badge.className = 'subtab-badge';
+          badge.textContent = g.type === 'quiz' ? 'QUIZ' : 'CHECKLIST';
+
+          const label = document.createElement('span');
+          label.textContent = (idx + 1) + '. ' + g.tab;
+
+          btn.appendChild(label);
+          btn.appendChild(badge);
+
+          btn.addEventListener('click', function () {
+            activeGameId = g.id;
+            if (history.replaceState) {
+              history.replaceState(null, '', '#' + activePillar + '-' + activeGameId);
+            }
+            renderPlay();
+          });
+          subBar.appendChild(btn);
+        });
+      }
+
       function renderPlay() {
-        if (typeof translations === 'undefined') return;
-        const dict = translations[currentLang] || translations.en;
-        const data = (dict.plays && dict.plays[activePlay]) || translations.en.plays[activePlay] || translations.en.plays.auto;
+        const bundle = getLangBundle();
+        if (!bundle) return;
+        const ui = bundle.ui;
+        const games = getGamesForPillar(activePillar);
+        const game = ensureValidGame();
+        if (!game) return;
 
         document.querySelectorAll('.tab-btn').forEach(function (b) {
-          b.classList.toggle('active', b.dataset.play === activePlay);
+          b.classList.toggle('active', b.dataset.play === activePillar);
         });
+
+        renderSubTabs(games);
+
+        const stateKey = activePillar + ':' + game.id;
+        if (!playState[stateKey] || typeof playState[stateKey] !== 'object') {
+          playState[stateKey] = {};
+        }
 
         const kickerEl = document.getElementById('play-kicker');
         const headingEl = document.getElementById('play-heading');
         const introEl = document.getElementById('play-intro');
+        const resetBtn = document.getElementById('reset-checks');
+        const progLabelEl = document.querySelector('[data-i18n="prog_label"]');
+        const stepsHeadingEl = document.querySelector('[data-i18n="steps_heading"]');
+        const safetyHeadingEl = document.querySelector('[data-i18n="safety_heading"]');
         const listEl = document.getElementById('checklist-container');
         const stepsEl = document.getElementById('steps-list');
         const safetyEl = document.getElementById('safety-list');
 
-        if (kickerEl) kickerEl.textContent = data.kicker;
-        if (headingEl) headingEl.textContent = data.heading;
-        if (introEl) introEl.textContent = data.intro;
+        if (kickerEl) kickerEl.textContent = game.kicker;
+        if (headingEl) headingEl.textContent = game.heading;
+        if (introEl) introEl.textContent = game.intro;
+        if (stepsHeadingEl) stepsHeadingEl.textContent = ui.steps_heading;
+        if (safetyHeadingEl) safetyHeadingEl.textContent = ui.safety_heading;
 
-        if (listEl) {
+        // Eliminam eventualul verdict box anterior
+        const oldVerdict = document.getElementById('mm-quiz-verdict-wrap');
+        if (oldVerdict) oldVerdict.remove();
+
+        if (game.type === 'checklist') {
+          if (resetBtn) resetBtn.textContent = ui.btn_reset_check;
+          if (progLabelEl) progLabelEl.textContent = ui.prog_label;
+
+          listEl.className = 'checklist-group';
           listEl.innerHTML = '';
-          if (!checkedState[activePlay] || typeof checkedState[activePlay] !== 'object') {
-            checkedState[activePlay] = {};
-          }
-          data.checks.forEach(function (text, idx) {
-            const isChecked = Boolean(checkedState[activePlay][idx]);
+          game.checks.forEach(function (text, idx) {
+            const isChecked = Boolean(playState[stateKey][idx]);
             const label = document.createElement('label');
             label.className = 'check-item' + (isChecked ? ' checked' : '');
 
@@ -1676,40 +1919,147 @@
             cb.type = 'checkbox';
             cb.checked = isChecked;
             cb.addEventListener('change', function () {
-              checkedState[activePlay][idx] = cb.checked;
+              playState[stateKey][idx] = cb.checked;
               label.classList.toggle('checked', cb.checked);
               savePlayState();
-              updateProgressUI(data.checks.length);
+              updateChecklistProgress(game, stateKey);
             });
 
             const span = document.createElement('span');
             span.textContent = text;
-
             label.appendChild(cb);
             label.appendChild(span);
             listEl.appendChild(label);
           });
-        }
 
-        if (stepsEl) {
-          stepsEl.innerHTML = '';
-          data.steps.forEach(function (s) {
-            const li = document.createElement('li');
-            li.textContent = s;
-            stepsEl.appendChild(li);
+          if (stepsEl) {
+            stepsEl.innerHTML = '';
+            game.steps.forEach(function (s) {
+              const li = document.createElement('li');
+              li.textContent = s;
+              stepsEl.appendChild(li);
+            });
+          }
+          if (safetyEl) {
+            safetyEl.innerHTML = '';
+            game.safety.forEach(function (s) {
+              const li = document.createElement('li');
+              li.textContent = s;
+              safetyEl.appendChild(li);
+            });
+          }
+          updateChecklistProgress(game, stateKey);
+        } else if (game.type === 'quiz') {
+          if (resetBtn) resetBtn.textContent = ui.btn_reset_quiz;
+          if (progLabelEl) progLabelEl.textContent = ui.quiz_progress;
+
+          const totalQ = game.questions.length;
+          let answeredCount = 0;
+          let totalScore = 0;
+
+          listEl.className = 'quiz-group';
+          listEl.innerHTML = '';
+
+          game.questions.forEach(function (qObj, qIdx) {
+            const selectedOptIdx = playState[stateKey][qIdx];
+            const hasAnswer = typeof selectedOptIdx === 'number' && qObj.options[selectedOptIdx];
+            if (hasAnswer) {
+              answeredCount++;
+              totalScore += qObj.options[selectedOptIdx].score;
+            }
+
+            const qCard = document.createElement('div');
+            qCard.className = 'quiz-card';
+
+            const qTitle = document.createElement('div');
+            qTitle.className = 'quiz-q-title';
+            qTitle.textContent = qObj.q;
+            qCard.appendChild(qTitle);
+
+            const optsWrap = document.createElement('div');
+            optsWrap.className = 'quiz-options';
+
+            qObj.options.forEach(function (opt, optIdx) {
+              const optBtn = document.createElement('button');
+              optBtn.type = 'button';
+              optBtn.className = 'quiz-opt-btn' + (selectedOptIdx === optIdx ? ' selected' : '');
+
+              const dot = document.createElement('span');
+              dot.className = 'quiz-radio-dot';
+
+              const lbl = document.createElement('span');
+              lbl.textContent = opt.label;
+
+              optBtn.appendChild(dot);
+              optBtn.appendChild(lbl);
+
+              optBtn.addEventListener('click', function () {
+                playState[stateKey][qIdx] = optIdx;
+                savePlayState();
+                renderPlay();
+              });
+
+              optsWrap.appendChild(optBtn);
+            });
+
+            qCard.appendChild(optsWrap);
+            listEl.appendChild(qCard);
           });
-        }
 
-        if (safetyEl) {
-          safetyEl.innerHTML = '';
-          data.safety.forEach(function (s) {
-            const li = document.createElement('li');
-            li.textContent = s;
-            safetyEl.appendChild(li);
-          });
-        }
+          const pct = totalQ > 0 ? Math.round((answeredCount / totalQ) * 100) : 0;
+          const pctEl = document.getElementById('prog-pct');
+          const fillEl = document.getElementById('prog-fill');
+          const statusEl = document.getElementById('prog-status');
 
-        updateProgressUI(data.checks.length);
+          if (pctEl) pctEl.textContent = pct + '% (' + answeredCount + '/' + totalQ + ' ' + ui.quiz_answered + ')';
+          if (fillEl) fillEl.style.width = pct + '%';
+
+          const verdictWrap = document.createElement('div');
+          verdictWrap.id = 'mm-quiz-verdict-wrap';
+
+          if (answeredCount < totalQ) {
+            if (statusEl) statusEl.textContent = ui.quiz_prompt_incomplete;
+            verdictWrap.className = 'verdict-pending';
+            verdictWrap.textContent = ui.quiz_prompt_incomplete;
+            listEl.insertAdjacentElement('afterend', verdictWrap);
+
+            // Afisam pasii si safety net-ul din primul verdict ca ghid general pana se raspunde la toate intrebarile
+            const previewV = game.verdicts[0];
+            if (stepsEl) {
+              stepsEl.innerHTML = '';
+              previewV.steps.forEach(s => { const li = document.createElement('li'); li.textContent = s; stepsEl.appendChild(li); });
+            }
+            if (safetyEl) {
+              safetyEl.innerHTML = '';
+              previewV.safety.forEach(s => { const li = document.createElement('li'); li.textContent = s; safetyEl.appendChild(li); });
+            }
+          } else {
+            let matchedVerdict = game.verdicts[game.verdicts.length - 1];
+            for (let i = 0; i < game.verdicts.length; i++) {
+              if (totalScore <= game.verdicts[i].maxScore) {
+                matchedVerdict = game.verdicts[i];
+                break;
+              }
+            }
+            if (statusEl) statusEl.textContent = matchedVerdict.title;
+
+            verdictWrap.className = 'verdict-box';
+            verdictWrap.innerHTML =
+              '<span class="verdict-badge">' + ui.quiz_verdict_badge + '</span>' +
+              '<h4>' + matchedVerdict.title + '</h4>' +
+              '<p>' + matchedVerdict.summary + '</p>';
+            listEl.insertAdjacentElement('afterend', verdictWrap);
+
+            if (stepsEl) {
+              stepsEl.innerHTML = '';
+              matchedVerdict.steps.forEach(s => { const li = document.createElement('li'); li.textContent = s; stepsEl.appendChild(li); });
+            }
+            if (safetyEl) {
+              safetyEl.innerHTML = '';
+              matchedVerdict.safety.forEach(s => { const li = document.createElement('li'); li.textContent = s; safetyEl.appendChild(li); });
+            }
+          }
+        }
       }
 
       function applyLanguage(lang) {
@@ -1723,74 +2073,64 @@
         });
 
         const dict = translations[currentLang];
-        if (dict.page_title) {
-          document.title = dict.page_title;
-        }
+        if (dict.page_title) document.title = dict.page_title;
         const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc && dict.page_desc) {
-          metaDesc.setAttribute('content', dict.page_desc);
-        }
+        if (metaDesc && dict.page_desc) metaDesc.setAttribute('content', dict.page_desc);
 
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
           const key = el.dataset.i18n;
-          if (dict[key] !== undefined) {
-            el.textContent = dict[key];
-          }
+          if (dict[key] !== undefined) el.textContent = dict[key];
         });
 
         const menuBlogLink = document.getElementById('menu-blog-link');
-        if (menuBlogLink) {
-          menuBlogLink.href = '/blog/' + currentLang + '/';
-        }
+        if (menuBlogLink) menuBlogLink.href = '/blog/' + currentLang + '/';
 
         renderPlay();
       }
 
-      try {
-        document.querySelectorAll('.lang-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            applyLanguage(btn.dataset.lang);
-          });
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.dataset.lang);
         });
+      });
 
-        document.querySelectorAll('.tab-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const nextPlay = btn.dataset.play;
-            if (!nextPlay) return;
-            activePlay = nextPlay;
-            if (history.replaceState) {
-              history.replaceState(null, '', '#' + activePlay);
-            }
-            renderPlay();
-          });
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const nextPillar = btn.dataset.play;
+          if (!nextPillar) return;
+          activePillar = nextPillar;
+          const games = getGamesForPillar(activePillar);
+          activeGameId = games.length ? games[0].id : '';
+          if (history.replaceState) {
+            history.replaceState(null, '', '#' + activePillar + (activeGameId ? '-' + activeGameId : ''));
+          }
+          renderPlay();
         });
+      });
 
-        const resetBtn = document.getElementById('reset-checks');
-        if (resetBtn) {
-          resetBtn.addEventListener('click', function () {
-            checkedState[activePlay] = {};
-            savePlayState();
-            renderPlay();
-          });
-        }
+      const resetBtn = document.getElementById('reset-checks');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          const stateKey = activePillar + ':' + activeGameId;
+          playState[stateKey] = {};
+          savePlayState();
+          renderPlay();
+        });
+      }
 
-        applyLanguage(currentLang);
-      } catch (err) {}
+      applyLanguage(currentLang);
 
       try {
         const pageUrl = window.location.href;
         const encodedUrl = encodeURIComponent(pageUrl);
         const encodedTitle = encodeURIComponent(document.title);
-
         const li = document.getElementById('share-linkedin');
         const wa = document.getElementById('share-whatsapp');
         const em = document.getElementById('share-email');
         const cp = document.getElementById('share-copy');
-
         if (li) li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodedUrl;
         if (wa) wa.href = 'https://api.whatsapp.com/send?text=' + encodedTitle + '%20-%20' + encodedUrl;
         if (em) em.href = 'mailto:?subject=' + encodedTitle + '&body=' + encodedTitle + '%0A' + encodedUrl;
-
         if (cp) {
           cp.addEventListener('click', function () {
             const showCopied = function () {

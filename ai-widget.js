@@ -717,34 +717,35 @@ document.head.appendChild(style);
 /* mm-ai-mobile-fullscreen */
 (function () {
 if (typeof document === 'undefined' || document.getElementById('mm-ai-mobile-fullscreen')) return;
+
 const style = document.createElement('style');
 style.id = 'mm-ai-mobile-fullscreen';
 style.textContent = `
 @media (max-width: 640px) {
   #mm-ai-panel.open {
     position: fixed !important;
-    top: 0 !important;
+    top: var(--mm-vv-top, 0px) !important;
     left: 0 !important;
     right: 0 !important;
-    bottom: 0 !important;
+    bottom: auto !important;
     width: 100% !important;
     max-width: 100% !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    max-height: 100dvh !important;
+    height: var(--mm-vv-height, 100dvh) !important;
+    max-height: var(--mm-vv-height, 100dvh) !important;
     margin: 0 !important;
     border-radius: 0 !important;
     border: none !important;
     z-index: 2147483647 !important;
     display: flex !important;
     flex-direction: column !important;
+    overflow: hidden !important;
     padding-top: env(safe-area-inset-top, 0px) !important;
     padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   }
   #mm-ai-panel.open .mm-ai-header {
-    padding: 0.9rem 1rem !important;
+    padding: 0.85rem 1rem !important;
     border-radius: 0 !important;
-    flex-shrink: 0 !important;
+    flex: 0 0 auto !important;
   }
   #mm-ai-panel.open .mm-ai-close {
     width: 2.25rem !important;
@@ -759,22 +760,39 @@ style.textContent = `
     min-height: 0 !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch;
-    padding: 1rem !important;
+    padding: 0.9rem 1rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #mm-ai-panel.open .mm-ai-msg {
+    font-size: 0.88rem !important;
+    line-height: 1.42 !important;
   }
   #mm-ai-panel.open .mm-ai-prompts {
-    flex-shrink: 0 !important;
-    padding: 0.5rem 0.9rem !important;
+    flex: 0 0 auto !important;
+    margin-top: auto !important;
+    padding: 0.65rem 0 0.15rem !important;
+    gap: 0.45rem !important;
+    background: transparent !important;
+    border-top: none !important;
+  }
+  #mm-ai-panel.open .mm-ai-chip {
+    font-size: 0.88rem !important;
+    line-height: 1.38 !important;
+    padding: 0.48rem 0.85rem !important;
+    white-space: normal !important;
+    text-align: left !important;
   }
   #mm-ai-panel.open .mm-ai-form {
-    flex-shrink: 0 !important;
-    padding: 0.7rem 0.9rem !important;
+    flex: 0 0 auto !important;
+    padding: 0.65rem 0.9rem !important;
   }
   #mm-ai-panel.open .mm-ai-input {
     font-size: 16px !important;
-    padding: 0.65rem 0.85rem !important;
+    padding: 0.6rem 0.85rem !important;
   }
   #mm-ai-panel.open .mm-ai-send {
-    padding: 0.65rem 1rem !important;
+    padding: 0.6rem 1rem !important;
   }
   body.mm-ai-lock-scroll {
     overflow: hidden !important;
@@ -784,35 +802,68 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
-function syncScrollLock() {
-const panel = document.querySelector('#mm-ai-panel');
+function syncViewportAndLayout() {
+const panel = document.getElementById('mm-ai-panel');
 const isMobile = window.innerWidth <= 640;
 const isOpen = Boolean(panel && panel.classList.contains('open'));
+
 document.body.classList.toggle('mm-ai-lock-scroll', isMobile && isOpen);
+
+if (!panel) return;
+
+if (isMobile && isOpen) {
+  // Mutam chip-urile in interiorul zonei derulabile pentru acoperire progresiva cand urca tastatura
+  const msgs = panel.querySelector('.mm-ai-messages');
+  const prompts = panel.querySelector('#mm-ai-prompts, .mm-ai-prompts');
+  if (msgs && prompts && prompts.parentElement !== msgs) {
+    msgs.appendChild(prompts);
+  }
+
+  if (window.visualViewport) {
+    panel.style.setProperty('--mm-vv-height', window.visualViewport.height + 'px');
+    panel.style.setProperty('--mm-vv-top', window.visualViewport.offsetTop + 'px');
+  } else {
+    panel.style.setProperty('--mm-vv-height', window.innerHeight + 'px');
+    panel.style.setProperty('--mm-vv-top', '0px');
+  }
+} else {
+  panel.style.removeProperty('--mm-vv-height');
+  panel.style.removeProperty('--mm-vv-top');
+  // Pe desktop readucem chip-urile in pozitia lor originala (deasupra formularului)
+  const msgs = panel.querySelector('.mm-ai-messages');
+  const prompts = panel.querySelector('#mm-ai-prompts, .mm-ai-prompts');
+  if (msgs && prompts && prompts.parentElement === msgs) {
+    msgs.insertAdjacentElement('afterend', prompts);
+  }
+}
 }
 
-const observer = new MutationObserver(syncScrollLock);
+if (window.visualViewport) {
+window.visualViewport.addEventListener('resize', syncViewportAndLayout, { passive: true });
+window.visualViewport.addEventListener('scroll', syncViewportAndLayout, { passive: true });
+}
+window.addEventListener('resize', syncViewportAndLayout, { passive: true });
+
+const observer = new MutationObserver(syncViewportAndLayout);
 function attachObserver() {
-const panel = document.querySelector('#mm-ai-panel');
+const panel = document.getElementById('mm-ai-panel');
 if (panel) {
   observer.observe(panel, { attributes: true, attributeFilter: ['class'] });
-  syncScrollLock();
+  syncViewportAndLayout();
   return true;
 }
 return false;
 }
 
 if (!attachObserver()) {
-const bodyObserver = new MutationObserver(() => {
+const bodyObserver = new MutationObserver(function () {
   if (attachObserver()) bodyObserver.disconnect();
 });
 if (document.body) {
   bodyObserver.observe(document.body, { childList: true, subtree: true });
 }
 }
-window.addEventListener('resize', syncScrollLock, { passive: true });
 })();
-
 /* mm-ai-desktop-polish */
 (function () {
 if (typeof document === 'undefined' || document.getElementById('mm-ai-desktop-polish')) return;

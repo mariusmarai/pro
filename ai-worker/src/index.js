@@ -216,12 +216,8 @@ try {
   const reply =
     data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() ||
     "Information is not available at the moment. Please reach out via https://mariusmarai.com/contact.html.";
-const finishReason = data?.candidates?.[0]?.finishReason;
-const cleanReply = (finishReason === 'MAX_TOKENS' && /[.!?]["'»”)]?\s+[^.!?]+$/.test(reply))
-  ? reply.replace(/([.!?]["'»”)]?)\s+[^.!?]+$/, 'const reply =
-    data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() ||
-    "Information is not available at the moment. Please reach out via https://mariusmarai.com/contact.html.";')
-  : reply;
+    const finishReason = data?.candidates?.[0]?.finishReason;
+    const cleanReply = (finishReason === 'MAX_TOKENS' && /[.!?]["'\xBB\u201D)]?\s+[^.!?]+$/.test(reply)) ? reply.replace(/([.!?]["'\xBB\u201D)]?)\s+[^.!?]+$/, '$1') : reply;
 
   await logAnonymizedInteraction(env, { lang, question: message, reply });
 

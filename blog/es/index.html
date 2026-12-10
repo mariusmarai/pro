@@ -1571,6 +1571,71 @@
         card.style.display = 'none';
       });
 
+            const MONTH_ALIASES = {
+        1: ['january', 'jan', 'ianuarie', 'ian', 'janvier', 'enero', 'gennaio', 'janeiro'],
+        2: ['february', 'feb', 'februarie', 'fevrier', 'febrero', 'febbraio', 'fevereiro'],
+        3: ['march', 'mar', 'martie', 'mars', 'marzo', 'marco'],
+        4: ['april', 'apr', 'aprilie', 'avril', 'abril', 'aprile'],
+        5: ['may', 'mai', 'mayo', 'maggio', 'maio'],
+        6: ['june', 'jun', 'iunie', 'iun', 'juin', 'junio', 'giugno', 'junho'],
+        7: ['july', 'jul', 'iulie', 'iul', 'juillet', 'julio', 'luglio', 'julho'],
+        8: ['august', 'aug', 'aout', 'agosto'],
+        9: ['september', 'sep', 'sept', 'septembrie', 'septembre', 'septiembre', 'settembre', 'setembro'],
+        10: ['october', 'oct', 'octombrie', 'octobre', 'octubre', 'ottobre', 'outubro'],
+        11: ['november', 'nov', 'noiembrie', 'novembre', 'noviembre', 'novembro'],
+        12: ['december', 'dec', 'decembrie', 'decembre', 'diciembre', 'dicembre', 'dezembro']
+      };
+
+      const TOKEN_TO_MONTH = {};
+      Object.keys(MONTH_ALIASES).forEach(m => {
+        MONTH_ALIASES[m].forEach(alias => { TOKEN_TO_MONTH[alias] = Number(m); });
+      });
+
+      function extractCardDateInfo(card) {
+        const timeEl = card.querySelector('time[datetime]');
+        const dtAttr = timeEl ? (timeEl.getAttribute('datetime') || '') : '';
+        const isoMatch = dtAttr.match(/^(\d{4})-(\d{1,2})/);
+        if (isoMatch) {
+          return { year: isoMatch[1], month: Number(isoMatch[2]) };
+        }
+        const dateEl = card.querySelector('time, .article-date, .featured-date, .post-date, .meta-date') || card;
+        const normDateText = normalizeText(dateEl.textContent || '');
+        const yearMatch = normDateText.match(/\b(20\d{2})\b/);
+        const tokens = normDateText.split(/[^a-z0-9]+/).filter(Boolean);
+        let foundMonth = null;
+        for (const tok of tokens) {
+          if (TOKEN_TO_MONTH[tok]) { foundMonth = TOKEN_TO_MONTH[tok]; break; }
+        }
+        return { year: yearMatch ? yearMatch[1] : null, month: foundMonth };
+      }
+
+      function matchesSmartQuery(card, normalizedSource, normalizedQuery) {
+        if (normalizedSource.includes(normalizedQuery)) return true;
+
+        const qTokens = normalizedQuery.split(/[^a-z0-9]+/).filter(Boolean);
+        if (qTokens.length === 0 || qTokens.length > 3) return false;
+
+        let targetMonth = null;
+        let targetYear = null;
+
+        for (const tok of qTokens) {
+          if (/^20\d{2}$/.test(tok) && !targetYear) {
+            targetYear = tok;
+          } else if (TOKEN_TO_MONTH[tok] && !targetMonth) {
+            targetMonth = TOKEN_TO_MONTH[tok];
+          } else {
+            return false;
+          }
+        }
+
+        if (!targetMonth && !targetYear) return false;
+
+        const cardDate = extractCardDateInfo(card);
+        if (targetYear && cardDate.year !== targetYear) return false;
+        if (targetMonth && cardDate.month !== targetMonth) return false;
+        return true;
+      }
+
       const matches = [];
 
       allArticles.forEach(card => {
@@ -1582,7 +1647,7 @@
           [meta.title, meta.category, cardFallbackRaw, cached ? cached.normalized : '', card.dataset.keywords || ''].join(' ')
         );
 
-        if (!normalizedSource.includes(normalizedQuery)) return;
+        if (!matchesSmartQuery(card, normalizedSource, normalizedQuery)) return;
 
         const snippets = extractSnippets(rawSource, rawQuery, 2);
         if (snippets.length > 0) {

@@ -1043,12 +1043,19 @@ domObs.observe(document.body, { childList: true, subtree: true });
     textarea#mm-ai-input.mm-ai-input {
       resize: none !important;
       min-height: 2.95rem !important;
-      max-height: 4.5rem !important;
+      max-height: 6.2rem !important;
       line-height: 1.35 !important;
       padding-top: 0.52rem !important;
       padding-bottom: 0.52rem !important;
-      overflow-y: auto !important;
+      overflow: hidden !important;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
       font-family: inherit !important;
+    }
+    textarea#mm-ai-input.mm-ai-input::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
     }
     @media (max-width: 640px) {
       textarea#mm-ai-input.mm-ai-input {
@@ -1080,6 +1087,20 @@ domObs.observe(document.body, { childList: true, subtree: true });
     if (!textarea || textarea.dataset.multilineBound === '1') return;
     textarea.dataset.multilineBound = '1';
     syncEnterKeyHint(textarea);
+    function resizeTextarea() {
+      textarea.style.height = 'auto';
+      var maxPx = window.innerWidth <= 640 ? 110 : 100;
+      textarea.style.height = Math.min(textarea.scrollHeight, maxPx) + 'px';
+      textarea.style.overflowY = textarea.scrollHeight > maxPx ? 'auto' : 'hidden';
+    }
+    resizeTextarea();
+    textarea.addEventListener('input', resizeTextarea);
+    var formEl = document.getElementById('mm-ai-form');
+    if (formEl) {
+      formEl.addEventListener('submit', function () {
+        requestAnimationFrame(resizeTextarea);
+      });
+    }
     window.addEventListener('resize', () => syncEnterKeyHint(textarea), { passive: true });
 
     textarea.addEventListener('keydown', function (e) {

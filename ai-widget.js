@@ -1065,8 +1065,8 @@ domObs.observe(document.body, { childList: true, subtree: true });
     @media (max-width: 640px) {
       textarea#mm-ai-input.mm-ai-input {
         font-size: 16px !important;
-        min-height: 3.15rem !important;
-        max-height: 4.8rem !important;
+        min-height: 2.95rem !important;
+        max-height: 5.4rem !important;
       }
     }
     .mm-ai-send {
@@ -1099,11 +1099,17 @@ domObs.observe(document.body, { childList: true, subtree: true });
       if (!sendBtn) return;
       var prevHeight = textarea.style.height;
       var prevVal = textarea.value;
+      var prevRows = textarea.getAttribute('rows');
       if (prevVal) {
         textarea.value = '';
       }
+      textarea.setAttribute('rows', '1');
       textarea.style.height = 'auto';
-      var emptyHeight = textarea.getBoundingClientRect().height;
+      var minH = parseFloat(window.getComputedStyle(textarea).minHeight) || 0;
+      var emptyHeight = Math.max(textarea.getBoundingClientRect().height, minH);
+      if (prevRows !== null) {
+        textarea.setAttribute('rows', prevRows);
+      }
       if (prevVal) {
         textarea.value = prevVal;
       }

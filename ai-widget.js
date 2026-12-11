@@ -1065,7 +1065,9 @@ domObs.observe(document.body, { childList: true, subtree: true });
       }
     }
     .mm-ai-send {
-      align-self: stretch !important;
+      align-self: flex-end !important;
+      height: 2.4rem !important;
+      min-height: 2.4rem !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;

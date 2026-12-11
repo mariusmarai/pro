@@ -40,7 +40,7 @@
     },
     fr: {
       bannerTitle: 'Préférences de Cookies et Confidentialité',
-      bannerText: 'Nous utilisons un stockage essentiel pour mémoriser votre langue et une mesure d’audience sans cookies (GoatCounter). Les scripts externes comme le formulaire MailerLite ne se chargent qu’avec votre accord. Les fonctionnalités optionnelles, telles que l'assistant mariusmarAI ou les formulaires d'infolettre, ne se chargent qu'avec votre accord.',
+      bannerText: 'Nous utilisons un stockage essentiel pour mémoriser votre langue et une mesure d’audience sans cookies (GoatCounter). Les scripts externes comme le formulaire MailerLite ne se chargent qu’avec votre accord. Les fonctionnalités optionnelles, telles que l\'assistant mariusmarAI ou les formulaires d\'infolettre, ne se chargent qu\'avec votre accord.',
       privacyLabel: 'Politique de Confidentialité',
       btnEssentials: 'Essentiels Uniquement',
       btnAcceptAll: 'Tout Accepter',
@@ -54,7 +54,7 @@
     },
     it: {
       bannerTitle: 'Preferenze Cookie e Privacy',
-      bannerText: 'Utilizziamo l’archiviazione essenziale per ricordare la lingua e statistiche senza cookie (GoatCounter). Gli script esterni come il modulo MailerLite vengono caricati solo con il tuo consenso. Le funzionalità opzionali, come l'assistente mariusmarAI o i moduli newsletter, vengono caricate solo con il tuo consenso.',
+      bannerText: 'Utilizziamo l’archiviazione essenziale per ricordare la lingua e statistiche senza cookie (GoatCounter). Gli script esterni come il modulo MailerLite vengono caricati solo con il tuo consenso. Le funzionalità opzionali, come l\'assistente mariusmarAI o i moduli newsletter, vengono caricate solo con il tuo consenso.',
       privacyLabel: 'Informativa sulla Privacy',
       btnEssentials: 'Solo Essenziali',
       btnAcceptAll: 'Accetta Tutto',
@@ -572,7 +572,7 @@
     const s = document.createElement('script');
     s.id = 'mm-ai-widget-script';
     s.defer = true;
-    s.src = (window.location.pathname.includes('/blog/') ? '../../ai-widget.js?v=20261211n' : 'ai-widget.js?v=20261211n') + '?v=20261211l';
+    s.src = window.location.pathname.includes('/blog/') ? '../../ai-widget.js?v=20261211n' : 'ai-widget.js?v=20261211n';
     document.body.appendChild(s);
   }
   function applyConsentDecision(choice) {

@@ -192,6 +192,35 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     color: #F8FAFC;
   }
+/* MM_A11Y_HIGH_CONTRAST */
+  html[data-a11y-contrast="high"] #mm-fab-btn {
+    background: #05080F !important;
+    border: 2px solid #FBBF24 !important;
+    color: #FFFFFF !important;
+  }
+  html[data-a11y-contrast="high"] #mm-ai-panel {
+    background: #05080F !important;
+    border: 2px solid #FBBF24 !important;
+    color: #FFFFFF !important;
+  }
+  html[data-a11y-contrast="high"] .mm-ai-header {
+    background: #0A101D !important;
+    border-bottom: 1px solid #FBBF24 !important;
+  }
+  html[data-a11y-contrast="high"] .mm-ai-sub,
+  html[data-a11y-contrast="high"] .mm-ai-close {
+    color: #E2E8F0 !important;
+  }
+  html[data-a11y-contrast="high"] .mm-ai-msg.bot {
+    background: #0A101D !important;
+    border: 1px solid #94A3B8 !important;
+    color: #FFFFFF !important;
+  }
+  html[data-a11y-contrast="high"] .mm-ai-chip {
+    background: #0A101D !important;
+    color: #FFFFFF !important;
+    border: 1px solid #FBBF24 !important;
+  }
   #mm-ai-panel.open {
     display: flex;
   }

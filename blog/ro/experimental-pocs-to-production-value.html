@@ -1436,7 +1436,7 @@
 
           renderNextBatch(false);
           if (moreBtn) {
-            moreBtn.addEventListener("click", renderNextBatch);
+            moreBtn.addEventListener("click", function () { renderNextBatch(false); });
           }
 
           section.style.display = "block";

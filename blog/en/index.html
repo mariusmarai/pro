@@ -2200,6 +2200,8 @@
           gWrap.style.display = visibleSlice.length === 0 ? 'none' : '';
         }
 
+        var rem = Math.max(0, matching.length - visibleSlice.length);
+
         if (mWrap && mBtn) {
           var saBtn = document.getElementById("archive-show-all");
           if (rem > 0) {

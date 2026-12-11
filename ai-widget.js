@@ -1066,8 +1066,8 @@ domObs.observe(document.body, { childList: true, subtree: true });
     }
     .mm-ai-send {
       align-self: flex-end !important;
-      height: 2.4rem !important;
-      min-height: 2.4rem !important;
+      flex: 0 0 auto !important;
+      box-sizing: border-box !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
@@ -1089,13 +1089,37 @@ domObs.observe(document.body, { childList: true, subtree: true });
     if (!textarea || textarea.dataset.multilineBound === '1') return;
     textarea.dataset.multilineBound = '1';
     syncEnterKeyHint(textarea);
+    function syncSendHeightToEmptyInput() {
+      var sendBtn = document.getElementById('mm-ai-send-btn');
+      if (!sendBtn) return;
+      var prevHeight = textarea.style.height;
+      var prevVal = textarea.value;
+      if (prevVal) {
+        textarea.value = '';
+      }
+      textarea.style.height = 'auto';
+      var emptyHeight = textarea.getBoundingClientRect().height;
+      if (prevVal) {
+        textarea.value = prevVal;
+      }
+      if (prevHeight) {
+        textarea.style.height = prevHeight;
+      }
+      if (emptyHeight > 0) {
+        var hPx = Math.round(emptyHeight) + 'px';
+        sendBtn.style.setProperty('height', hPx, 'important');
+        sendBtn.style.setProperty('min-height', hPx, 'important');
+      }
+    }
     function resizeTextarea() {
       textarea.style.height = 'auto';
       var maxPx = window.innerWidth <= 640 ? 110 : 100;
       textarea.style.height = Math.min(textarea.scrollHeight, maxPx) + 'px';
       textarea.style.overflowY = textarea.scrollHeight > maxPx ? 'auto' : 'hidden';
+      syncSendHeightToEmptyInput();
     }
     resizeTextarea();
+    requestAnimationFrame(syncSendHeightToEmptyInput);
     textarea.addEventListener('input', resizeTextarea);
     var formEl = document.getElementById('mm-ai-form');
     if (formEl) {
@@ -1103,7 +1127,10 @@ domObs.observe(document.body, { childList: true, subtree: true });
         requestAnimationFrame(resizeTextarea);
       });
     }
-    window.addEventListener('resize', () => syncEnterKeyHint(textarea), { passive: true });
+    window.addEventListener('resize', () => {
+      syncEnterKeyHint(textarea);
+      requestAnimationFrame(syncSendHeightToEmptyInput);
+    }, { passive: true });
 
     textarea.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter') return;

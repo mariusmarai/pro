@@ -682,6 +682,45 @@
     }
     .a11y-chip:hover { color: var(--text-primary, #F8FAFC); border-color: var(--border-strong, rgba(245, 158, 11, 0.42)); }
     .a11y-chip.active { background: var(--accent, #F59E0B); color: #0B1220; border-color: var(--accent, #F59E0B); }
+    /* NeetoCal Booking Block (MailerLite Frame Parity) */
+    .booking-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 2.15rem 1.85rem;
+      margin-bottom: 2rem;
+    }
+    .booking-header {
+      max-width: 720px;
+      margin-bottom: 1.35rem;
+    }
+    .booking-section h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.4rem, 2.8vw, 1.85rem);
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 0.6rem;
+    }
+    .booking-section p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+    .booking-embed-wrap {
+      width: 100%;
+      max-width: 820px;
+      margin: 0.5rem auto 0;
+    }
+    #inline-embed-container {
+      width: 100%;
+      min-height: 540px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    @media (max-width: 600px) {
+      .booking-section { padding: 1.5rem 1.1rem; }
+      #inline-embed-container { min-height: 620px; }
+    }
   </style>
   <script data-goatcounter="https://mariusmarai.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -749,6 +788,40 @@
     </div>
 
     <div class="view-panel" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact">
+      <section class="booking-section" id="neetocal-booking" aria-label="Book a slot">
+        <div class="booking-header">
+          <span class="section-kicker">Direct Scheduling · NeetoCal</span>
+          <h2>Book a Conversation Slot</h2>
+          <p>
+            Select an available time directly on the calendar below or use one of the six contact channels right beneath it.
+          </p>
+        </div>
+        <div class="booking-embed-wrap">
+          <!-- NeetoCal inline embed code begins -->
+          <div style="width: 100%;" id="inline-embed-container">
+            <!-- NeetoCal widget will be added here -->
+          </div>
+          <script>window.neetoCal = window.neetoCal || { embed: function(){(neetoCal.q=neetoCal.q||[]).push(arguments)} };</script>
+          <script async
+            src="https://cdn.neetocal.com/javascript/embed.js">
+          </script>
+          <script>
+            neetoCal.embed({
+              type: "inline",
+              id: "9c7479cf-8b97-4484-8914-f96b0daf8662",
+              organization: "holi-networking",
+              elementSelector: "#inline-embed-container",
+              styles: "height: 100%; width: 100%;", 
+              queryParams: { "dynamicHeight": true },
+              slug: "book-a-slot",
+              isSidebarAndCoverImgHidden: "false",
+              shouldForwardQueryParams: "false"
+            });
+          </script>
+          <!-- NeetoCal inline embed code ends -->
+        </div>
+      </section>
+
       <section class="cards-grid">
         <div class="card" style="border-color: var(--border-strong);">
           <div>

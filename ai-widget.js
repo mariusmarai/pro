@@ -160,7 +160,7 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif !important;
   }
   #mm-fab-btn:hover {
     border-color: #F59E0B !important;
@@ -189,7 +189,7 @@
     display: none;
     flex-direction: column;
     overflow: hidden;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
     color: #F8FAFC;
   }
 /* MM_A11Y_HIGH_CONTRAST */

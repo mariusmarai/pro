@@ -167,7 +167,7 @@
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         color: #F8FAFC;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
         display: none;
       }
       #mm-cookie-banner.visible {
@@ -207,7 +207,7 @@
         flex-shrink: 0;
       }
       .mm-cb-btn {
-        font-family: 'Inter', sans-serif;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
         font-size: 0.83rem;
         font-weight: 600;
         padding: 0.58rem 1rem;
@@ -263,7 +263,7 @@
         border: none;
         border-radius: 9px;
         padding: 0.6rem 1.15rem;
-        font-family: 'Inter', sans-serif;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
         font-size: 0.85rem;
         font-weight: 700;
         cursor: pointer;
@@ -302,7 +302,7 @@
         border: none;
         border-radius: 9px;
         padding: 0.6rem 1.15rem;
-        font-family: 'Inter', sans-serif;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
         font-size: 0.85rem;
         font-weight: 700;
         cursor: pointer;

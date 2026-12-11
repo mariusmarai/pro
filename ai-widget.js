@@ -821,7 +821,10 @@ style.textContent = `
     padding: 0.6rem 0.85rem !important;
   }
   #mm-ai-panel.open .mm-ai-send {
-    padding: 0.6rem 1rem !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
   }
   body.mm-ai-lock-scroll {
     overflow: hidden !important;
@@ -1133,7 +1136,14 @@ domObs.observe(document.body, { childList: true, subtree: true });
     var fabEl = document.getElementById('mm-fab-btn');
     if (fabEl) {
       fabEl.addEventListener('click', () => {
-        setTimeout(syncSendHeightToEmptyInput, 60);
+        requestAnimationFrame(syncSendHeightToEmptyInput);
+        setTimeout(syncSendHeightToEmptyInput, 80);
+        setTimeout(syncSendHeightToEmptyInput, 260);
+      }, { passive: true });
+    }
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => {
+        requestAnimationFrame(syncSendHeightToEmptyInput);
       }, { passive: true });
     }
     window.addEventListener('resize', () => {

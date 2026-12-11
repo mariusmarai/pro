@@ -95,11 +95,64 @@ if (request.method === "GET" && reqUrl.pathname === "/logs") {
   const items = await Promise.all(
     list.keys.map(async (k) => {
       const val = await env.CHAT_LOGS.get(k.name);
-      return val ? JSON.parse(val) : null;
+      if (!val) return null;
+      const parsed = JSON.parse(val);
+      return { key: k.name, ...parsed };
     })
   );
   const valid = items.filter(Boolean).sort((a, b) => (a.ts < b.ts ? 1 : -1));
   return new Response(JSON.stringify({ count: valid.length, logs: valid }, null, 2), {
+    status: 200,
+    headers: { "Content-Type": "application/json" }
+  });
+}
+
+if ((request.method === "DELETE" || request.method === "PATCH") && reqUrl.pathname === "/logs") {
+  const authHeader = request.headers.get("Authorization") || "";
+  const token = authHeader.replace(/^Bearer\s+/i, "").trim();
+  if (!env.LOGS_SECRET || token !== env.LOGS_SECRET) {
+    return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      status: 401,
+      headers: { "Content-Type": "application/json" }
+    });
+  }
+  if (!env.CHAT_LOGS) {
+    return new Response(JSON.stringify({ ok: false, error: "KV namespace missing" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" }
+    });
+  }
+  let payload = {};
+  try {
+    payload = await request.json();
+  } catch {
+    payload = {};
+  }
+  const keys = Array.isArray(payload.keys)
+    ? payload.keys.map((k) => String(k || "").trim()).filter((k) => k.startsWith("log:"))
+    : [];
+
+  if (request.method === "DELETE") {
+    await Promise.all(keys.map((k) => env.CHAT_LOGS.delete(k)));
+    return new Response(JSON.stringify({ ok: true, deleted: keys.length }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" }
+    });
+  }
+
+  const internalTest = Boolean(payload.internal_test);
+  let updated = 0;
+  await Promise.all(
+    keys.map(async (k) => {
+      const raw = await env.CHAT_LOGS.get(k);
+      if (!raw) return;
+      const obj = JSON.parse(raw);
+      obj.internal_test = internalTest;
+      await env.CHAT_LOGS.put(k, JSON.stringify(obj));
+      updated += 1;
+    })
+  );
+  return new Response(JSON.stringify({ ok: true, updated, internal_test: internalTest }), {
     status: 200,
     headers: { "Content-Type": "application/json" }
   });

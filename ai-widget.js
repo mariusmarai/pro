@@ -1127,6 +1127,15 @@ domObs.observe(document.body, { childList: true, subtree: true });
         requestAnimationFrame(resizeTextarea);
       });
     }
+    textarea.addEventListener('focus', () => {
+      requestAnimationFrame(syncSendHeightToEmptyInput);
+    }, { passive: true });
+    var fabEl = document.getElementById('mm-fab-btn');
+    if (fabEl) {
+      fabEl.addEventListener('click', () => {
+        setTimeout(syncSendHeightToEmptyInput, 60);
+      }, { passive: true });
+    }
     window.addEventListener('resize', () => {
       syncEnterKeyHint(textarea);
       requestAnimationFrame(syncSendHeightToEmptyInput);

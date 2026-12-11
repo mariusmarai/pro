@@ -1079,8 +1079,15 @@ domObs.observe(document.body, { childList: true, subtree: true });
       }
     }
     @media (max-width: 480px) {
-      textarea#mm-ai-input.mm-ai-input:not(:focus) {
-        font-size: 15px !important;
+      #mm-ai-panel.open textarea#mm-ai-input.mm-ai-input:not(:focus) {
+        font-size: 14px !important;
+        line-height: 1.3 !important;
+      }
+    }
+    @media (max-width: 380px) {
+      #mm-ai-panel.open textarea#mm-ai-input.mm-ai-input:not(:focus) {
+        font-size: 13px !important;
+        line-height: 1.28 !important;
       }
     }
     .mm-ai-send {

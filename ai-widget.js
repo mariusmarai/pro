@@ -1071,13 +1071,14 @@ domObs.observe(document.body, { childList: true, subtree: true });
       textarea#mm-ai-input.mm-ai-input {
         font-size: 16px !important;
         line-height: 1.32 !important;
-        min-height: 3.25rem !important;
-        max-height: 5.6rem !important;
-        padding-top: 0.55rem !important;
-        padding-bottom: 0.55rem !important;
+        min-height: 3.5rem !important;
+        max-height: 5.8rem !important;
+        padding-top: 0.58rem !important;
+        padding-bottom: 0.62rem !important;
+        padding-right: 1rem !important;
       }
     }
-    @media (max-width: 400px) {
+    @media (max-width: 480px) {
       textarea#mm-ai-input.mm-ai-input:not(:focus) {
         font-size: 15px !important;
       }

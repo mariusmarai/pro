@@ -825,6 +825,8 @@ style.textContent = `
     padding-bottom: 0 !important;
     padding-left: 1rem !important;
     padding-right: 1rem !important;
+    min-height: 0 !important;
+    line-height: 1 !important;
   }
   body.mm-ai-lock-scroll {
     overflow: hidden !important;
@@ -1140,6 +1142,17 @@ domObs.observe(document.body, { childList: true, subtree: true });
         setTimeout(syncSendHeightToEmptyInput, 80);
         setTimeout(syncSendHeightToEmptyInput, 260);
       }, { passive: true });
+    }
+    var panelEl = document.getElementById('mm-ai-panel');
+    if (panelEl && typeof MutationObserver !== 'undefined') {
+      var openObs = new MutationObserver(function () {
+        if (panelEl.classList.contains('open')) {
+          requestAnimationFrame(syncSendHeightToEmptyInput);
+          setTimeout(syncSendHeightToEmptyInput, 80);
+          setTimeout(syncSendHeightToEmptyInput, 250);
+        }
+      });
+      openObs.observe(panelEl, { attributes: true, attributeFilter: ['class'] });
     }
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', () => {

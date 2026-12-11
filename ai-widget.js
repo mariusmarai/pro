@@ -10,7 +10,7 @@
     en: {
       title: 'mariusmarAI Assistant',
       subtitle: 'Executive & Operational Briefings',
-      placeholder: "Ask about Marius' professional experience, blog articles, this website...",
+      placeholder: 'Ask about anything on this site...',
       send: 'Send',
       topLabel: 'Back to top',
       aiLabel: 'Open AI Assistant',
@@ -26,7 +26,7 @@
     ro: {
       title: 'Asistent mariusmarAI',
       subtitle: 'Briefing Executiv & Operațional',
-      placeholder: 'Întreabă despre experiența lui Marius, articolele de pe blog, acest site...',
+      placeholder: 'Întreabă orice despre acest site...',
       send: 'Trimite',
       topLabel: 'Înapoi sus',
       aiLabel: 'Deschide Asistentul AI',
@@ -42,7 +42,7 @@
     fr: {
       title: 'Assistant mariusmarAI',
       subtitle: 'Briefing Exécutif & Opérationnel',
-      placeholder: "Parcours pro de Marius, articles du blog, ce site...",
+      placeholder: 'Posez une question sur ce site...',
       send: 'Envoyer',
       topLabel: 'Haut de page',
       aiLabel: 'Ouvrir l’assistant IA',
@@ -58,7 +58,7 @@
     es: {
       title: 'Asistente mariusmarAI',
       subtitle: 'Resumen Ejecutivo y Operativo',
-      placeholder: 'Experiencia de Marius, artículos del blog, este sitio web...',
+      placeholder: 'Pregunta cualquier cosa sobre este sitio...',
       send: 'Enviar',
       topLabel: 'Volver arriba',
       aiLabel: 'Abrir asistente IA',
@@ -74,7 +74,7 @@
     it: {
       title: 'Assistente mariusmarAI',
       subtitle: 'Briefing Esecutivo e Operativo',
-      placeholder: 'Esperienza di Marius, articoli del blog, questo sito web...',
+      placeholder: 'Chiedi qualsiasi cosa su questo sito...',
       send: 'Invia',
       topLabel: 'Torna su',
       aiLabel: 'Apri assistente IA',
@@ -90,7 +90,7 @@
     pt: {
       title: 'Assistente mariusmarAI',
       subtitle: 'Briefing Executivo e Operacional',
-      placeholder: 'Experiência do Marius, artigos do blog, este site...',
+      placeholder: 'Pergunte qualquer coisa sobre este site...',
       send: 'Enviar',
       topLabel: 'Voltar ao topo',
       aiLabel: 'Abrir assistente IA',

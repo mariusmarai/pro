@@ -17,6 +17,9 @@
       mlTitle: 'Newsletter Form Disabled by Cookie Preferences',
       mlDesc: 'To protect your privacy, the external MailerLite subscription form is blocked under your current settings.',
       mlBtn: 'Enable & Load Subscription Form',
+      ncTitle: 'Calendar Scheduler Disabled by Cookie Preferences',
+      ncDesc: 'To protect your privacy, the external NeetoCal scheduler is blocked under your current settings.',
+      ncBtn: 'Enable & Load Connect Scheduler',
       footerCookieBtn: 'Cookie Settings'
     },
     es: {
@@ -28,6 +31,9 @@
       mlTitle: 'Formulario Desactivado por Preferencias de Cookies',
       mlDesc: 'Para proteger tu privacidad, el formulario externo de suscripción de MailerLite está bloqueado según tu configuración actual.',
       mlBtn: 'Activar y Cargar Formulario',
+      ncTitle: 'Programador de Calendario Desactivado por Preferencias de Cookies',
+      ncDesc: 'Para proteger tu privacidad, el programador externo de NeetoCal está bloqueado según tu configuración actual.',
+      ncBtn: 'Activar y Cargar Programador Connect',
       footerCookieBtn: 'Configuración de Cookies'
     },
     fr: {
@@ -39,6 +45,9 @@
       mlTitle: 'Formulaire Désactivé par vos Préférences',
       mlDesc: 'Pour protéger votre vie privée, le formulaire externe d’inscription MailerLite est bloqué selon vos paramètres actuels.',
       mlBtn: 'Activer et Charger le Formulaire',
+      ncTitle: 'Planificateur Désactivé par vos Préférences',
+      ncDesc: 'Pour protéger votre vie privée, le planificateur externe NeetoCal est bloqué selon vos paramètres actuels.',
+      ncBtn: 'Activer et Charger le Planificateur Connect',
       footerCookieBtn: 'Paramètres des Cookies'
     },
     it: {
@@ -50,6 +59,9 @@
       mlTitle: 'Modulo Disattivato dalle Preferenze Cookie',
       mlDesc: 'Per proteggere la tua privacy, il modulo esterno di iscrizione MailerLite è bloccato dalle impostazioni attuali.',
       mlBtn: 'Attiva e Carica il Modulo',
+      ncTitle: 'Pianificatore Disattivato dalle Preferenze Cookie',
+      ncDesc: 'Per proteggere la tua privacy, il pianificatore esterno NeetoCal è bloccato dalle impostazioni attuali.',
+      ncBtn: 'Attiva e Carica il Pianificatore Connect',
       footerCookieBtn: 'Impostazioni Cookie'
     },
     pt: {
@@ -61,6 +73,9 @@
       mlTitle: 'Formulário Desativado pelas Preferências de Cookies',
       mlDesc: 'Para proteger a sua privacidade, o formulário externo de subscrição da MailerLite está bloqueado nas definições atuais.',
       mlBtn: 'Ativar e Carregar Formulário',
+      ncTitle: 'Agendador Desativado pelas Preferências de Cookies',
+      ncDesc: 'Para proteger a sua privacidade, o agendador externo da NeetoCal está bloqueado nas definições atuais.',
+      ncBtn: 'Ativar e Carregar Agendador Connect',
       footerCookieBtn: 'Definições de Cookies'
     },
     ro: {
@@ -72,6 +87,9 @@
       mlTitle: 'Formular Dezactivat conform Preferințelor Cookie',
       mlDesc: 'Pentru a-ți proteja confidențialitatea, formularul extern de abonare MailerLite este blocat în setările curente.',
       mlBtn: 'Activează și Încarcă Formularul',
+      ncTitle: 'Calendar Dezactivat conform Preferințelor Cookie',
+      ncDesc: 'Pentru a-ți proteja confidențialitatea, calendarul extern NeetoCal este blocat în setările curente.',
+      ncBtn: 'Activează și Încarcă Calendarul Connect',
       footerCookieBtn: 'Setări Cookie'
     }
   };
@@ -255,6 +273,45 @@
         background: #D97706;
         transform: translateY(-1px);
       }
+      .mm-nc-fallback {
+        width: 100%;
+        background: #162238;
+        border: 1px dashed rgba(245, 158, 11, 0.45);
+        border-radius: 12px;
+        padding: 1.25rem 1.35rem;
+        text-align: center;
+      }
+      .mm-nc-fallback-title {
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: #F8FAFC;
+        margin-bottom: 0.35rem;
+      }
+      .mm-nc-fallback-desc {
+        font-size: 0.85rem;
+        color: #CBD5E1;
+        line-height: 1.55;
+        margin-bottom: 0.95rem;
+      }
+      .mm-nc-fallback-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #F59E0B;
+        color: #0B1220;
+        border: none;
+        border-radius: 9px;
+        padding: 0.6rem 1.15rem;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.15s ease;
+      }
+      .mm-nc-fallback-btn:hover {
+        background: #D97706;
+        transform: translateY(-1px);
+      }
       .mm-footer-cookie-btn {
         background: none;
         border: none;
@@ -289,6 +346,84 @@
 
   function clearMailerLiteFallbacks() {
     document.querySelectorAll('.mm-ml-fallback').forEach(el => el.remove());
+  }
+
+  function clearNeetoCalFallbacks() {
+    document.querySelectorAll('.mm-nc-fallback').forEach(el => el.remove());
+  }
+
+  function disableNeetoCal() {
+    document.querySelectorAll('script[src*="neetocal.com"]').forEach(s => s.remove());
+    const container = document.getElementById('inline-embed-container');
+    if (container) {
+      container.innerHTML = '';
+    }
+    window.__mmNeetoCalLoaded = false;
+    window.__mmNeetoCalEmbedded = false;
+  }
+
+  function renderNeetoCalFallbacks() {
+    if (getConsent() === 'all') {
+      clearNeetoCalFallbacks();
+      return;
+    }
+    const dict = i18n[getLang()];
+    const container = document.getElementById('inline-embed-container');
+    if (!container) return;
+    container.innerHTML = `
+      <div class="mm-nc-fallback">
+        <div class="mm-nc-fallback-title">${dict.ncTitle}</div>
+        <p class="mm-nc-fallback-desc">${dict.ncDesc}</p>
+        <button type="button" class="mm-nc-fallback-btn">${dict.ncBtn}</button>
+      </div>
+    `;
+    const btn = container.querySelector('.mm-nc-fallback-btn');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        applyConsentDecision('all');
+      });
+    }
+  }
+
+  function loadNeetoCal() {
+    clearNeetoCalFallbacks();
+    const container = document.getElementById('inline-embed-container');
+    if (!container) return;
+
+    const runEmbed = () => {
+      if (typeof window.__mmLoadNeetoCal === 'function') {
+        window.__mmLoadNeetoCal();
+      } else if (window.neetoCal && typeof window.neetoCal.embed === 'function') {
+        window.neetoCal.embed({
+          type: 'inline',
+          id: '9c7479cf-8b97-4484-8914-f96b0daf8662',
+          organization: 'holi-networking',
+          elementSelector: '#inline-embed-container',
+          styles: 'height: 100%; width: 100%;',
+          queryParams: { dynamicHeight: true },
+          slug: 'book-a-slot',
+          isSidebarAndCoverImgHidden: 'true',
+          shouldForwardQueryParams: 'false'
+        });
+      }
+    };
+
+    if (window.__mmNeetoCalLoaded) {
+      runEmbed();
+      return;
+    }
+    window.__mmNeetoCalLoaded = true;
+    window.neetoCal = window.neetoCal || { embed: function(){(neetoCal.q=neetoCal.q||[]).push(arguments)} };
+
+    if (!document.querySelector('script[src*="cdn.neetocal.com/javascript/embed.js"]')) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://cdn.neetocal.com/javascript/embed.js';
+      s.onload = runEmbed;
+      document.body.appendChild(s);
+    } else {
+      runEmbed();
+    }
   }
 
   function disableMailerLite() {
@@ -432,10 +567,13 @@
         return;
       }
       loadMailerLite();
+      loadNeetoCal();
       loadAiWidget();
     } else {
       disableMailerLite();
       renderMailerLiteFallbacks();
+      disableNeetoCal();
+      renderNeetoCalFallbacks();
       loadAiWidget();
     }
   }
@@ -544,13 +682,17 @@
     const currentConsent = getConsent();
     if (currentConsent === 'all') {
       loadMailerLite();
+      loadNeetoCal();
       renderBanner(false);
     } else if (currentConsent === 'essentials') {
       disableMailerLite();
       renderMailerLiteFallbacks();
+      disableNeetoCal();
+      renderNeetoCalFallbacks();
       renderBanner(false);
     } else {
       renderMailerLiteFallbacks();
+      renderNeetoCalFallbacks();
       renderBanner(true);
     }
 
@@ -562,6 +704,7 @@
       }
       if (getConsent() !== 'all') {
         renderMailerLiteFallbacks();
+        renderNeetoCalFallbacks();
       }
     });
     observer.observe(document.documentElement, {

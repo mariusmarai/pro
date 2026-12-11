@@ -802,22 +802,23 @@
           <div style="width: 100%;" id="inline-embed-container">
             <!-- NeetoCal widget will be added here -->
           </div>
-          <script>window.neetoCal = window.neetoCal || { embed: function(){(neetoCal.q=neetoCal.q||[]).push(arguments)} };</script>
-          <script async
-            src="https://cdn.neetocal.com/javascript/embed.js">
-          </script>
           <script>
-            neetoCal.embed({
-              type: "inline",
-              id: "9c7479cf-8b97-4484-8914-f96b0daf8662",
-              organization: "holi-networking",
-              elementSelector: "#inline-embed-container",
-              styles: "height: 100%; width: 100%;", 
-              queryParams: { "dynamicHeight": true },
-              slug: "book-a-slot",
-              isSidebarAndCoverImgHidden: "true",
-              shouldForwardQueryParams: "false"
-            });
+            window.neetoCal = window.neetoCal || { embed: function(){(neetoCal.q=neetoCal.q||[]).push(arguments)} };
+            window.__mmLoadNeetoCal = function () {
+              if (window.__mmNeetoCalEmbedded) return;
+              window.__mmNeetoCalEmbedded = true;
+              neetoCal.embed({
+                type: "inline",
+                id: "9c7479cf-8b97-4484-8914-f96b0daf8662",
+                organization: "holi-networking",
+                elementSelector: "#inline-embed-container",
+                styles: "height: 100%; width: 100%;",
+                queryParams: { "dynamicHeight": true },
+                slug: "book-a-slot",
+                isSidebarAndCoverImgHidden: "true",
+                shouldForwardQueryParams: "false"
+              });
+            };
           </script>
           <!-- NeetoCal inline embed code ends -->
         </div>
@@ -1525,7 +1526,7 @@
 
     applyLanguage(currentLang);
   </script>
-  <script src="cookie-consent.js" defer></script>
+  <script src="cookie-consent.js?v=20261211m" defer></script>
   <script id="marius-a11y-runtime">
     (function () {
       var I18N = {

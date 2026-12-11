@@ -553,7 +553,7 @@
     const s = document.createElement('script');
     s.id = 'mm-ai-widget-script';
     s.defer = true;
-    s.src = (window.location.pathname.includes('/blog/') ? '../../ai-widget.js' : 'ai-widget.js') + '?v=20261211l';
+    s.src = (window.location.pathname.includes('/blog/') ? '../../ai-widget.js?v=20261211n' : 'ai-widget.js?v=20261211n') + '?v=20261211l';
     document.body.appendChild(s);
   }
   function applyConsentDecision(choice) {

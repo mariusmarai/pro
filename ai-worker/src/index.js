@@ -197,9 +197,8 @@ try {
       },
       contents,
       generationConfig: {
-          maxOutputTokens: 1400,
         temperature: 0.25,
-        maxOutputTokens: MAX_OUTPUT_TOKENS
+        maxOutputTokens: 1400
       }
     })
   });

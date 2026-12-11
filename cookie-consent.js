@@ -1,6 +1,8 @@
 (function () {
   const CONSENT_KEY = 'mariusmarai_cookie_consent';
   const CONSENT_DATE_KEY = 'mariusmarai_cookie_consent_date';
+  const CONSENT_MAX_AGE_DAYS = 180;
+  const CONSENT_MAX_AGE_MS = CONSENT_MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
   const LANG_KEY = 'mariusmarai_lang';
   const MAILERLITE_ACCOUNT = '2815590';
   const MAILERLITE_SRC = 'https://assets.mailerlite.com/js/universal.js';
@@ -10,7 +12,7 @@
   const i18n = {
     en: {
       bannerTitle: 'Cookie & Privacy Preferences',
-      bannerText: 'We use essential storage for language preferences and privacy-friendly analytics (GoatCounter, cookieless). External scripts like the MailerLite newsletter form load only with your consent.',
+      bannerText: 'We use essential storage for language preferences and privacy-friendly analytics (GoatCounter, cookieless). External scripts like the MailerLite newsletter form load only with your consent. Optional features such as the mariusmarAI assistant or newsletter forms load only with your consent.',
       privacyLabel: 'Privacy Policy',
       btnEssentials: 'Essentials Only',
       btnAcceptAll: 'Accept All',
@@ -24,7 +26,7 @@
     },
     es: {
       bannerTitle: 'Preferencias de Cookies y Privacidad',
-      bannerText: 'Utilizamos almacenamiento esencial para recordar tu idioma y analítica sin cookies (GoatCounter). Los scripts externos como el formulario de MailerLite solo se cargan con tu consentimiento.',
+      bannerText: 'Utilizamos almacenamiento esencial para recordar tu idioma y analítica sin cookies (GoatCounter). Los scripts externos como el formulario de MailerLite solo se cargan con tu consentimiento. Las funciones opcionales, como el asistente mariusmarAI o los formularios de boletín, solo se cargan con tu consentimiento.',
       privacyLabel: 'Política de Privacidad',
       btnEssentials: 'Solo Esenciales',
       btnAcceptAll: 'Aceptar Todo',
@@ -38,7 +40,7 @@
     },
     fr: {
       bannerTitle: 'Préférences de Cookies et Confidentialité',
-      bannerText: 'Nous utilisons un stockage essentiel pour mémoriser votre langue et une mesure d’audience sans cookies (GoatCounter). Les scripts externes comme le formulaire MailerLite ne se chargent qu’avec votre accord.',
+      bannerText: 'Nous utilisons un stockage essentiel pour mémoriser votre langue et une mesure d’audience sans cookies (GoatCounter). Les scripts externes comme le formulaire MailerLite ne se chargent qu’avec votre accord. Les fonctionnalités optionnelles, telles que l'assistant mariusmarAI ou les formulaires d'infolettre, ne se chargent qu'avec votre accord.',
       privacyLabel: 'Politique de Confidentialité',
       btnEssentials: 'Essentiels Uniquement',
       btnAcceptAll: 'Tout Accepter',
@@ -52,7 +54,7 @@
     },
     it: {
       bannerTitle: 'Preferenze Cookie e Privacy',
-      bannerText: 'Utilizziamo l’archiviazione essenziale per ricordare la lingua e statistiche senza cookie (GoatCounter). Gli script esterni come il modulo MailerLite vengono caricati solo con il tuo consenso.',
+      bannerText: 'Utilizziamo l’archiviazione essenziale per ricordare la lingua e statistiche senza cookie (GoatCounter). Gli script esterni come il modulo MailerLite vengono caricati solo con il tuo consenso. Le funzionalità opzionali, come l'assistente mariusmarAI o i moduli newsletter, vengono caricate solo con il tuo consenso.',
       privacyLabel: 'Informativa sulla Privacy',
       btnEssentials: 'Solo Essenziali',
       btnAcceptAll: 'Accetta Tutto',
@@ -66,7 +68,7 @@
     },
     pt: {
       bannerTitle: 'Preferências de Cookies e Privacidade',
-      bannerText: 'Utilizamos armazenamento essencial para guardar o seu idioma e análise sem cookies (GoatCounter). Scripts externos como o formulário da MailerLite só são carregados com o seu consentimento.',
+      bannerText: 'Utilizamos armazenamento essencial para guardar o seu idioma e análise sem cookies (GoatCounter). Scripts externos como o formulário da MailerLite só são carregados com o seu consentimento. Funcionalidades opcionais, como o assistente mariusmarAI ou formulários de newsletter, só são carregadas com o seu consentimento.',
       privacyLabel: 'Política de Privacidade',
       btnEssentials: 'Apenas Essenciais',
       btnAcceptAll: 'Aceitar Tudo',
@@ -80,7 +82,7 @@
     },
     ro: {
       bannerTitle: 'Preferințe Cookie și Confidențialitate',
-      bannerText: 'Folosim stocare esențială pentru preferința de limbă și analiză fără cookie-uri (GoatCounter). Scripturile externe, precum formularul de abonare MailerLite, se încarcă doar cu acordul tău.',
+      bannerText: 'Folosim stocare esențială pentru preferința de limbă și analiză fără cookie-uri (GoatCounter). Scripturile externe, precum formularul de abonare MailerLite, se încarcă doar cu acordul tău. Funcționalitățile opționale, precum asistentul mariusmarAI sau formularele de newsletter, se încarcă doar cu acordul tău.',
       privacyLabel: 'Politica de Confidențialitate',
       btnEssentials: 'Doar Esențiale',
       btnAcceptAll: 'Acceptă Tot',
@@ -110,9 +112,26 @@
     return 'privacy.html';
   }
 
+  function hasGpcSignal() {
+    try { return Boolean(navigator && navigator.globalPrivacyControl === true); } catch (e) { return false; }
+  }
+
   function getConsent() {
     try {
-      return localStorage.getItem(CONSENT_KEY);
+      const value = localStorage.getItem(CONSENT_KEY);
+      if (!value) return null;
+      const savedDate = localStorage.getItem(CONSENT_DATE_KEY);
+      if (!savedDate) {
+        localStorage.removeItem(CONSENT_KEY);
+        return null;
+      }
+      const parsedMs = Date.parse(savedDate);
+      if (Number.isNaN(parsedMs) || (Date.now() - parsedMs) > CONSENT_MAX_AGE_MS) {
+        localStorage.removeItem(CONSENT_KEY);
+        localStorage.removeItem(CONSENT_DATE_KEY);
+        return null;
+      }
+      return value;
     } catch (e) {
       return null;
     }

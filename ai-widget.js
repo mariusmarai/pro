@@ -10,7 +10,7 @@
     en: {
       title: 'mariusmarAI Assistant',
       subtitle: 'Executive & Operational Briefings',
-      placeholder: 'Ask about Marius or blog articles...',
+      placeholder: "Ask about Marius' professional experience, blog articles, this website...",
       send: 'Send',
       topLabel: 'Back to top',
       aiLabel: 'Open AI Assistant',
@@ -26,7 +26,7 @@
     ro: {
       title: 'Asistent mariusmarAI',
       subtitle: 'Briefing Executiv & Operațional',
-      placeholder: 'Întreabă despre Marius sau articole...',
+      placeholder: 'Întreabă despre experiența lui Marius, articolele de pe blog, acest site...',
       send: 'Trimite',
       topLabel: 'Înapoi sus',
       aiLabel: 'Deschide Asistentul AI',
@@ -42,7 +42,7 @@
     fr: {
       title: 'Assistant mariusmarAI',
       subtitle: 'Briefing Exécutif & Opérationnel',
-      placeholder: 'Questions sur Marius ou articles...',
+      placeholder: "Parcours pro de Marius, articles du blog, ce site...",
       send: 'Envoyer',
       topLabel: 'Haut de page',
       aiLabel: 'Ouvrir l’assistant IA',
@@ -58,7 +58,7 @@
     es: {
       title: 'Asistente mariusmarAI',
       subtitle: 'Resumen Ejecutivo y Operativo',
-      placeholder: 'Pregunta sobre Marius o artículos...',
+      placeholder: 'Experiencia de Marius, artículos del blog, este sitio web...',
       send: 'Enviar',
       topLabel: 'Volver arriba',
       aiLabel: 'Abrir asistente IA',
@@ -74,7 +74,7 @@
     it: {
       title: 'Assistente mariusmarAI',
       subtitle: 'Briefing Esecutivo e Operativo',
-      placeholder: 'Chiedi di Marius o degli articoli...',
+      placeholder: 'Esperienza di Marius, articoli del blog, questo sito web...',
       send: 'Invia',
       topLabel: 'Torna su',
       aiLabel: 'Apri assistente IA',
@@ -90,7 +90,7 @@
     pt: {
       title: 'Assistente mariusmarAI',
       subtitle: 'Briefing Executivo e Operacional',
-      placeholder: 'Pergunte sobre Marius ou artigos...',
+      placeholder: 'Experiência do Marius, artigos do blog, este site...',
       send: 'Enviar',
       topLabel: 'Voltar ao topo',
       aiLabel: 'Abrir assistente IA',
@@ -818,7 +818,10 @@ style.textContent = `
   }
   #mm-ai-panel.open .mm-ai-input {
     font-size: 16px !important;
-    padding: 0.6rem 0.85rem !important;
+    padding-top: 0.55rem !important;
+    padding-bottom: 0.55rem !important;
+    padding-left: 0.85rem !important;
+    padding-right: 0.85rem !important;
   }
   #mm-ai-panel.open .mm-ai-send {
     padding-top: 0 !important;
@@ -1047,12 +1050,14 @@ domObs.observe(document.body, { childList: true, subtree: true });
     }
     textarea#mm-ai-input.mm-ai-input {
       resize: none !important;
-      min-height: 2.95rem !important;
+      min-height: 3.1rem !important;
       max-height: 6.2rem !important;
-      line-height: 1.35 !important;
-      padding-top: 0.52rem !important;
-      padding-bottom: 0.52rem !important;
+      line-height: 1.34 !important;
+      padding-top: 0.55rem !important;
+      padding-bottom: 0.55rem !important;
       overflow: hidden !important;
+      overflow-wrap: break-word !important;
+      word-break: normal !important;
       scrollbar-width: none !important;
       -ms-overflow-style: none !important;
       font-family: inherit !important;
@@ -1065,8 +1070,16 @@ domObs.observe(document.body, { childList: true, subtree: true });
     @media (max-width: 640px) {
       textarea#mm-ai-input.mm-ai-input {
         font-size: 16px !important;
-        min-height: 2.95rem !important;
-        max-height: 5.4rem !important;
+        line-height: 1.32 !important;
+        min-height: 3.25rem !important;
+        max-height: 5.6rem !important;
+        padding-top: 0.55rem !important;
+        padding-bottom: 0.55rem !important;
+      }
+    }
+    @media (max-width: 400px) {
+      textarea#mm-ai-input.mm-ai-input:not(:focus) {
+        font-size: 15px !important;
       }
     }
     .mm-ai-send {

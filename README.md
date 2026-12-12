@@ -1,11 +1,12 @@
 # mariusmarai.com
 
-Source repository for my personal portfolio, essays, and operational case studies at [mariusmarai.com](https://mariusmarai.com).
+Source code and content repository for [mariusmarai.com](https://mariusmarai.com) — a personal portfolio, multilingual blog, and practical AI & workflow notes focused on operations, commercial leadership, and human-in-the-loop systems.
 
-## Overview
-- **Focus:** Executive operations, commercial systems, and practical human-in-the-loop AI.
-- **Languages:** EN, RO, FR, IT, PT, ES.
-- **Approach:** Lightweight, fast-loading static pages with privacy-first analytics and no commercial bloat.
+## What's Inside
+- **Multilingual Site & Blog (`blog/`, `*.html`):** Static pages, articles, SEO metadata, and privacy/legal pages built for fast loading without commercial bloat.
+- **Interactive Play (`interactive-play.html`, `play-data.js`):** Interactive checklists and decision scenarios.
+- **AI Assistant & KB (`ai-worker/`, `ai-widget.js`, `build-kb.ps1`):** Cloudflare Worker assistant, client widget, and knowledge-base build tooling.
+- **Automation & Config (`.github/workflows/`, `CNAME`):** Deployment workflows and custom domain configuration.
 
 ## Links
 - 🌐 **Live site:** [mariusmarai.com](https://mariusmarai.com)

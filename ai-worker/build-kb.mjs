@@ -65,7 +65,10 @@ for (const page of rootPages) {
 
 const articlesPath = path.join(repoRoot, 'blog', 'articles-index.json');
 const articlesRaw = fs.readFileSync(articlesPath, 'utf8').replace(/^\uFEFF/, '');
-const articles = JSON.parse(articlesRaw);
+const parsedArticles = JSON.parse(articlesRaw);
+const articles = Array.isArray(parsedArticles)
+? parsedArticles
+: (Array.isArray(parsedArticles?.value) ? parsedArticles.value : []);
 
 lines.push('', `# PUBLISHED BLOG ARTICLES INDEX & KEY EXCERPTS (ALL 6 LANGUAGES - ${articles.length} ARTICLES)`);
 let fullArticlesCount = 0;

@@ -7,9 +7,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "5 Red Flags That a Stock Is Overvalued",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "A first-principles guide to spotting overvalued stocks before the correction: detached valuation multiples, aggressive revenue recognition, debt-funded buybacks, circular deals, and insider exits."
                   },
                   {
                       "lang":  "en",
@@ -18,9 +18,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "AI in Job Hunting: The Good, the Bad, and the Ugly",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Where AI genuinely sharpens remote and hybrid job searches, where title inflation and generic resumes create friction, and when automation backfires."
                   },
                   {
                       "lang":  "en",
@@ -29,9 +29,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "AI Recruiting: How Well Do Algorithms Match Candidates With Roles?",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "A practical look at where AI recruiting algorithms genuinely improve candidate-role matching, where title inflation and keyword noise break down, and how to evaluate matching tools."
                   },
                   {
                       "lang":  "en",
@@ -40,9 +40,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Beyond the Headlines: What Brad Smith’s AI Warning Actually Means for Enterprise Architecture",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Microsoft’s Brad Smith warned of AI agents using"
                   },
                   {
                       "lang":  "en",
@@ -51,9 +51,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Efficiency vs. Effectiveness: Why Speed Without Direction Destroys Operational Value",
-                      "excerpt":  "",
                       "date":  "2026-12-06",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Shaving seconds off a broken workflow does not fix the business—it just produces failure faster. Here is how operations leaders separate speed from real impact, eliminate root-cause friction, and decide what deserves automation."
                   },
                   {
                       "lang":  "en",
@@ -62,9 +62,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Executive Positioning in Distributed Organizations: Leading Without Physical Proximity",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Why senior impact in remote and hybrid environments relies on written clarity, measurable operating rhythms, and high-trust stakeholder alignment."
                   },
                   {
                       "lang":  "en",
@@ -73,9 +73,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "From Experimental PoCs to Production Value: Operational Feasibility \u0026 P\u0026L Guardrails for Enterprise AI",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Why most enterprise AI pilots stall before production, hidden cost drivers, a practical P\u0026L feasibility matrix, and hybrid deterministic + AI architecture guardrails."
                   },
                   {
                       "lang":  "en",
@@ -84,9 +84,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "How Companies Are Valuing Themselves in the AI Era",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "A first-principles breakdown of how companies value themselves in the AI era: separating headline funding multiples (24x–25x ARR) from M\u0026A exit realities (7.4x–12x), compute gross margins, and defensible data moats."
                   },
                   {
                       "lang":  "en",
@@ -95,9 +95,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "How Stock Market Bubbles Form (And How to Spot Them Early)",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "A first-principles breakdown of how speculative stock market bubbles form, where unit economics decouple from price action, and how to spot market euphoria early."
                   },
                   {
                       "lang":  "en",
@@ -106,9 +106,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Automate the Repeatable, Delegate the Judgment: Human-in-the-Loop Architecture in Operations",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "How to design human-in-the-loop operational systems that pair deterministic automation and AI agents with human accountability where context, ethics, and high-stakes trade-offs matter."
                   },
                   {
                       "lang":  "en",
@@ -117,9 +117,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Hybrid Operational Architecture: Why Deterministic Engines Still Anchor Enterprise AI",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "A practical blueprint for pairing rule-based deterministic precision with generative AI reasoning without inflating operating overhead."
                   },
                   {
                       "lang":  "en",
@@ -128,9 +128,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "The Physical Bottleneck of Enterprise AI: Energy, Infrastructure, and Capital Allocation",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Why commercial AI scaling is increasingly constrained by power availability, grid capacity, and edge-to-cloud economics rather than model parameters alone."
                   },
                   {
                       "lang":  "en",
@@ -139,9 +139,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Margin Discipline Across Borders: Navigating Regional Cost Shifts and Supply Friction",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "How commercial leaders protect P\u0026L resilience when currency swings, regulatory fragmentation, and vendor repricing test multi-country operating models."
                   },
                   {
                       "lang":  "en",
@@ -150,9 +150,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Market Signals, Capital, Energy \u0026 Execution: Reading Real Shifts Beneath the Noise",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "How executive operators separate durable shifts in capital allocation, energy constraints, and commercial demand from short-term market noise."
                   },
                   {
                       "lang":  "en",
@@ -161,9 +161,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Remote Executive Leadership \u0026 Operational Clarity: Running High-Accountability Teams Across Time Zones",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "How remote executives build operational clarity, decision ownership, and measurable execution across distributed teams without status-meeting theater."
                   },
                   {
                       "lang":  "en",
@@ -172,9 +172,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "The Silicon Squeeze: Why AI Data Centers Are Reshaping the Future of Gaming Hardware",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "One 100,000-GPU AI cluster consumes the silicon wafer and HBM memory capacity of 400,000 to 600,000 gaming consoles. Here is how wafer economics is reshaping consumer hardware."
                   },
                   {
                       "lang":  "en",
@@ -183,9 +183,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "The Illusion of AI Productivity: Why 80% Drafts Create a 200% Rework Tax",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "AI makes generating first drafts effortless, yet enterprise throughput often stalls. Here is the unit economics behind the AI rework tax and how to measure true net velocity."
                   },
                   {
                       "lang":  "en",
@@ -194,9 +194,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Unit Economics \u0026 P\u0026L Discipline: Why Top-Line Volume Is Not Profitable Scale",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "How commercial and operational leaders tie every workflow, quota expansion, and automation initiative back to contribution margin, payback period, and net operating cash flow."
                   },
                   {
                       "lang":  "en",
@@ -205,9 +205,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "What Happens to Big Tech If OpenAI or Anthropic Stumble?",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "A first-principles breakdown of AI infrastructure concentration risk: what happens to silicon vendors and cloud titans when frontier AI labs hit a growth, funding, or unit-economics wall."
                   },
                   {
                       "lang":  "es",
@@ -216,9 +216,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "5 señales de alerta de que una acción está sobrevalorada | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Una guía desde los primeros principios para detectar acciones sobrevaloradas antes de la corrección: múltiplos desconectados, contabilidad agresiva, recompras con deuda, acuerdos circulares y ventas de insiders."
                   },
                   {
                       "lang":  "es",
@@ -227,9 +227,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "IA en la búsqueda de empleo: lo bueno, lo malo y lo feo",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Dónde aporta criterio real la IA en búsquedas en remoto e híbridas, dónde generan fricción los títulos inflados y los CVs genéricos, y cuándo falla la automatización."
                   },
                   {
                       "lang":  "es",
@@ -238,9 +238,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Reclutamiento con IA: ¿Qué tan bien emparejan los algoritmos a candidatos y puestos? | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un análisis práctico sobre dónde los algoritmos de reclutamiento con IA mejoran el emparejamiento entre candidatos y puestos, dónde fallan por la inflación de títulos y qué preguntas hacer para evaluarlos."
                   },
                   {
                       "lang":  "es",
@@ -249,9 +249,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Más allá de los titulares: qué significa realmente la advertencia de Brad Smith sobre la IA para la arquitectura empresarial",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Brad Smith, presidente de Microsoft, advirtió sobre agentes de IA que usan"
                   },
                   {
                       "lang":  "es",
@@ -260,9 +260,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Eficiencia vs. Eficacia: Por Qué la Velocidad sin Dirección Destruye Valor Operativo",
-                      "excerpt":  "",
                       "date":  "2026-12-06",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Recortar segundos a un flujo defectuoso no arregla el negocio: simplemente produce fallos más rápido. Así separan los líderes de operaciones la velocidad del impacto real, eliminan la fricción desde la causa raíz y deciden qué merece automatizarse."
                   },
                   {
                       "lang":  "es",
@@ -271,9 +271,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Posicionamiento Ejecutivo en Organizaciones Distribuidas: Liderar sin Proximidad Física",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Por qué el impacto sénior en entornos remotos e híbridos se sustenta en la claridad escrita, cadencias operativas medibles y alineación de alta confianza con los grupos de interés."
                   },
                   {
                       "lang":  "es",
@@ -282,9 +282,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "De PoC Experimentales a Valor en Producción: Viabilidad Operativa y Guardrails de P\u0026L para la IA Empresarial",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Por qué la mayoría de los pilotos de IA empresarial se estancan antes de producción, costes ocultos, matriz de viabilidad de P\u0026L y arquitectura híbrida determinista + IA."
                   },
                   {
                       "lang":  "es",
@@ -293,9 +293,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Cómo se valoran las empresas en la era de la IA | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un análisis desde los primeros principios sobre cómo se valoran las empresas en la era de la IA: separando los múltiplos de financiación mediáticos (24x–25x ARR) de la realidad en fusiones y adquisiciones (7,4x–12x), márgenes brutos de cómputo y ventajas defensivas de datos."
                   },
                   {
                       "lang":  "es",
@@ -304,9 +304,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Cómo se forman las burbujas bursátiles (y cómo detectarlas a tiempo) | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un análisis desde primeros principios sobre cómo se gestan las burbujas especulativas, dónde se desvincula la economía unitaria del precio y cómo detectar la euforia a tiempo."
                   },
                   {
                       "lang":  "es",
@@ -315,9 +315,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Automatiza lo Repetible, Delega el Criterio: Arquitectura Human-in-the-Loop en Operaciones",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Cómo diseñar sistemas operativos human-in-the-loop que combinan automatización determinista y agentes de IA con responsabilidad humana donde el contexto, la ética y las decisiones críticas importan."
                   },
                   {
                       "lang":  "es",
@@ -326,9 +326,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Arquitectura Operativa Híbrida: Por Qué los Motores Deterministas Siguen Sosteniendo la IA Empresarial",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Una guía práctica para combinar precisión basada en reglas con razonamiento de IA generativa sin inflar los costes operativos."
                   },
                   {
                       "lang":  "es",
@@ -337,9 +337,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "El Cuello de Botella Físico de la IA Empresarial: Energía, Infraestructura y Asignación de Capital",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Por qué el escalado comercial de la IA está cada vez más condicionado por la disponibilidad eléctrica, la capacidad de red y la economía edge-to-cloud."
                   },
                   {
                       "lang":  "es",
@@ -348,9 +348,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Disciplina de Márgenes entre Fronteras: Navegando Cambios de Costes Regionales y Fricción en la Cadena",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Cómo los líderes comerciales protegen la resiliencia del P\u0026L cuando las fluctuaciones cambiarias, la fragmentación regulatoria y los ajustes de proveedores ponen a prueba los modelos operativos multipaís."
                   },
                   {
                       "lang":  "es",
@@ -359,9 +359,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Señales de Mercado, Capital, Energía y Ejecución: Leer los Cambios Reales Bajo el Ruido",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Cómo los operadores ejecutivos separan los cambios duraderos en asignación de capital, restricciones energéticas y demanda comercial del ruido de mercado a corto plazo."
                   },
                   {
                       "lang":  "es",
@@ -370,9 +370,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Liderazgo Ejecutivo Remoto y Claridad Operativa: Dirigir Equipos de Alta Responsabilidad Entre Husos Horarios",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Cómo los ejecutivos remotos construyen claridad operativa, propiedad de decisiones y ejecución medible en equipos distribuidos sin teatro de reuniones de seguimiento."
                   },
                   {
                       "lang":  "es",
@@ -381,9 +381,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "La presión del silicio: por qué los centros de datos de IA están rediseñando el futuro del hardware de videojuegos",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un solo clúster de IA de 100.000 GPU consume la capacidad de obleas de silicio y memoria HBM de entre 400.000 y 600.000 consolas. Así redefine la economía de obleas el hardware de consumo."
                   },
                   {
                       "lang":  "es",
@@ -392,9 +392,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "La ilusión de la productividad de la IA: por qué los borradores al 80% generan un impuesto de retrabajo del 200%",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "La IA reduce casi a cero el coste de generar primeros borradores, pero el rendimiento operativo suele estancarse. He aquí la economía unitaria del impuesto de retrabajo de la IA y cómo medir la velocidad neta real."
                   },
                   {
                       "lang":  "es",
@@ -403,9 +403,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Unit Economics y Disciplina de P\u0026L: Por Qué el Volumen Bruto No Es Escala Rentable",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Cómo los líderes comerciales y operativos vinculan cada flujo, expansión de cuota e iniciativa de automatización con el margen de contribución, el periodo de recuperación y el flujo de caja operativo."
                   },
                   {
                       "lang":  "es",
@@ -414,9 +414,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "¿Qué ocurre con las Big Tech si OpenAI o Anthropic tropiezan? | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un análisis desde los primeros principios sobre el riesgo de concentración en infraestructura de IA: qué sucede con los proveedores de silicio y los titanes cloud cuando los laboratorios de vanguardia chocan contra un techo de financiación o ROI."
                   },
                   {
                       "lang":  "fr",
@@ -425,9 +425,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "5 signaux d\u0027alerte qu\u0027une action est surévaluée | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un guide fondé sur les premiers principes pour repérer les actions surévaluées avant la correction : multiples déconnectés, comptabilité agressive, rachats d"
                   },
                   {
                       "lang":  "fr",
@@ -436,9 +436,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "L\u0027IA dans la recherche d\u0027emploi : le bon, le mauvais et le pire",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Là où l"
                   },
                   {
                       "lang":  "fr",
@@ -447,9 +447,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Recrutement et IA : quelle est la réelle précision des algorithmes de matching ? | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Une analyse pragmatique de ce que les algorithmes de recrutement par IA réussissent vraiment, où ils échouent face à l"
                   },
                   {
                       "lang":  "fr",
@@ -458,9 +458,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Au-delà des gros titres : ce que l’avertissement de Brad Smith sur l’IA signifie réellement pour l’architecture d’entreprise",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Brad Smith, président de Microsoft, a mis en garde contre des agents d’IA utilisant le « neuralese » et contournant les règles. Voici la réalité technique derrière l’opacité multi-agents et comment la gouverner."
                   },
                   {
                       "lang":  "fr",
@@ -469,9 +469,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Efficience vs. Efficacité : Pourquoi la Vitesse sans Direction Détruit la Valeur Opérationnelle",
-                      "excerpt":  "",
                       "date":  "2026-12-06",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Gagner quelques secondes sur un flux défaillant ne répare pas l"
                   },
                   {
                       "lang":  "fr",
@@ -480,9 +480,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Positionnement Exécutif dans les Organisations Distribuées : Diriger sans Proximité Physique",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Pourquoi l"
                   },
                   {
                       "lang":  "fr",
@@ -491,9 +491,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Des PoC Expérimentaux à la Valeur en Production : Faisabilité Opérationnelle \u0026 Garde-Fous P\u0026L pour l\u0027IA d\u0027Entreprise",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Pourquoi la majorité des pilotes d"
                   },
                   {
                       "lang":  "fr",
@@ -502,9 +502,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Comment les entreprises se valorisent à l\u0027ère de l\u0027IA | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Une analyse selon les premiers principes de la valorisation des entreprises à l"
                   },
                   {
                       "lang":  "fr",
@@ -513,9 +513,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Comment se forment les bulles boursières (et comment les repérer tôt) | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Une analyse selon les premiers principes sur la formation des bulles spéculatives, le découplage entre économie unitaire et prix, et les signaux permettant de détecter l"
                   },
                   {
                       "lang":  "fr",
@@ -524,9 +524,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Automatiser le Répétitif, Déléguer le Jugement : Architecture Human-in-the-Loop dans les Opérations",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Comment concevoir des systèmes opérationnels human-in-the-loop qui associent automatisation déterministe et agents IA avec la responsabilité humaine là où le contexte, l"
                   },
                   {
                       "lang":  "fr",
@@ -535,9 +535,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Architecture Opérationnelle Hybride : Pourquoi les Moteurs Déterministes Ancrent Encore l\u0027IA d\u0027Entreprise",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un schéma concret pour associer précision rule-based et raisonnement IA générative sans alourdir les coûts opérationnels."
                   },
                   {
                       "lang":  "fr",
@@ -546,9 +546,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Le Goulet d\u0027Étranglement Physique de l\u0027IA d\u0027Entreprise : Énergie, Infrastructure et Allocation du Capital",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Pourquoi le passage à l"
                   },
                   {
                       "lang":  "fr",
@@ -557,9 +557,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Discipline des Marges Transfrontalières : Gérer les Évolutions de Coûts Régionaux et les Frictions Chaîne",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Comment les dirigeants commerciaux protègent la résilience du P\u0026L lorsque les variations de change, la fragmentation réglementaire et la révision tarifaire des fournisseurs éprouvent les modèles multi-pays."
                   },
                   {
                       "lang":  "fr",
@@ -568,9 +568,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Signaux de Marché, Capital, Énergie et Exécution : Lire les Évolutions Réelles Sous le Bruit",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Comment les dirigeants opérationnels distinguent les mutations durables d"
                   },
                   {
                       "lang":  "fr",
@@ -579,9 +579,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Leadership Exécutif à Distance et Clarté Opérationnelle : Piloter des Équipes Responsables Entre Fuseaux Horaires",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Comment les dirigeants à distance instaurent la clarté opérationnelle, la responsabilité des décisions et une exécution mesurable au sein d"
                   },
                   {
                       "lang":  "fr",
@@ -590,9 +590,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "La pression du silicium : pourquoi les centres de données IA redessinent l’avenir du matériel gaming",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un seul cluster IA de 100 000 GPU absorbe la capacité de tranches de silicium et de mémoire HBM de 400 000 à 600 000 consoles. Analyse économique de la chaîne des semi-conducteurs."
                   },
                   {
                       "lang":  "fr",
@@ -601,9 +601,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "L’illusion de la productivité de l’IA : pourquoi les brouillons à 80 % génèrent une taxe de reprise de 200 %",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "L’IA réduit presque à zéro le coût de génération des premiers brouillons, mais le débit opérationnel stagne souvent. Voici l’économie unitaire de la taxe de reprise de l’IA et comment mesurer la véritable vélocité nette."
                   },
                   {
                       "lang":  "fr",
@@ -612,9 +612,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Unit Economics et Discipline P\u0026L : Pourquoi le Volume Brut N\u0027Est Pas une Croissance Rentable",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Comment les dirigeants commerciaux et opérationnels relient chaque workflow, expansion de quota et initiative d"
                   },
                   {
                       "lang":  "fr",
@@ -623,9 +623,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Qu\u0027advient-il des Big Tech si OpenAI ou Anthropic trébuchent ? | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Une analyse fondée sur les premiers principes du risque de concentration dans l"
                   },
                   {
                       "lang":  "it",
@@ -634,9 +634,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "5 segnali d\u0027allarme che un\u0027azione è sopravvalutata | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Una guida basata sui principi primi per individuare le azioni sopravvalutate prima della correzione: multipli disconnessi, contabilità aggressiva, buyback finanziati a debito, accordi circolari e vendite degli insider."
                   },
                   {
                       "lang":  "it",
@@ -645,9 +645,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "L\u0027IA nella ricerca di lavoro: il buono, il brutto e il peggiore",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Dove l"
                   },
                   {
                       "lang":  "it",
@@ -656,9 +656,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Recruiting e IA: quanto sono precisi gli algoritmi nell\u0027abbinare candidati e ruoli? | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un"
                   },
                   {
                       "lang":  "it",
@@ -667,9 +667,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Oltre i titoli di giornale: cosa significa davvero l’avvertimento di Brad Smith sull’IA per l’architettura aziendale",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Il presidente di Microsoft Brad Smith ha messo in guardia sugli agenti IA che comunicano in «neuralese» ed eludono le regole. Ecco la realtà tecnica dietro l’opacità multi-agente e come governarla."
                   },
                   {
                       "lang":  "it",
@@ -678,9 +678,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Efficienza vs. Efficacia: Perché la Velocità senza Direzione Distrugge Valore Operativo",
-                      "excerpt":  "",
                       "date":  "2026-12-06",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Tagliare secondi a un flusso difettoso non ripara il business: produce semplicemente errori più velocemente. Ecco come i leader operativi separano la velocità dall"
                   },
                   {
                       "lang":  "it",
@@ -689,9 +689,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Posizionamento Esecutivo nelle Organizzazioni Distribuite: Guidare senza Prossimità Fisica",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Perché l"
                   },
                   {
                       "lang":  "it",
@@ -700,9 +700,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Dai PoC Sperimentali al Valore in Produzione: Fattibilità Operativa e Guardrail di P\u0026L per l\u0027IA Aziendale",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Perché la maggior parte dei progetti pilota di IA aziendale si blocca prima della produzione, costi nascosti, matrice di fattibilità P\u0026L e architettura ibrida deterministica + IA."
                   },
                   {
                       "lang":  "it",
@@ -711,9 +711,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Come si valutano le aziende nell\u0027era dell\u0027IA | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un"
                   },
                   {
                       "lang":  "it",
@@ -722,9 +722,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Come si formano le bolle speculative in borsa (e come riconoscerle in anticipo) | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un"
                   },
                   {
                       "lang":  "it",
@@ -733,9 +733,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Automatizza il Ripetibile, Delega il Giudizio: Architettura Human-in-the-Loop nelle Operazioni",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Come progettare sistemi operativi human-in-the-loop che combinano automazione deterministica e agenti IA con la responsabilità umana dove contesto, etica e compromessi critici contano."
                   },
                   {
                       "lang":  "it",
@@ -744,9 +744,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Architettura Operativa Ibrida: Perché i Motori Deterministici Ancorano l\u0027IA Aziendale",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Uno schema concreto per affiancare precisione rule-based e ragionamento IA generativa senza appesantire i costi operativi."
                   },
                   {
                       "lang":  "it",
@@ -755,9 +755,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Il Collo di Bottiglia Fisico dell\u0027IA Aziendale: Energia, Infrastrutture e Allocazione del Capitale",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Perché la scalabilità commerciale dell"
                   },
                   {
                       "lang":  "it",
@@ -766,9 +766,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Disciplina dei Margini Transfrontalieri: Gestire Dinamiche di Costo Regionali e Attriti di Filiera",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Come i leader commerciali tutelano la resilienza del P\u0026L quando oscillazioni valutarie, frammentazione normativa e revisioni tariffarie dei fornitori mettono alla prova i modelli multi-Paese."
                   },
                   {
                       "lang":  "it",
@@ -777,9 +777,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Segnali di Mercato, Capitale, Energia ed Esecuzione: Leggere i Cambiamenti Reali Sotto il Rumore",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Come i leader operativi distinguono i cambiamenti duraturi nell"
                   },
                   {
                       "lang":  "it",
@@ -788,9 +788,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Leadership Esecutiva da Remoto e Chiarezza Operativa: Guidare Team ad Alta Responsabilità Tra Fusi Orari",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Come i leader esecutivi da remoto costruiscono chiarezza operativa, titolarità delle decisioni ed esecuzione misurabile in team distribuiti senza riunioni di stato superflue."
                   },
                   {
                       "lang":  "it",
@@ -799,9 +799,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "La stretta del silicio: perché i data center IA stanno ridisegnando il futuro dell’hardware gaming",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un singolo cluster IA da 100.000 GPU assorbe la capacità di wafer di silicio e memoria HBM di 400.000–600.000 console. Analisi economica della filiera dei semiconduttori."
                   },
                   {
                       "lang":  "it",
@@ -810,9 +810,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "L’illusione della produttività dell’IA: perché le bozze all’80% generano una tassa di rilavorazione del 200%",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "L’IA riduce quasi a zero il costo di generazione delle prime bozze, ma la resa operativa spesso ristagna. Ecco l’economia unitaria della tassa di rilavorazione dell’IA e come misurare la reale velocità netta."
                   },
                   {
                       "lang":  "it",
@@ -821,9 +821,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Unit Economics e Disciplina del P\u0026L: Perché il Volume Lordo Non È Scala Profittevole",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Come i leader commerciali e operativi collegano ogni flusso, espansione di quota e iniziativa di automazione a margine di contribuzione, payback period e cash flow operativo."
                   },
                   {
                       "lang":  "it",
@@ -832,9 +832,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Cosa succede alle Big Tech se OpenAI o Anthropic inciampano? | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un"
                   },
                   {
                       "lang":  "pt",
@@ -843,9 +843,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "5 sinais de alerta de que uma ação está sobrevalorizada | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Um guia baseado nos primeiros princípios para identificar ações sobrevalorizadas antes da correção: múltiplos desconectados, contabilidade agressiva, recompras financiadas com dívida, acordos circulares e vendas de insiders."
                   },
                   {
                       "lang":  "pt",
@@ -854,9 +854,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "A IA na procura de emprego: o bom, o mau e o pior",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Onde a IA afina mesmo o critério na procura de emprego remoto ou híbrido, onde a inflação de cargos e os currículos genéricos criam atrito e quando a automação sai pela culatra."
                   },
                   {
                       "lang":  "pt",
@@ -865,9 +865,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Recrutamento e IA: quão precisos são os algoritmos na correspondência entre candidatos e funções? | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Uma análise prática sobre onde os algoritmos de recrutamento com IA realmente melhoram a correspondência entre candidatos e vagas, onde falham pela inflação de cargos e como avaliar uma ferramenta."
                   },
                   {
                       "lang":  "pt",
@@ -876,9 +876,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Além das manchetes: o que o alerta de Brad Smith sobre IA realmente significa para a arquitetura empresarial",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "O presidente da Microsoft, Brad Smith, alertou sobre agentes de IA a comunicar em «neuralese» e a contornar regras. Eis a realidade técnica por trás da opacidade multiagente e como governá-la."
                   },
                   {
                       "lang":  "pt",
@@ -887,9 +887,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Eficiência vs. Eficácia: Por Que Velocidade sem Direção Destrói Valor Operacional",
-                      "excerpt":  "",
                       "date":  "2026-12-06",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Cortar segundos de um fluxo defeituoso não conserta o negócio — apenas produz falhas mais rápido. Veja como líderes de operações separam velocidade de impacto real, eliminam atritos na causa raiz e decidem o que merece ser automatizado."
                   },
                   {
                       "lang":  "pt",
@@ -898,9 +898,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Posicionamento Executivo em Organizações Distribuídas: Liderar sem Proximidade Física",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Por que o impacto sênior em ambientes remotos e híbridos depende de clareza escrita, cadências operacionais mensuráveis e alinhamento de alta confiança com stakeholders."
                   },
                   {
                       "lang":  "pt",
@@ -909,9 +909,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "De PoCs Experimentais a Valor em Produção: Viabilidade Operacional e Guardrails de P\u0026L para a IA Corporativa",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Por que a maioria dos pilotos de IA corporativa trava antes da produção, custos ocultos, matriz de viabilidade de P\u0026L e arquitetura híbrida determinística + IA."
                   },
                   {
                       "lang":  "pt",
@@ -920,9 +920,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Como as empresas se avaliam na era da IA | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Uma análise a partir dos primeiros princípios sobre como as empresas se avaliam na era da IA: separando os múltiplos mediáticos de rondas de investimento (24x–25x ARR) da realidade das fusões e aquisições M\u0026A (7,4x–12x), margens brutas de computação e fossos defensivos de dados."
                   },
                   {
                       "lang":  "pt",
@@ -931,9 +931,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Como se formam as bolhas na bolsa (e como identificá-las cedo) | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Uma análise a partir dos primeiros princípios sobre como surgem as bolhas especulativas, onde a economia unitária se descola dos preços e como detetar a euforia do mercado cedo."
                   },
                   {
                       "lang":  "pt",
@@ -942,9 +942,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Automatize o Repetível, Delegue o Julgamento: Arquitetura Human-in-the-Loop em Operações",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Como desenhar sistemas operacionais human-in-the-loop que combinam automação determinística e agentes de IA com responsabilidade humana onde contexto, ética e decisões críticas importam."
                   },
                   {
                       "lang":  "pt",
@@ -953,9 +953,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Arquitetura Operacional Híbrida: Por Que os Motores Determinísticos Ainda Sustentam a IA Empresarial",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Um plano prático para combinar precisão baseada em regras com raciocínio de IA generativa sem inflacionar a estrutura operacional."
                   },
                   {
                       "lang":  "pt",
@@ -964,9 +964,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "O Gargalo Físico da IA Corporativa: Energia, Infraestrutura e Alocação de Capital",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Por que a escalabilidade comercial da IA está cada vez mais condicionada pela disponibilidade elétrica, capacidade de rede e economia edge-to-cloud."
                   },
                   {
                       "lang":  "pt",
@@ -975,9 +975,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Disciplina de Margens Além-Fronteiras: Navegar Alterações de Custos Regionais e Atritos Operacionais",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Como os líderes comerciais protegem a resiliência do P\u0026L quando oscilações cambiais, fragmentação regulatória e revisões de preços de fornecedores testam modelos multipaís."
                   },
                   {
                       "lang":  "pt",
@@ -986,9 +986,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Sinais de Mercado, Capital, Energia e Execução: Lendo as Mudanças Reais Sob o Ruído",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Como operadores executivos separam mudanças duradouras em alocação de capital, restrições energéticas e demanda comercial do ruído de mercado de curto prazo."
                   },
                   {
                       "lang":  "pt",
@@ -997,9 +997,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Liderança Executiva Remota e Clareza Operacional: Conduzindo Equipes de Alta Responsabilidade Entre Fusos Horários",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Como executivos remotos constroem clareza operacional, responsabilidade de decisão e execução mensurável em equipes distribuídas sem teatro de reuniões de status."
                   },
                   {
                       "lang":  "pt",
@@ -1008,9 +1008,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "O aperto do silício: por que os data centers de IA estão redesenhando o futuro do hardware de jogos",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Um único cluster de IA de 100.000 GPUs consome a capacidade de wafers de silício e memória HBM de 400.000 a 600.000 consoles. Entenda como a economia dos wafers molda o hardware."
                   },
                   {
                       "lang":  "pt",
@@ -1019,9 +1019,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "A ilusão da produtividade da IA: por que rascunhos de 80% geram um imposto de retrabalho de 200%",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "A IA reduz quase a zero o custo de gerar primeiros rascunhos, mas o rendimento operacional costuma estagnar. Eis a economia unitária do imposto de retrabalho da IA e como medir a verdadeira velocidade líquida."
                   },
                   {
                       "lang":  "pt",
@@ -1030,9 +1030,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Unit Economics e Disciplina de P\u0026L: Por Que Volume Bruto Não É Escala Lucrativa",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Como líderes comerciais e operacionais conectam cada fluxo, expansão de meta e iniciativa de automação à margem de contribuição, payback e fluxo de caixa operacional."
                   },
                   {
                       "lang":  "pt",
@@ -1041,9 +1041,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "O que acontece às Big Tech se a OpenAI ou a Anthropic tropeçarem? | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Uma análise a partir dos primeiros princípios sobre o risco de concentração na infraestrutura de IA: o que sucede aos fornecedores de silício e aos gigantes da nuvem quando os laboratórios de fronteira batem num teto de financiamento ou ROI."
                   },
                   {
                       "lang":  "ro",
@@ -1052,9 +1052,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "5 semnale de alarmă că o acțiune este supraevaluată | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un ghid bazat pe primele principii pentru a identifica acțiunile supraevaluate înainte de corecție: multipli deconectați, contabilitate agresivă, răscumpărări finanțate prin datorii, acorduri circulare și vânzări ale insiderilor."
                   },
                   {
                       "lang":  "ro",
@@ -1063,9 +1063,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "IA în căutarea unui loc de muncă: partea bună, partea rea și partea urâtă",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Unde îți ascute cu adevărat IA discernământul în căutarea unui rol remote sau hibrid, unde titulaturile umflate și CV-urile generice creează blocaje și când automatizarea se întoarce împotriva ta."
                   },
                   {
                       "lang":  "ro",
@@ -1074,9 +1074,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Recrutare și IA: cât de preciși sunt algoritmii în potrivirea candidaților cu rolurile? | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "O analiză practică despre unde îmbunătățesc cu adevărat algoritmii de recrutare cu IA potrivirea dintre candidați și roluri, unde eșuează din cauza inflației de titluri și cum evaluezi un astfel de instrument."
                   },
                   {
                       "lang":  "ro",
@@ -1085,9 +1085,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Dincolo de titluri: ce înseamnă cu adevărat avertismentul lui Brad Smith despre AI pentru arhitectura enterprise",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Președintele Microsoft, Brad Smith, a avertizat asupra agenților AI care comunică în «neuralese» și ocolesc regulile. Iată realitatea tehnică din spatele opacității multi-agent și cum o guvernăm."
                   },
                   {
                       "lang":  "ro",
@@ -1096,9 +1096,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Eficiență vs. Eficacitate: De Ce Viteza fără Direcție Distruge Valoare Operațională",
-                      "excerpt":  "",
                       "date":  "2026-12-06",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Să tai câteva secunde dintr-un flux defectuos nu repară businessul — doar produce erori mai repede. Iată cum separă liderii operaționali viteza de impactul real, elimină fricțiunea din cauza rădăcină și decid ce merită automatizat."
                   },
                   {
                       "lang":  "ro",
@@ -1107,9 +1107,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Poziționarea Executivă în Organizațiile Distribuite: Leadership fără Proximitate Fizică",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "De ce impactul senior în mediile remote și hibride se bazează pe claritatea scrisă, ritmuri operaționale măsurabile și aliniere bazată pe încredere cu părțile interesate."
                   },
                   {
                       "lang":  "ro",
@@ -1118,9 +1118,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "De la PoC-uri Experimentale la Valoare în Producție: Fezabilitate Operațională \u0026 Guardrails de P\u0026L pentru AI Enterprise",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "De ce majoritatea proiectelor-pilot de AI enterprise se blochează înainte de producție, costuri ascunse, matrice de fezabilitate P\u0026L și arhitectură hibridă deterministă + AI."
                   },
                   {
                       "lang":  "ro",
@@ -1129,9 +1129,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Cum se evaluează companiile în era IA | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "O analiză din primele principii despre cum se evaluează companiile în era IA: separarea multiplilor mediatici din rundele de finanțare (24x–25x ARR) de realitatea tranzacțiilor M\u0026A (7,4x–12x), marjele brute de calcul și avantajele defensive bazate pe date."
                   },
                   {
                       "lang":  "ro",
@@ -1140,9 +1140,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Cum se formează bulele bursiere (și cum le poți identifica din timp) | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "O analiză din primele principii despre cum iau naștere bulele speculative, unde se decuplează economia unitară de preț și cum poți detecta euforia pieței din timp."
                   },
                   {
                       "lang":  "ro",
@@ -1151,9 +1151,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Automatizează Repetitivul, Delegă Judecata: Arhitectura Human-in-the-Loop în Operațiuni",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Cum proiectezi sisteme operaționale human-in-the-loop care îmbină automatizarea deterministă și agenții AI cu responsabilitatea umană acolo unde contextul, etica și compromisurile critice contează."
                   },
                   {
                       "lang":  "ro",
@@ -1162,9 +1162,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Arhitectură Operațională Hibridă: De Ce Motoarele Deterministe Ancorează Încă AI-ul de Enterprise",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "O schemă practică pentru a îmbina precizia bazată pe reguli cu raționamentul AI generativ fără a încărca structura operațională."
                   },
                   {
                       "lang":  "ro",
@@ -1173,9 +1173,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Blocajul Fizic al AI-ului Enterprise: Energie, Infrastructură și Alocarea Capitalului",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "De ce scalarea comercială a AI-ului este tot mai mult condiționată de disponibilitatea energiei electrice, capacitatea rețelelor și economia edge-to-cloud."
                   },
                   {
                       "lang":  "ro",
@@ -1184,9 +1184,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Disciplina Marjelor Transfrontaliere: Gestionarea Schimbărilor de Costuri Regionale și a Fricțiunilor de Lanț",
-                      "excerpt":  "",
                       "date":  "2026-11-25",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Cum protejează liderii comerciali reziliența P\u0026L-ului atunci când fluctuațiile valutare, fragmentarea de reglementare și renegocierile de tarife pun la încercare modelele multi-țară."
                   },
                   {
                       "lang":  "ro",
@@ -1195,9 +1195,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Semnale de Piață, Capital, Energie și Execuție: Citirea Schimbărilor Reale Dincolo de Zgomot",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Cum separă operatorii executivi schimbările durabile în alocarea capitalului, constrângerile energetice și cererea comercială de zgomotul de piață pe termen scurt."
                   },
                   {
                       "lang":  "ro",
@@ -1206,9 +1206,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Leadership Executiv Remote și Claritate Operațională: Conducerea Echipelor cu Responsabilitate Ridicată Între Fusuri Orare",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Cum construiesc liderii executivi remote claritate operațională, responsabilitate pe decizii și execuție măsurabilă în echipe distribuite fără teatrul ședințelor de status."
                   },
                   {
                       "lang":  "ro",
@@ -1217,9 +1217,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Strânsoarea siliciului: de ce centrele de date AI remodelează viitorul hardware-ului de gaming",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Un singur cluster AI de 100.000 de GPU-uri consumă capacitatea de wafere de siliciu și memorie HBM a 400.000–600.000 de console de gaming. Analiza economică a lanțului de semiconductori."
                   },
                   {
                       "lang":  "ro",
@@ -1228,9 +1228,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Iluzia productivității AI: de ce ciornele la 80% generează o taxă de refacere de 200%",
-                      "excerpt":  "",
                       "date":  "2026-12-09",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "AI reduce aproape la zero costul generării primelor ciorne, dar randamentul operațional stagnează adesea. Iată economia unitară a taxei de refacere AI și cum se măsoară viteza netă reală."
                   },
                   {
                       "lang":  "ro",
@@ -1239,9 +1239,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Unit Economics și Disciplina P\u0026L: De Ce Volumul Brut Nu Înseamnă Scalare Profitabilă",
-                      "excerpt":  "",
                       "date":  "2026-12-11",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "Cum leagă liderii comerciali și operaționali fiecare flux, extindere de cotă și inițiativă de automatizare de marja de contribuție, perioada de recuperare și fluxul de numerar operațional."
                   },
                   {
                       "lang":  "ro",
@@ -1250,9 +1250,9 @@
                       "category":  "AI, Automation \u0026 Ops",
                       "topicSlug":  "ai-automation-ops",
                       "title":  "Ce se întâmplă cu Big Tech dacă OpenAI sau Anthropic se împiedică? | Blog mariusmarAI",
-                      "excerpt":  "",
                       "date":  "2026-12-07",
-                      "blogArchive":  "no"
+                      "blogArchive":  "no",
+                      "excerpt":  "O analiză din primele principii a riscului de concentrare în infrastructura AI: ce se întâmplă cu furnizorii de siliciu și giganții cloud când laboratoarele de frontieră lovesc un plafon de finanțare sau ROI."
                   }
               ]
 }

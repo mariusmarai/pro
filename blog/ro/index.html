@@ -810,6 +810,119 @@
       background: linear-gradient(90deg, var(--accent), var(--cyan));
       transition: width 0.08s linear;
     }
+  
+    .blog-archives-section {
+      margin: 2rem 0 2.5rem;
+      padding: 1.25rem 1.35rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .blog-archives-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: transparent;
+      border: 0;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.25rem 0;
+      text-align: left;
+    }
+    .blog-archives-toggle:hover { color: var(--accent); }
+    .blog-archives-meta {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .blog-archives-body {
+      margin-top: 1rem;
+      display: none;
+    }
+    .blog-archives-body.is-open { display: block; }
+    .archive-year-block {
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+      margin-top: 0.85rem;
+    }
+    .archive-year-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.95rem;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .archive-year-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .archive-year-panel {
+      display: none;
+      margin-top: 0.65rem;
+      padding-left: 0.65rem;
+    }
+    .archive-year-panel.is-open { display: block; }
+    .archive-month-block {
+      margin-top: 0.65rem;
+    }
+    .archive-month-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .archive-month-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .archive-articles-list {
+      list-style: none;
+      margin: 0.55rem 0 0;
+      padding: 0;
+      display: none;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .archive-articles-list.is-open { display: flex; }
+    .archive-item-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+    }
+    .archive-item-title {
+      color: var(--text-primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .archive-item-title:hover { color: var(--accent); text-decoration: underline; }
+    .archive-item-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
   </style>
   <script data-goatcounter="https://mariusmarai.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -1307,6 +1420,19 @@
         <div class="ml-embedded" data-form="3IyZ20"></div>
       </div>
     </section>
+
+    <section class="blog-archives-section" id="blog-archives" aria-labelledby="blog-archives-heading">
+      <button type="button" class="blog-archives-toggle" id="blog-archives-toggle" aria-expanded="true" aria-controls="blog-archives-body">
+        <span id="blog-archives-heading">Arhiva Blogului</span>
+        <span class="blog-archives-meta" id="blog-archives-count">0 archived</span>
+      </button>
+      <div class="blog-archives-body" id="blog-archives-body">
+        <div id="blog-archives-tree"></div>
+      </div>
+    </section>
+
+
+        
   </main>
 
       <footer class="site-footer">
@@ -1714,6 +1840,219 @@
     const PAGE_SIZE = 4;
     let visibleLimit = PAGE_SIZE;
 
+    
+
+        let archiveIndexMap = {};
+    let archiveSectionOpen = true;
+    const openArchiveYears = {};
+    const openArchiveMonths = {};
+
+    const EN_MONTH_NAMES = {
+      '01': 'January',
+      '02': 'February',
+      '03': 'March',
+      '04': 'April',
+      '05': 'May',
+      '06': 'June',
+      '07': 'July',
+      '08': 'August',
+      '09': 'September',
+      '10': 'October',
+      '11': 'November',
+      '12': 'December'
+    };
+
+    function getCurrentArchiveTopic() {
+      const activeBtn = document.querySelector('.filter-btn.active');
+      return activeBtn && activeBtn.dataset && activeBtn.dataset.filter ? activeBtn.dataset.filter : 'all';
+    }
+
+    function formatMonthOnly(mm) {
+      const m = String(mm || '12').padStart(2, '0');
+      return EN_MONTH_NAMES[m] || m;
+    }
+
+    function escapeHtmlArchive(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function isArchivedFile(hrefOrFile) {
+      const fileName = String(hrefOrFile || '').split('/').pop().split('#')[0].split('?')[0];
+      const entry = archiveIndexMap[fileName];
+      return Boolean(entry && String(entry.blogArchive || '').toLowerCase() === 'yes');
+    }
+
+    function renderBlogArchives(activeTopic) {
+      const topic = activeTopic || getCurrentArchiveTopic();
+      const bodyEl = document.getElementById('blog-archives-body');
+      const toggleEl = document.getElementById('blog-archives-toggle');
+      const countEl = document.getElementById('blog-archives-count');
+      const treeEl = document.getElementById('blog-archives-tree');
+      if (!bodyEl || !toggleEl || !countEl || !treeEl) return;
+
+      const archived = Object.values(archiveIndexMap).filter(function (item) {
+        if (String(item.blogArchive || '').toLowerCase() !== 'yes') return false;
+        if (!topic || topic === 'all') return true;
+        return item.topicSlug === topic;
+      });
+
+      countEl.textContent = archived.length === 1 ? '1 articol arhivat' : `${archived.length} articole arhivate`;
+      toggleEl.setAttribute('aria-expanded', archiveSectionOpen ? 'true' : 'false');
+      bodyEl.classList.toggle('is-open', archiveSectionOpen);
+
+      if (archived.length === 0) {
+        treeEl.innerHTML = '<p class="archive-empty-note">Niciun articol arhivat nu corespunde filtrului curent.</p>';
+        return;
+      }
+
+      const tree = {};
+      archived.forEach(function (item) {
+        const isoDate = /^\d{4}-\d{2}-\d{2}$/.test(String(item.date || '')) ? item.date : '2026-12-11';
+        const yr = isoDate.slice(0, 4);
+        const mo = isoDate.slice(5, 7);
+        if (!tree[yr]) tree[yr] = { count: 0, months: {} };
+        if (!tree[yr].months[mo]) tree[yr].months[mo] = [];
+        tree[yr].count += 1;
+        tree[yr].months[mo].push(Object.assign({}, item, { _isoDate: isoDate }));
+      });
+
+      const yearsSorted = Object.keys(tree).sort(function (a, b) { return b.localeCompare(a); });
+      if (yearsSorted.length > 0 && !Object.prototype.hasOwnProperty.call(openArchiveYears, yearsSorted[0])) {
+        openArchiveYears[yearsSorted[0]] = true;
+      }
+
+      treeEl.innerHTML = yearsSorted.map(function (yr, yIdx) {
+        const yearOpen = Object.prototype.hasOwnProperty.call(openArchiveYears, yr) ? Boolean(openArchiveYears[yr]) : false;
+        const yearPanelId = `archive-year-panel-${yr}`;
+        const monthsObj = tree[yr].months;
+        const monthsSorted = Object.keys(monthsObj).sort(function (a, b) { return b.localeCompare(a); });
+
+        if (yIdx === 0 && monthsSorted.length > 0) {
+          const firstYm = `${yr}-${monthsSorted[0]}`;
+          if (!Object.prototype.hasOwnProperty.call(openArchiveMonths, firstYm)) {
+            openArchiveMonths[firstYm] = true;
+          }
+        }
+
+        const monthsHtml = monthsSorted.map(function (mo) {
+          const ym = `${yr}-${mo}`;
+          const monthOpen = Object.prototype.hasOwnProperty.call(openArchiveMonths, ym) ? Boolean(openArchiveMonths[ym]) : false;
+          const monthListId = `archive-month-list-${yr}-${mo}`;
+          const listItems = monthsObj[mo]
+            .sort(function (a, b) { return b._isoDate.localeCompare(a._isoDate); })
+            .map(function (art) {
+              const safeHref = escapeHtmlArchive(art.file);
+              const safeTitle = escapeHtmlArchive(art.title);
+              const safeCat = escapeHtmlArchive(art.category);
+              const safeDate = escapeHtmlArchive(art._isoDate);
+              return `<li class="archive-item-row">
+                <a class="archive-item-title" href="${safeHref}">${safeTitle}</a>
+                <span class="archive-item-sub">${safeCat} · <time datetime="${safeDate}">${safeDate}</time></span>
+              </li>`;
+            }).join('');
+
+          return `<div class="archive-month-block" data-archive-month="${ym}">
+            <button type="button" class="archive-month-toggle" data-toggle-month="${ym}" aria-expanded="${monthOpen ? 'true' : 'false'}" aria-controls="${monthListId}">
+              <span>${escapeHtmlArchive(formatMonthOnly(mo))}</span>
+              <span>${monthsObj[mo].length}</span>
+            </button>
+            <ul class="archive-articles-list${monthOpen ? ' is-open' : ''}" id="${monthListId}">${listItems}</ul>
+          </div>`;
+        }).join('');
+
+        return `<div class="archive-year-block" data-archive-year="${yr}">
+          <button type="button" class="archive-year-toggle" data-toggle-year="${yr}" aria-expanded="${yearOpen ? 'true' : 'false'}" aria-controls="${yearPanelId}">
+            <span>${escapeHtmlArchive(yr)}</span>
+            <span>${tree[yr].count}</span>
+          </button>
+          <div class="archive-year-panel${yearOpen ? ' is-open' : ''}" id="${yearPanelId}">${monthsHtml}</div>
+        </div>`;
+      }).join('');
+    }
+
+    (function initBlogArchivesIntegration() {
+      const toggleEl = document.getElementById('blog-archives-toggle');
+      const treeEl = document.getElementById('blog-archives-tree');
+
+      if (toggleEl) {
+        toggleEl.addEventListener('click', function () {
+          archiveSectionOpen = !archiveSectionOpen;
+          renderBlogArchives(getCurrentArchiveTopic());
+        });
+      }
+
+      if (treeEl) {
+        treeEl.addEventListener('click', function (ev) {
+          const yearBtn = ev.target.closest('[data-toggle-year]');
+          if (yearBtn) {
+            const yr = yearBtn.getAttribute('data-toggle-year');
+            openArchiveYears[yr] = !(Object.prototype.hasOwnProperty.call(openArchiveYears, yr) ? openArchiveYears[yr] : false);
+            renderBlogArchives(getCurrentArchiveTopic());
+            return;
+          }
+
+          const monthBtn = ev.target.closest('[data-toggle-month]');
+          if (monthBtn) {
+            const ym = monthBtn.getAttribute('data-toggle-month');
+            openArchiveMonths[ym] = !(Object.prototype.hasOwnProperty.call(openArchiveMonths, ym) ? openArchiveMonths[ym] : false);
+            renderBlogArchives(getCurrentArchiveTopic());
+          }
+        });
+      }
+
+      document.addEventListener('click', function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest('.filter-btn')) {
+          setTimeout(function () { renderBlogArchives(getCurrentArchiveTopic()); }, 0);
+        }
+      });
+
+  function loadIndexJson() {
+    return fetch('/blog/articles-index.json')
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(function (err) { console.warn("Archive index load failed:", err);
+        return fetch('../articles-index.json')
+          .then(function (r2) { return r2.ok ? r2.json() : []; });
+      });
+  }
+
+  loadIndexJson()
+          .then(function (list) {
+          if (!Array.isArray(list)) return;
+          const map = {};
+          list.forEach(function (item) {
+            if (item && item.lang === 'ro' && item.file) {
+              map[item.file] = item;
+            }
+          });
+          archiveIndexMap = map;
+
+          document.querySelectorAll('.featured-card, #articles-grid .article-card').forEach(function (card) {
+        const link = card.querySelector('h2 a, h3 a');
+        const href = link ? link.getAttribute('href') : '';
+        if (isArchivedFile(href)) {
+          card.dataset.archived = 'yes';
+          card.style.setProperty('display', 'none', 'important');
+        } else {
+          card.dataset.archived = 'no';
+          card.style.removeProperty('display');
+        }
+      });
+
+          if (typeof applyFilters === 'function') {
+            applyFilters(false);
+          } else {
+            renderBlogArchives(getCurrentArchiveTopic());
+          }
+        })
+        .catch(function (err) { console.warn("Archive index load failed:", err);
+          renderBlogArchives(getCurrentArchiveTopic());
+        });
+    })();
+
     function applyFilters(resetLimit = true) {
       if (resetLimit) {
         visibleLimit = PAGE_SIZE;
@@ -1752,7 +2091,9 @@
       // 1. Featured card: vizibil pe 'all' și pe categoria lui proprie
       let hasVisibleFeatured = false;
       if (featuredCard) {
-        const showFeatured = selectedTopic === 'all' || featuredCard.dataset.topic === selectedTopic;
+        const featHref = featuredCard.querySelector('h2 a, h3 a, a.read-link')?.getAttribute('href') || '';
+      const featArchived = typeof isArchivedFile === 'function' && isArchivedFile(featHref);
+      const showFeatured = !featArchived && (selectedTopic === 'all' || featuredCard.dataset.topic === selectedTopic);
         featuredCard.style.display = showFeatured ? '' : 'none';
         hasVisibleFeatured = showFeatured;
       }
@@ -1760,9 +2101,10 @@
       // 2. Filtrăm cardurile din grid (pe tab-ul de categorie evităm dublarea articolului deja afișat ca Featured)
       const featuredHref = featuredCard ? (featuredCard.querySelector('h2 a')?.getAttribute('href') || '') : '';
       const matchingGridCards = gridCards.filter(card => {
+        const cardHref = card.querySelector('h3 a, h2 a, a.read-link')?.getAttribute('href') || '';
+        if (typeof isArchivedFile === 'function' && isArchivedFile(cardHref)) return false;
         if (selectedTopic === 'all') return true;
         if (card.dataset.topic !== selectedTopic) return false;
-        const cardHref = card.querySelector('h3 a')?.getAttribute('href') || '';
         if (hasVisibleFeatured && featuredHref && cardHref === featuredHref) return false;
         return true;
       });
@@ -2166,6 +2508,7 @@
           }
         } catch (e) {}
         syncLangLinks(topic);
+        if (typeof renderBlogArchives === 'function') { renderBlogArchives(topic); }
       }
 
       function renderArchive() {
@@ -2176,7 +2519,8 @@
         var featHref = fCard && fCard.querySelector('h2 a') ? fCard.querySelector('h2 a').getAttribute('href') : '';
 
         // Featured este vizibil pe All Articles ȘI pe categoria lui proprie (Market Trends & Pulse)
-        var showFeatured = Boolean(fCard) && (topic === 'all' || featTopic === topic);
+        var featArchived = Boolean(fCard) && typeof isArchivedFile === 'function' && isArchivedFile(featHref);
+        var showFeatured = Boolean(fCard) && !featArchived && (topic === 'all' || featTopic === topic);
         if (fCard) {
           fCard.style.display = showFeatured ? '' : 'none';
         }
@@ -2184,6 +2528,7 @@
         // În grid afișăm articolele care se potrivesc filtrului, excluzând duplicatul Featured atunci când Featured este vizibil sus
         var matching = gCards.filter(function (c) {
           var cHref = c.querySelector('h3 a') ? c.querySelector('h3 a').getAttribute('href') : '';
+          if (typeof isArchivedFile === 'function' && isArchivedFile(cHref)) return false;
           if (showFeatured && featHref && cHref === featHref) return false;
           if (topic === 'all') return true;
           return c.dataset.topic === topic;

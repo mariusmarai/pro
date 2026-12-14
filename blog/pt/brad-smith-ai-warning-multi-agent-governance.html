@@ -1599,7 +1599,7 @@
       });
     })();
   </script>
-  <script id="mm-similar-runtime">
+    <script id="mm-similar-runtime">
     (function () {
       var LABELS = {
         en: { kicker: "Continue Reading", heading: "Similar Articles", back: "← Back to mariusmarAI Blog", more: "Load more" },
@@ -1634,21 +1634,37 @@
       if (midBack) midBack.textContent = t.back;
 
       var tagEl = document.querySelector(".topic-tag");
-      if (!tagEl) return;
-      var currentSlug = toTopicSlug(tagEl.textContent || "");
-      var currentFile = window.location.pathname.split("/").pop();
+      var currentSlug = tagEl ? toTopicSlug(tagEl.textContent || "") : "";
+      var parts = window.location.pathname.split("/").filter(Boolean);
+      var currentFile = parts.length ? parts[parts.length - 1] : "";
 
       fetch("/blog/articles-index.json")
         .then(function (r) { return r.ok ? r.json() : []; })
-        .then(function (list) {
-          var matches = list.filter(function (item) {
-            var itemSlug = item.topicSlug || toTopicSlug(item.category || "");
-            return item.lang === lang &&
-                   itemSlug === currentSlug &&
-                   item.file !== currentFile &&
-                   !/^index/i.test(item.file || "") &&
-                   (item.title || "").indexOf("mariusmarAI Blog") === -1;
+        .then(function (payload) {
+          var list = Array.isArray(payload)
+            ? payload
+            : (payload && Array.isArray(payload.value) ? payload.value : []);
+
+          var sameLangBase = list.filter(function (item) {
+            if (!item || item.lang !== lang) return false;
+            if (String(item.blogArchive || "").toLowerCase() === "yes") return false;
+            var itemFile = (item.file || "").split("/").pop();
+            if (currentFile && itemFile === currentFile) return false;
+            if (/^index/i.test(itemFile)) return false;
+            if ((item.title || "").indexOf("mariusmarAI Blog") !== -1) return false;
+            return true;
           });
+
+          var matches = currentSlug
+            ? sameLangBase.filter(function (item) {
+                var itemSlug = item.topicSlug || toTopicSlug(item.category || "");
+                return itemSlug === currentSlug;
+              })
+            : sameLangBase;
+
+          if (!matches.length) {
+            matches = sameLangBase;
+          }
           if (!matches.length) return;
 
           var section = document.getElementById("similar-articles");
@@ -1661,6 +1677,7 @@
 
           if (kicker) kicker.textContent = t.kicker;
           if (heading) heading.textContent = t.heading;
+          grid.innerHTML = "";
 
           var shown = 0;
           var STEP = 2;
@@ -1671,7 +1688,7 @@
             var slice = matches.slice(shown, shown + batchCount);
             slice.forEach(function (m) {
               var card = document.createElement("a");
-              card.href = m.file;
+              card.href = m.url || m.file || "#";
               card.style.cssText = "display:flex; flex-direction:column; justify-content:flex-start; gap:0.55rem; background:var(--bg-secondary); border:1px solid var(--border); border-radius:12px; padding:1.15rem 1.25rem; text-decoration:none; transition:border-color 0.2s ease, transform 0.15s ease;";
               card.onmouseover = function () { this.style.borderColor = "var(--border-strong)"; this.style.transform = "translateY(-2px)"; };
               card.onmouseout = function () { this.style.borderColor = "var(--border)"; this.style.transform = "none"; };
@@ -1695,13 +1712,13 @@
             }
             if (moreBtn) {
               var nextStep = Math.min(STEP, remainingAfter);
-              moreBtn.textContent = remainingAfter > 0 ? "Carregar mais (+" + nextStep + ")" : "Carregar mais";
+              moreBtn.textContent = remainingAfter > 0 ? "Load more (+" + nextStep + ")" : "Load more";
               moreBtn.style.display = remainingAfter > 0 ? "inline-block" : "none";
             }
             if (showAllBtn) {
               if (remainingAfter > 0) {
                 showAllBtn.style.display = "inline-block";
-                showAllBtn.textContent = "Mostrar todos [" + remainingAfter + "]";
+                showAllBtn.textContent = "Show all [" + remainingAfter + "]";
                 showAllBtn.onclick = function () { renderNextBatch(true); };
               } else {
                 showAllBtn.style.display = "none";

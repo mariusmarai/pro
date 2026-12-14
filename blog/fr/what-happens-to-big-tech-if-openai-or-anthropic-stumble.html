@@ -1467,26 +1467,16 @@
             ? payload
             : (payload && Array.isArray(payload.value) ? payload.value : []);
 
-          var sameLangBase = list.filter(function (item) {
+          var matches = list.filter(function (item) {
             if (!item || item.lang !== lang) return false;
             if (String(item.blogArchive || "").toLowerCase() === "yes") return false;
             var itemFile = (item.file || "").split("/").pop();
             if (currentFile && itemFile === currentFile) return false;
             if (/^index/i.test(itemFile)) return false;
             if ((item.title || "").indexOf("mariusmarAI Blog") !== -1) return false;
-            return true;
+            var itemSlug = toTopicSlug(item.category || item.topicSlug || "");
+            return itemSlug === currentSlug;
           });
-
-          var matches = currentSlug
-            ? sameLangBase.filter(function (item) {
-                var itemSlug = item.topicSlug || toTopicSlug(item.category || "");
-                return itemSlug === currentSlug;
-              })
-            : sameLangBase;
-
-          if (!matches.length) {
-            matches = sameLangBase;
-          }
           if (!matches.length) return;
 
           var section = document.getElementById("similar-articles");

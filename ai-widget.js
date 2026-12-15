@@ -216,6 +216,13 @@
     border: 1px solid #94A3B8 !important;
     color: #FFFFFF !important;
   }
+  html[data-a11y-contrast="high"] .mm-ai-msg.user,
+  html[data-a11y-contrast="high"] .mm-ai-form,
+  html[data-a11y-contrast="high"] .mm-ai-input,
+  html[data-a11y-contrast="high"] .mm-ai-input:focus,
+  html[data-a11y-contrast="high"] .mm-ai-char-counter {
+    background: #0A101D !important;
+  }
   html[data-a11y-contrast="high"] .mm-ai-chip {
     background: #0A101D !important;
     color: #FFFFFF !important;

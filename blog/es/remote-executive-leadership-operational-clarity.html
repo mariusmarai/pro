@@ -1423,13 +1423,13 @@
             }
             if (moreBtn) {
               var nextStep = Math.min(STEP, remainingAfter);
-              moreBtn.textContent = remainingAfter > 0 ? "Load more (+" + nextStep + ")" : "Load more";
+              moreBtn.textContent = remainingAfter > 0 ? t.more + " (+" + nextStep + ")" : t.more;
               moreBtn.style.display = remainingAfter > 0 ? "inline-block" : "none";
             }
             if (showAllBtn) {
               if (remainingAfter > 0) {
                 showAllBtn.style.display = "inline-block";
-                showAllBtn.textContent = "Show all [" + remainingAfter + "]";
+                showAllBtn.textContent = "Mostrar todo [" + remainingAfter + "]";
                 showAllBtn.onclick = function () { renderNextBatch(true); };
               } else {
                 showAllBtn.style.display = "none";

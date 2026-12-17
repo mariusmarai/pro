@@ -17,32 +17,32 @@
   </url>
   <url>
     <loc>https://mariusmarai.com/blog/en/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mariusmarai.com/blog/es/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mariusmarai.com/blog/fr/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mariusmarai.com/blog/it/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mariusmarai.com/blog/pt/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mariusmarai.com/blog/ro/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -138,6 +138,11 @@
   <url>
     <loc>https://mariusmarai.com/blog/en/the-illusion-of-ai-productivity-rework-tax.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mariusmarai.com/blog/en/theory-without-practice-career-liability.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -241,6 +246,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mariusmarai.com/blog/es/theory-without-practice-career-liability.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://mariusmarai.com/blog/es/unit-economics-pnl-discipline-scale.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.7</priority>
@@ -338,6 +348,11 @@
   <url>
     <loc>https://mariusmarai.com/blog/fr/the-illusion-of-ai-productivity-rework-tax.html</loc>
     <lastmod>2026-12-16</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mariusmarai.com/blog/fr/theory-without-practice-career-liability.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -441,6 +456,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mariusmarai.com/blog/it/theory-without-practice-career-liability.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://mariusmarai.com/blog/it/unit-economics-pnl-discipline-scale.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.7</priority>
@@ -538,6 +558,11 @@
   <url>
     <loc>https://mariusmarai.com/blog/pt/the-illusion-of-ai-productivity-rework-tax.html</loc>
     <lastmod>2026-12-16</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mariusmarai.com/blog/pt/theory-without-practice-career-liability.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -641,6 +666,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mariusmarai.com/blog/ro/theory-without-practice-career-liability.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://mariusmarai.com/blog/ro/unit-economics-pnl-discipline-scale.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.7</priority>
@@ -664,29 +694,5 @@
     <loc>https://mariusmarai.com/terms.html</loc>
     <lastmod>2026-12-13</lastmod>
     <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://mariusmarai.com/blog/en/theory-without-practice-career-liability.html</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://mariusmarai.com/blog/es/theory-without-practice-career-liability.html</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://mariusmarai.com/blog/fr/theory-without-practice-career-liability.html</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://mariusmarai.com/blog/it/theory-without-practice-career-liability.html</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://mariusmarai.com/blog/pt/theory-without-practice-career-liability.html</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://mariusmarai.com/blog/ro/theory-without-practice-career-liability.html</loc>
-    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>

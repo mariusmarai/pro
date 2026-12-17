@@ -1319,6 +1319,72 @@
                       "date":  "2026-12-15",
                       "blogArchive":  "no",
                       "excerpt":  "AI nu inventează tactici noi de atac, ci face vulnerabilitățile vechi mai ieftin de exploatat la scară. Ce înseamnă asta pentru administrații, școli și orașe mici."
+                  },
+                  {
+                      "lang":  "en",
+                      "file":  "theory-without-practice-career-liability.html",
+                      "url":  "/blog/en/theory-without-practice-career-liability.html",
+                      "category":  "Career, Remote \u0026 Hybrid Skills",
+                      "topicSlug":  "career-remote-hybridskills",
+                      "title":  "Theory Without Practice Is a Career Liability: Why Employers Now Demand Proof Over Potential",
+                      "date":  "2026-12-17",
+                      "blogArchive":  "no",
+                      "excerpt":  "Knowing the framework used to set you apart. Today anyone can generate the framework, the summary and a decent first playbook in seconds. What remains scarce is the person who can make it work under real constraints."
+                  },
+                  {
+                      "lang":  "es",
+                      "file":  "theory-without-practice-career-liability.html",
+                      "url":  "/blog/es/theory-without-practice-career-liability.html",
+                      "category":  "Carrera, Trabajo Remoto y Habilidades Híbridas",
+                      "topicSlug":  "career-remote-hybridskills",
+                      "title":  "La teoría sin práctica es un pasivo profesional: por qué las empresas exigen pruebas antes que potencial",
+                      "date":  "2026-12-17",
+                      "blogArchive":  "no",
+                      "excerpt":  "Conocer el marco teórico solía diferenciarte. Hoy lo escaso es quien sabe ejecutarlo un martes por la tarde con la mitad de los datos, presupuesto fijo y un cliente esperando."
+                  },
+                  {
+                      "lang":  "fr",
+                      "file":  "theory-without-practice-career-liability.html",
+                      "url":  "/blog/fr/theory-without-practice-career-liability.html",
+                      "category":  "Carrière, Télétravail \u0026 Compétences Hybrides",
+                      "topicSlug":  "career-remote-hybridskills",
+                      "title":  "La théorie sans pratique est un passif de carrière : pourquoi les employeurs exigent des preuves plutôt que du potentiel",
+                      "date":  "2026-12-17",
+                      "blogArchive":  "no",
+                      "excerpt":  "Connaître le cadre théorique permettait de se démarquer. Aujourd\u0027hui, la rareté réside dans la capacité à exécuter sous contraintes réelles."
+                  },
+                  {
+                      "lang":  "it",
+                      "file":  "theory-without-practice-career-liability.html",
+                      "url":  "/blog/it/theory-without-practice-career-liability.html",
+                      "category":  "Carriera, Lavoro Remoto e Competenze Ibride",
+                      "topicSlug":  "career-remote-hybridskills",
+                      "title":  "La teoria senza pratica è un passivo di carriera: perché le aziende chiedono prove prima del potenziale",
+                      "date":  "2026-12-17",
+                      "blogArchive":  "no",
+                      "excerpt":  "Conoscere il framework un tempo ti distingueva. Oggi conta chi riesce a farlo funzionare sotto vincoli reali, ambiguità e compromessi."
+                  },
+                  {
+                      "lang":  "pt",
+                      "file":  "theory-without-practice-career-liability.html",
+                      "url":  "/blog/pt/theory-without-practice-career-liability.html",
+                      "category":  "Carreira, Trabalho Remoto e Competências Híbridas",
+                      "topicSlug":  "career-remote-hybridskills",
+                      "title":  "Teoria sem prática é um passivo na carreira: por que as empresas exigem provas em vez de potencial",
+                      "date":  "2026-12-17",
+                      "blogArchive":  "no",
+                      "excerpt":  "Conhecer o framework costumava diferenciar você. Hoje o que importa é a execução sob restrições reais e evidência mensurável."
+                  },
+                  {
+                      "lang":  "ro",
+                      "file":  "theory-without-practice-career-liability.html",
+                      "url":  "/blog/ro/theory-without-practice-career-liability.html",
+                      "category":  "Carieră, Muncă Remote \u0026 Abilități Hibride",
+                      "topicSlug":  "career-remote-hybridskills",
+                      "title":  "Teoria fără practică este un pasiv de carieră: de ce angajatorii cer acum dovezi, nu doar potențial",
+                      "date":  "2026-12-17",
+                      "blogArchive":  "no",
+                      "excerpt":  "Să cunoști cadrul teoretic te diferenția altcândva. Astăzi rămâne rar omul care îl poate face să funcționeze sub constrângeri reale."
                   }
               ]
 }

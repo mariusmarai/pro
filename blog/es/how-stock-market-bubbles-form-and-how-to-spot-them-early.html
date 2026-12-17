@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -802,7 +802,32 @@
       background: linear-gradient(90deg, var(--accent), var(--cyan));
       transition: width 0.08s linear;
     }
-  </style>
+  /* Article inline links: keep underline, accent unvisited, text color visited */
+.article-body a:link,
+.article-body a:hover,
+.article-body a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article-body a:visited {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html[data-a11y-contrast="high"] .article-body a:link,
+html[data-a11y-contrast="high"] .article-body a:hover,
+html[data-a11y-contrast="high"] .article-body a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html[data-a11y-contrast="high"] .article-body a:visited {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+</style>
   <script data-goatcounter="https://mariusmarai.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <script>
